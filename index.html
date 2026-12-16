@@ -1443,7 +1443,7 @@
       filter: 'all',
       ftCategory: 'all',
       ftRegion: 'all',
-      largeFont: false,
+      largeFont: true,
       activeDetail: null // { section: 'taiwan'|'powers'|'others', id: string }
     };
 
@@ -1596,7 +1596,10 @@
 
     function loadFontPref() {
       try {
-        if (localStorage.getItem(FONT_KEY) === 'large') {
+        const saved = localStorage.getItem(FONT_KEY);
+        if (saved === 'normal') {
+          state.largeFont = false;
+        } else {
           state.largeFont = true;
         }
       } catch (e) {}
