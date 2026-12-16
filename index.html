@@ -1335,7 +1335,7 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v27';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v28';
     const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v7';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
@@ -1682,7 +1682,7 @@
       // Major Powers Cards (US, CN, RU, JP, KR - 2+ articles each)
       const pwWrap = document.getElementById('powers-cards');
       pwWrap.innerHTML = ed.powers.map(p => {
-        const list = p.articles || [];
+        const list = p.articles || p.items || [];
         return `
         <div id="power-card-${escapeHtml(p.id)}" style="scroll-margin-top: 112px;" class="kawaii-card rounded-3xl overflow-hidden animate-card">
           <div class="px-4 py-2.5 ${p.headerBg} flex items-center justify-between gap-2">
@@ -2320,35 +2320,35 @@
       } finally {
         if (timer) clearTimeout(timer);
       }
-      // Fallback: XML via allorigins when rss2json rate-limits (429) or returns empty
+      // Fallback: XML via independent CORS proxies (each gets its own fresh timeout)
       if (typeof DOMParser !== 'undefined') {
-        const ctrl2 = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer2 = ctrl2 ? setTimeout(() => ctrl2.abort(), 3000) : null;
-        try {
-          const proxyUrls = [
-            `https://api.allorigins.win/raw?url=${encodeURIComponent(feedObj.url)}`,
-            `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedObj.url)}`
-          ];
-          for (const proxyUrl of proxyUrls) {
-            try {
-              const res2 = await fetch(proxyUrl, ctrl2 ? { signal: ctrl2.signal } : undefined);
-              if (!res2.ok) continue;
-              const xmlText = await res2.text();
-              const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-              const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 15);
-              if (nodes.length > 0) {
-                const parsed = nodes.map(n => ({
-                  title: (n.querySelector('title')?.textContent || '').trim(),
-                  link: (n.querySelector('link')?.textContent || n.querySelector('link')?.getAttribute('href') || '').trim(),
-                  description: (n.querySelector('description, summary')?.textContent || '').trim(),
-                  pubDate: (n.querySelector('pubDate, published, updated')?.textContent || '').trim()
-                })).filter(x => x.title);
-                if (parsed.length > 0) return mapItems(parsed);
-              }
-            } catch (err) {}
+        const proxyUrls = [
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(feedObj.url)}`,
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedObj.url)}`,
+          `https://corsproxy.io/?${encodeURIComponent(feedObj.url)}`
+        ];
+        for (const proxyUrl of proxyUrls) {
+          const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 4500) : null;
+          try {
+            const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
+            if (!res2.ok) continue;
+            const xmlText = await res2.text();
+            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+            const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 15);
+            if (nodes.length > 0) {
+              const parsed = nodes.map(n => ({
+                title: (n.querySelector('title')?.textContent || '').trim(),
+                link: (n.querySelector('link')?.textContent || n.querySelector('link')?.getAttribute('href') || '').trim(),
+                description: (n.querySelector('description, summary')?.textContent || '').trim(),
+                pubDate: (n.querySelector('pubDate, published, updated')?.textContent || '').trim()
+              })).filter(x => x.title);
+              if (parsed.length > 0) return mapItems(parsed);
+            }
+          } catch (err) {
+          } finally {
+            if (timerP) clearTimeout(timerP);
           }
-        } finally {
-          if (timer2) clearTimeout(timer2);
         }
       }
       throw new Error('RSS fetch failed');
@@ -2502,7 +2502,8 @@
         }
       });
 
-      return { powers: Object.values(buckets), others };
+      const powersList = Object.values(buckets).map(b => ({ ...b, articles: b.items }));
+      return { powers: powersList, others };
     }
 
     const trCache = (() => {
@@ -2623,6 +2624,13 @@
           t.obj[t.key] = trCache[orig];
         }
       });
+      try {
+        const keys = Object.keys(trCache);
+        if (keys.length > 300) {
+          keys.slice(0, keys.length - 300).forEach(k => delete trCache[k]);
+        }
+        localStorage.setItem('daily_news_tr_cache_v1', JSON.stringify(trCache));
+      } catch (e) {}
 
       // Zero-English safety guard: if any entry still failed all translation endpoints, replace with Chinese fallback from preloaded edition
       const baseEd = EDITIONS['2026-12-16'];
@@ -2758,32 +2766,140 @@
           ? RSS_FEEDS.filter(f => f.kind !== 'food' && f.kind !== 'travel')
           : RSS_FEEDS;
         const allItems = [];
+
+        // Direct CORS-native APIs (no proxy needed, immune to proxy 429)
+        const fetchDirectCorsNews = async () => {
+          const directItems = [];
+          const fetchJson = async (url, ms = 5000) => {
+            const c = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const t = c ? setTimeout(() => c.abort(), ms) : null;
+            try {
+              const r = await fetch(url, c ? { signal: c.signal } : undefined);
+              if (!r.ok) return null;
+              return await r.json();
+            } catch (e) { return null; }
+            finally { if (t) clearTimeout(t); }
+          };
+          const domainToSource = (dom) => {
+            const d = String(dom || '').toLowerCase();
+            if (d.includes('reuters')) return '路透社 Reuters';
+            if (d.includes('apnews')) return '美聯社 AP';
+            if (d.includes('bbc')) return 'BBC News';
+            if (d.includes('cnn')) return 'CNN';
+            if (d.includes('nytimes')) return '紐約時報';
+            if (d.includes('nhk')) return 'NHK';
+            if (d.includes('kyodo') || d.includes('47news')) return '共同通信社';
+            if (d.includes('jiji')) return '時事通信社';
+            if (d.includes('yna.co.kr') || d.includes('yonhap')) return '韓聯社 Yonhap';
+            if (d.includes('koreaherald')) return 'Korea Herald';
+            if (d.includes('chosun')) return '朝鮮日報';
+            if (d.includes('straitstimes')) return '海峽時報';
+            if (d.includes('aljazeera')) return '半島電視台';
+            if (d.includes('theguardian')) return '英國衛報';
+            if (d.includes('dw.com')) return '德國之聲';
+            if (d.includes('france24')) return '法蘭西24';
+            if (d.includes('rfi.fr')) return '法廣 RFI';
+            if (d.includes('cbc.ca')) return 'CBC News';
+            if (d.includes('abc.net.au')) return 'ABC Australia';
+            if (d.includes('pbs.org')) return 'PBS NewsHour';
+            if (d.includes('thehindu')) return 'The Hindu';
+            if (d.includes('arabnews')) return 'Arab News';
+            if (d.includes('timesofisrael')) return 'Times of Israel';
+            if (d.includes('mercopress')) return 'MercoPress';
+            if (d.includes('africanews')) return 'Africanews';
+            if (d.includes('pts.org.tw')) return '公視新聞網';
+            if (d.includes('storm.mg')) return '風傳媒';
+            if (d.includes('thenewslens')) return '關鍵評論網';
+            if (d.includes('technews.tw')) return '科技新報';
+            if (d.includes('cna.com.tw')) return '中央社 CNA';
+            if (d.includes('zaobao')) return '聯合早報';
+            return dom || '國際媒體';
+          };
+
+          const [gData, gdeltEng, gdeltZh, spaceData] = await Promise.all([
+            fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
+            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
+            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h'),
+            fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6')
+          ]);
+
+          if (gData && gData.response && Array.isArray(gData.response.results)) {
+            gData.response.results.forEach(it => {
+              const pt = parsePubTime(it.webPublicationDate || '');
+              directItems.push({
+                title: it.webTitle || '',
+                link: it.webUrl || '',
+                description: (it.fields && it.fields.trailText) || it.webTitle || '',
+                _source: '英國衛報',
+                _feedSource: '英國衛報',
+                _kind: 'intl',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gdeltEng && Array.isArray(gdeltEng.articles)) {
+            gdeltEng.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const src = domainToSource(it.domain);
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.title || '',
+                _source: src,
+                _feedSource: src,
+                _kind: 'intl',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gdeltZh && Array.isArray(gdeltZh.articles)) {
+            gdeltZh.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const src = domainToSource(it.domain);
+              const isTw = /pts\.org\.tw|cna\.com\.tw|storm\.mg|thenewslens|technews\.tw|bnext|cw\.com|ltn\.com|udn\.com/.test(String(it.domain || '').toLowerCase());
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.title || '',
+                _source: src,
+                _feedSource: src,
+                _kind: isTw ? 'tw' : 'intl',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (spaceData && Array.isArray(spaceData.results)) {
+            spaceData.results.forEach(it => {
+              const pt = parsePubTime(it.published_at || '');
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.summary || it.title || '',
+                _source: it.news_site || 'Spaceflight News',
+                _feedSource: it.news_site || 'Spaceflight News',
+                _kind: 'intl',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          return directItems.filter(x => x.title && x.link);
+        };
+
         const CORE_KEYS = new Set([
-          'cna_life', 'ettoday_travel', 'food_kr', 'travel_kr', 'food_jp', 'travel_jp',
-          'pts', 'reporter', 'technews', 'cna_pol',
-          'storm_tw', 'tnl_tw', 'bbc_trad', 'nyt_zh', 'rfi_zh', 'cnn_intl', 'nhk_zh', 'kyodo_jp', 'reuters_zh', 'ap_zh', 'pbs_us', 'cbc_ca', 'abc_au', 'guardian_zh', 'dw_zh', 'aljazeera_zh', 'yonhap_kr', 'chosun_kr', 'straitstimes_sg', 'thehindu_in', 'arabnews_sa', 'mercopress_latam', 'africanews_af', 'zaobao_zh'
+          'pts', 'reporter', 'technews', 'storm_tw', 'tnl_tw',
+          'bbc_trad', 'nyt_zh', 'rfi_zh', 'cnn_intl', 'nhk_zh', 'reuters_zh', 'ap_zh',
+          'yonhap_kr', 'straitstimes_sg', 'cna_life', 'ettoday_travel', 'food_jp', 'travel_kr'
         ]);
         const coreFeeds = feedsToFetch.filter(f => CORE_KEYS.has(f.key));
         const extraFeeds = feedsToFetch.filter(f => !CORE_KEYS.has(f.key));
 
-        // Phase 1: Ultra-fast parallel burst of core feeds (~1.5-3s)
-        const coreSettled = await Promise.allSettled(coreFeeds.map(f => fetchRssFeed(f)));
-        coreSettled.forEach(r => {
-          if (r.status === 'fulfilled' && Array.isArray(r.value)) allItems.push(...r.value);
-        });
-
-        // Phase 2: Remaining feeds in fast parallel chunks (15 per chunk, max 3s each)
-        const BATCH_SIZE = 10;
-        for (let i = 0; i < extraFeeds.length; i += BATCH_SIZE) {
-          const batch = extraFeeds.slice(i, i + BATCH_SIZE);
-          const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
-          settled.forEach(r => {
-            if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-              allItems.push(...r.value);
-            }
-          });
-        }
-        if (allItems.length === 0) throw new Error('All feeds empty');
+        const BATCH_SIZE = 6;
+        const buildAndPublishSnapshot = async (isFinal) => {
+          if (allItems.length === 0) return false;
 
         const nowTs = Date.now();
         const maxAge48h = 48 * 60 * 60 * 1000;
@@ -2966,7 +3082,7 @@
         }
 
         const { powers, others } = classifyPowerNews(intlMixed);
-        const topIntl = intlMixed.find(it => !isTwWire(canonicalSourceName(it._source))) || intlMixed[0] || twMixed[0];
+        const topIntl = intlMixed.find(it => !isTwWire(canonicalSourceName(it._source))) || intlMixed[0] || twMixed[0] || { title: EDITIONS['2026-12-16'].headline.title, description: EDITIONS['2026-12-16'].headline.summary, link: EDITIONS['2026-12-16'].headline.link, _source: '綜合外電' };
         const topTitle = toTraditionalChinese(stripHtmlTags(topIntl.title));
         const topRawFull = toTraditionalChinese(stripHtmlTags(topIntl.content || topIntl.description));
         const topDesc = topRawFull.slice(0, 1200) || topTitle;
@@ -3072,20 +3188,57 @@
           }
           liveEdition.others = [...othDiv, ...othOverflow].slice(0, 10);
         }
-        EDITIONS[slot.dateKey] = liveEdition;
-        state.currentDate = slot.dateKey;
-        state.activeDetail = null;
-        try {
-          const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
-          cached[slot.dateKey] = liveEdition;
-          localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(cached));
-        } catch (e) {}
+          EDITIONS[slot.dateKey] = liveEdition;
+          state.currentDate = slot.dateKey;
+          if (!isFinal && manual) state.activeDetail = null;
+          try {
+            const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
+            cached[slot.dateKey] = liveEdition;
+            localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(cached));
+          } catch (e) {}
 
-        render();
-        maybeNotifyHeadline(liveEdition);
-        if (manual) showToast('已更新為最新多源即時新聞！');
+          render();
+          if (isFinal) {
+            maybeNotifyHeadline(liveEdition);
+            if (manual) showToast('已更新為最新多源即時新聞！');
+          } else if (manual) {
+            showToast('已先載入即時新聞，背景持續補齊更多全球媒體...');
+          }
+          return true;
+        };
+
+        // Stage 1: Instant First Paint (~1-2s via Direct CORS APIs + first 6 core RSS feeds)
+        const firstCoreBatch = coreFeeds.slice(0, BATCH_SIZE);
+        const [directRes, firstSettled] = await Promise.all([
+          fetchDirectCorsNews(),
+          Promise.allSettled(firstCoreBatch.map(f => fetchRssFeed(f)))
+        ]);
+        if (Array.isArray(directRes)) allItems.push(...directRes);
+        firstSettled.forEach(r => {
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) allItems.push(...r.value);
+        });
+        let stage1Rendered = false;
+        if (allItems.length > 0) {
+          stage1Rendered = await buildAndPublishSnapshot(false);
+        }
+
+        // Stage 2: Background enrichment across remaining core & global RSS feeds
+        const remainingFeeds = [...coreFeeds.slice(BATCH_SIZE), ...extraFeeds];
+        for (let i = 0; i < remainingFeeds.length; i += BATCH_SIZE) {
+          const batch = remainingFeeds.slice(i, i + BATCH_SIZE);
+          const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
+          settled.forEach(r => {
+            if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+              allItems.push(...r.value);
+            }
+          });
+        }
+        if (allItems.length === 0) throw new Error('All feeds empty');
+        if (!stage1Rendered || remainingFeeds.length > 0) {
+          await buildAndPublishSnapshot(true);
+        }
       } catch (err) {
-        if (manual) showToast('目前無法連線外部新聞源，先顯示既有版本');
+        console.warn('fetchLiveNews error:', err); if (manual) showToast('目前無法連線外部新聞源（' + (err && err.message ? err.message : '網路受限') + '），先顯示既有版本');
       }
     }
 
@@ -3140,6 +3293,14 @@
       }
       loadCachedLiveEditions();
       const todaySlot = getTodaySlotInfo();
+      if (todaySlot.slotTag === 'pm' && !EDITIONS[todaySlot.dateKey] && EDITIONS['2026-12-16']) {
+        const pmClone = JSON.parse(JSON.stringify(EDITIONS['2026-12-16']));
+        pmClone.dateKey = todaySlot.dateKey;
+        pmClone.edition = '🌤️ 12:00 午報';
+        pmClone.slotTag = 'pm';
+        EDITIONS[todaySlot.dateKey] = pmClone;
+        state.currentDate = todaySlot.dateKey;
+      }
       const existingToday = EDITIONS[todaySlot.dateKey];
       if (existingToday && existingToday.isLive) {
         state.currentDate = todaySlot.dateKey;
