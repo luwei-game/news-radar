@@ -744,7 +744,7 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v12';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v16';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
     }
@@ -765,7 +765,7 @@
       // 國際權威媒體與深度財經科技（全繁體中文來源）
       { key: 'bbc_trad', source: 'BBC 中文', kind: 'intl', url: 'https://feeds.bbci.co.uk/zhongwen/trad/rss.xml' },
       { key: 'nyt_zh', source: '紐約時報', kind: 'intl', url: 'https://cn.nytimes.com/rss/zh-hant.xml' },
-      { key: 'dw_zh', source: '德國之聲', kind: 'intl', url: 'https://rss.dw.com/xml/rss-chi-all' },
+      { key: 'dw_zh', source: '德國之聲', kind: 'intl', url: 'https://news.google.com/rss/search?q=德國之聲+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'udn_global', source: '轉角國際', kind: 'intl', url: 'https://global.udn.com/rss/news/1020/8662' },
       { key: 'initium', source: '端傳媒', kind: 'intl', url: 'https://news.google.com/rss/search?q=端傳媒+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'reuters_zh', source: '路透社', kind: 'intl', url: 'https://news.google.com/rss/search?q=路透社+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
@@ -951,25 +951,30 @@
       `;
       }).join('');
 
-      // Other Countries Cards
+      // Other Countries Cards (top 2 highlighted as 🔥 必看精選)
       const othWrap = document.getElementById('others-cards');
-      document.getElementById('others-count').textContent = `共 ${ed.others.length} 則`;
-      othWrap.innerHTML = ed.others.map(item => `
-        <button type="button" data-open-detail="others:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card">
+      document.getElementById('others-count').textContent = `共 ${ed.others.length} 則（前 2 則為必看精選）`;
+      othWrap.innerHTML = ed.others.map((item, oIdx) => {
+        const showSummary = item.summary && !isDuplicateText(item.title, item.summary);
+        return `
+        <button type="button" data-open-detail="others:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card ${oIdx < 2 ? 'border-rose-200 bg-gradient-to-br from-white to-[#fff8f6]' : ''}">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-1.5">
-              <span class="text-base leading-none">${item.flag}</span>
-              <span class="text-xs font-black text-[#33292a]">${escapeHtml(item.region)}</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-base leading-none">${item.flag || '🌍'}</span>
+              <span class="text-xs font-black text-[#33292a]">${escapeHtml(item.region || '國際焦點')}</span>
+              ${oIdx < 2 ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-500 text-white">🔥 必看精選</span>' : ''}
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">${escapeHtml(item.tag)}</span>
             </div>
             <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5 shrink-0">
-              <span>看因果與出路</span>
+              <span>看細項</span>
               <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
             </span>
           </div>
-          <p class="news-body text-xs text-[#57494a] leading-relaxed font-medium">${escapeHtml(item.summary)}</p>
+          <h3 class="news-title text-sm font-black text-[#33292a] leading-snug ${showSummary ? 'mb-1' : ''}">${escapeHtml(item.title || item.tag)}</h3>
+          ${showSummary ? `<p class="news-body text-xs text-[#665658] leading-relaxed line-clamp-2">${escapeHtml(item.summary)}</p>` : ''}
         </button>
-      `).join('');
+      `;
+      }).join('');
 
       // Radar Card
       const radarWrap = document.getElementById('radar-card');
@@ -1060,8 +1065,8 @@
       } else if (section === 'others') {
         item = ed.others.find(x => x.id === id);
         if (item) {
-          badgeText = `${item.flag} ${item.region}`;
-          headerTitle = item.tag;
+          badgeText = `${item.flag || '🌍'} ${item.region || '國際'}・${item.tag}`;
+          headerTitle = item.title || item.tag;
           headerBg = 'bg-amber-50 border-b border-amber-100';
         }
       }
@@ -1179,7 +1184,8 @@
       const badge = document.getElementById('detail-enrich-badge');
       if (badge) badge.classList.remove('hidden');
       try {
-        const prompt = `請根據以下新聞標題與摘要，用客觀、精練、好讀的台灣繁體中文，整理出 3～4 個具體細項重點（含背景脈絡、關鍵數字或人物表態），不要重複標題，條列呈現即可：\n\n【新聞來源與標題】${badgeText}｜${headerTitle}\n【原始內容】${item.point || item.summary || ''}`;
+        const cleanSummary = (item.summary && !isDuplicateText(headerTitle, item.summary)) ? item.summary : '';
+        const prompt = `請根據這則新聞標題與已知摘要，用客觀、精練、好讀的台灣繁體中文整理出 3 個重點（包含事件核心、相關國家/機構背景脈絡與觀察關鍵），直接條列重點即可，不要回覆「資料不足」或要求使用者貼上內文：\n\n【新聞來源】${badgeText}\n【新聞標題】${headerTitle}${cleanSummary ? `\n【已知摘要】${cleanSummary}` : ''}`;
         const enrichedText = await callGeminiDirect(apiKey, prompt);
         if (enrichedText) {
           item.point = enrichedText.trim();
@@ -1187,6 +1193,14 @@
           item.isRssBoilerplate = false;
           const ptEl = document.getElementById('detail-point-text');
           if (ptEl) ptEl.textContent = item.point;
+          try {
+            const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
+            const cur = EDITIONS[state.currentDate];
+            if (cur && cur.isLive) {
+              cached[state.currentDate] = cur;
+              localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(cached));
+            }
+          } catch (e) {}
         }
       } catch (e) {
       } finally {
@@ -1381,14 +1395,46 @@
 
     async function fetchRssFeed(feedObj) {
       const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
-      const res = await fetch(api);
-      if (!res.ok) throw new Error('RSS fetch failed');
-      const data = await res.json();
-      if (data.status !== 'ok' || !Array.isArray(data.items)) throw new Error('Invalid RSS payload');
-      return data.items.map(it => ({ ...it, _source: feedObj.source, _kind: feedObj.kind }));
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+      try {
+        const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
+        if (!res.ok) throw new Error('RSS fetch failed');
+        const data = await res.json();
+        if (data.status !== 'ok' || !Array.isArray(data.items)) throw new Error('Invalid RSS payload');
+        return data.items.map(it => ({ ...it, _source: feedObj.source, _kind: feedObj.kind }));
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
     }
 
-        function normalizeForCompare(str) {
+            const S2TW_PHRASES = [
+      ['人工智能', '人工智慧'], ['互联网', '網際網路'], ['半导体', '半導體'], ['服务器', '伺服器'],
+      ['乌克兰', '烏克蘭'], ['俄罗斯', '俄羅斯'], ['新西兰', '紐西蘭'], ['澳大利亚', '澳洲'],
+      ['特朗普', '川普'], ['英伟达', '輝達'], ['英偉達', '輝達'], ['芯片', '晶片'], ['关系', '關係'], ['系统', '系統'], ['之后', '之後'], ['以后', '以後'], ['背后', '背後'], ['然后', '然後'], ['最后', '最後'], ['制造', '製造'], ['体制', '體制'], ['峰会后', '峰會後'], ['皇后', '皇后'], ['皇太后', '皇太后'], ['太后', '太后'], ['台湾', '台灣'], ['香港', '香港'], ['软件', '軟體'], ['硬件', '硬體'],
+      ['网络', '網路'], ['视频', '影片'], ['信息', '資訊'], ['数据', '數據'],
+      ['质量', '品質'], ['激光', '雷射'], ['联系', '聯繫'], ['打印', '列印'],
+      ['通过', '透過'], ['支持', '支持'], ['报道', '報導'], ['新闻', '新聞']
+    ];
+    const S2T_MAP = {
+      '万':'萬','达':'達','内':'內','劳':'勞','将':'將','宫':'宮','勋':'勳','并':'並','准':'準','迈':'邁','后':'後','刘':'劉','赵':'趙','吴':'吳','孙':'孫','郑':'鄭','邓':'鄧','办':'辦','尽':'盡','圣':'聖','尘':'塵','寿':'壽','宾':'賓','审':'審','宪':'憲','宽':'寬','寻':'尋','岩':'岩','岭':'嶺','岳':'嶽','庞':'龐','废':'廢','庞':'龐','彩':'彩','龟':'龜','鹤':'鶴','鹰':'鷹','阐':'闡','阔':'闊','谭':'譚','邹':'鄒','龚':'龔','阎':'閻','鲁':'魯','国':'國','对':'對','双':'雙','却':'卻','买':'買','关':'關','萧':'蕭','只':'只','这':'這','为':'為','时':'時','报':'報','会':'會','发':'發','东':'東','湾':'灣','军':'軍','经':'經','济':'濟','议':'議','论':'論','产':'產','业':'業','开':'開','门':'門','间':'間','问':'問','题':'題','与':'與','专':'專','员':'員','长':'長','车':'車','马':'馬','风':'風','飞':'飛','机':'機','电':'電','话':'話','语':'語','说':'說','请':'請','让':'讓','认':'認','识':'識','记':'記','设':'設','计':'計','证':'證','实':'實','验':'驗','学':'學','习':'習','书':'書','画':'畫','图':'圖','广':'廣','场':'場','厂':'廠','厅':'廳','历':'曆','区':'區','医':'醫','药':'藥','卫':'衛','处':'處','备':'備','复':'復','杂':'雜','难':'難','离':'離','视':'視','闻':'聞','见':'見','观':'觀','现':'現','际':'際','体':'體','总':'總','统':'統','领':'領','导':'導','党':'黨','选':'選','举':'舉','战':'戰','争':'爭','冲':'衝','协':'協','签':'簽','贸':'貿','货':'貨','币':'幣','银':'銀','价':'價','涨':'漲','资':'資','竞':'競','展':'展','减':'減','扩':'擴','态':'態','势':'勢','边':'邊','线':'線','网':'網','络':'絡','软':'軟','数':'數','据':'據','频':'頻','录':'錄','传':'傳','媒':'媒','杂':'雜','编':'編','辑':'輯','读':'讀','写':'寫','译':'譯','转':'轉','换':'換','变':'變','动':'動','静':'靜','强':'強','旧':'舊','坏':'壞','红':'紅','蓝':'藍','绿':'綠','黄':'黃','铁':'鐵','铜':'銅','钢':'鋼','铝':'鋁','气':'氣','陆':'陸','众':'眾','团':'團','队':'隊','组':'組','织':'織','构':'構','舰':'艦','弹':'彈','炮':'砲','枪':'槍','虽':'雖','还':'還','进':'進','远':'遠','违':'違','连':'連','迟':'遲','述':'述','追':'追','退':'退','送':'送','逃':'逃','逆':'逆','透':'透','通':'通','速':'速','造':'造','遍':'遍','遗':'遺','遥':'遙','避':'避','邀':'邀','邻':'鄰','邮':'郵','钱':'錢','铃':'鈴','销':'銷','锁':'鎖','锐':'銳','错':'錯','锡':'錫','锦':'錦','键':'鍵','钟':'鐘','镇':'鎮','镜':'鏡','闪':'閃','闭':'閉','闲':'閒','闷':'悶','闹':'鬧','阁':'閣','阅':'閱','阳':'陽','阴':'陰','阵':'陣','阶':'階','陈':'陳','险':'險','随':'隨','隐':'隱','雄':'雄','雾':'霧','页':'頁','顶':'頂','项':'項','顺':'順','须':'須','顽':'頑','顾':'顧','颁':'頒','预':'預','颇':'頗','颗':'顆','额':'額','颜':'顏','餐':'餐','饭':'飯','饮':'飲','饰':'飾','馆':'館','驱':'驅','骑':'騎','骗':'騙','鱼':'魚','鲁':'魯','鲜':'鮮','鸟':'鳥','鸡':'雞','鸣':'鳴','鸭':'鴨','鹅':'鵝','麦':'麥','齐':'齊','齿':'齒','龙':'龍','与':'與','专':'專','业':'業','丛':'叢','东':'東','丝':'絲','丢':'丟','两':'兩','严':'嚴','丧':'喪','个':'個','丰':'豐','临':'臨','为':'為','丽':'麗','举':'舉','么':'麼','义':'義','乌':'烏','乐':'樂','乔':'喬','习':'習','乡':'鄉','书':'書','买':'買','乱':'亂','争':'爭','于':'於','亏':'虧','云':'雲','亚':'亞','产':'產','亲':'親','亿':'億','仅':'僅','从':'從','仑':'侖','仓':'倉','仪':'儀','们':'們','价':'價','众':'眾','优':'優','伙':'夥','会':'會','伞':'傘','伟':'偉','传':'傳','伤':'傷','伦':'倫','伪':'偽','体':'體','余':'餘','佣':'傭','侦':'偵','侧':'側','侨':'僑','俩':'倆','修':'修','借':'借','债':'債','倾':'傾','假':'假','偏':'偏','停':'停','健':'健','偷':'偷','偿':'償','储':'儲','傲':'傲','傻':'傻','僵':'僵','尽':'盡','层':'層','履':'履','属':'屬','岁':'歲','岂':'豈','岛':'島','帅':'帥','师':'師','帐':'帳','帧':'幀','帮':'幫','带':'帶','常':'常','庆':'慶','庄':'莊','库':'庫','应':'應','庙':'廟','广':'廣','开':'開','异':'異','弃':'棄','张':'張','弥':'彌','弯':'彎','弹':'彈','强':'強','归':'歸','当':'當','录':'錄','彻':'徹','征':'徵','复':'復','微':'微','德':'德','忆':'憶','忧':'憂','态':'態','总':'總','恋':'戀','恳':'懇','恶':'惡','恼':'惱','惊':'驚','惧':'懼','惨':'慘','惯':'慣','愿':'願','战':'戰','戏':'戲','户':'戶','扬':'揚','护':'護','报':'報','拟':'擬','拥':'擁','择':'擇','挂':'掛','指':'指','按':'按','挑':'挑','损':'損','换':'換','据':'據','掌':'掌','排':'排','探':'探','接':'接','控':'控','推':'推','提':'提','插':'插','搜':'搜','搞':'搞','搬':'搬','搭':'搭','抢':'搶','携':'攜','摄':'攝','摆':'擺','摇':'搖','摊':'攤','敌':'敵','数':'數','整':'整','断':'斷','新':'新','方':'方','施':'施','旁':'旁','旅':'旅','无':'無','既':'既','日':'日','时':'時','显':'顯','晒':'曬','晓':'曉','暂':'暫','术':'術','机':'機','杀':'殺','杂':'雜','权':'權','条':'條','来':'來','杨':'楊','极':'極','构':'構','林':'林','果':'果','枝':'枝','枪':'槍','枫':'楓','架':'架','柏':'柏','某':'某','染':'染','柔':'柔','查':'查','标':'標','栈':'棧','栋':'棟','栏':'欄','树':'樹','校':'校','样':'樣','核':'核','根':'根','格':'格','案':'案','桌':'桌','档':'檔','桥':'橋','梁':'梁','梅':'梅','梦':'夢','检':'檢','棉':'棉','棋':'棋','棒':'棒','棚':'棚','森':'森','植':'植','楼':'樓','概':'概','榜':'榜','模':'模','横':'橫','樱':'櫻','欢':'歡','欧':'歐','步':'步','武':'武','残':'殘','毁':'毀','毕':'畢','毛':'毛','气':'氣','氢':'氫','氧':'氧','水':'水','汇':'匯','汉':'漢','汤':'湯','沟':'溝','没':'沒','沪':'滬','河':'河','油':'油','治':'治','法':'法','波':'波','泽':'澤','洁':'潔','洋':'洋','洗':'洗','洛':'洛','洞':'洞','津':'津','洪':'洪','洲':'洲','活':'活','流':'流','浅':'淺','测':'測','济':'濟','浓':'濃','浙':'浙','海':'海','消':'消','涉':'涉','涌':'湧','涛':'濤','涨':'漲','深':'深','混':'混','清':'清','渐':'漸','渔':'漁','港':'港','游':'遊','湖':'湖','湾':'灣','源':'源','满':'滿','滥':'濫','滨':'濱','漂':'漂','演':'演','漠':'漠','漫':'漫','漏':'漏','潜':'潛','潮':'潮','澳':'澳','激':'激','火':'火','灭':'滅','灯':'燈','灵':'靈','灾':'災','灿':'燦','炉':'爐','点':'點','炼':'煉','烂':'爛','烈':'烈','热':'熱','焦':'焦','然':'然','照':'照','燃':'燃','爱':'愛','父':'父','爷':'爺','片':'片','版':'版','牌':'牌','牛':'牛','物':'物','特':'特','独':'獨','狭':'狹','猛':'猛','猜':'猜','猪':'豬','献':'獻','猴':'猴','环':'環','现':'現','球':'球','理':'理','瑞':'瑞','生':'生','用':'用','田':'田','由':'由','甲':'甲','申':'申','电':'電','男':'男','画':'畫','界':'界','留':'留','略':'略','番':'番','疑':'疑','疗':'療','疫':'疫','病':'病','症':'症','痛':'痛','登':'登','发':'發','白':'白','百':'百','的':'的','皇':'皇','皮':'皮','盈':'盈','益':'益','监':'監','盒':'盒','盖':'蓋','盘':'盤','盛':'盛','盟':'盟','目':'目','直':'直','相':'相','省':'省','看':'看','真':'真','眠':'眠','眼':'眼','着':'著','睡':'睡','督':'督','矛':'矛','知':'知','短':'短','石':'石','矿':'礦','码':'碼','研':'研','破':'破','硬':'硬','确':'確','磁':'磁','示':'示','社':'社','视':'視','神':'神','票':'票','禁':'禁','福':'福','离':'離','秋':'秋','种':'種','科':'科','秒':'秒','秘':'秘','租':'租','称':'稱','移':'移','税':'稅','稳':'穩','究':'究','穷':'窮','空':'空','穿':'穿','突':'突','窗':'窗','立':'立','站':'站','竞':'競','章':'章','童':'童','端':'端','竹':'竹','笑':'笑','笔':'筆','符':'符','第':'第','等':'等','筋':'筋','答':'答','策':'策','签':'簽','简':'簡','算':'算','管':'管','箱':'箱','节':'節','范':'范','米':'米','类':'類','粉':'粉','粒':'粒','精':'精','糊':'糊','糖':'糖','系':'系','紧':'緊','紫':'紫','累':'累','繁':'繁','红':'紅','约':'約','级':'級','纪':'紀','纯':'純','纲':'綱','纳':'納','纵':'縱','纷':'紛','纸':'紙','纽':'紐','线':'線','练':'練','组':'組','细':'細','织':'織','终':'終','绍':'紹','经':'經','结':'結','绕':'繞','绘':'繪','给':'給','绝':'絕','统':'統','继':'繼','绩':'績','绪':'緒','续':'續','维':'維','绵':'綿','综':'綜','绿':'綠','缓':'緩','编':'編','缘':'緣','缩':'縮','网':'網','罗':'羅','罚':'罰','署':'署','美':'美','群':'群','翻':'翻','老':'老','考':'考','者':'者','而':'而','耐':'耐','耳':'耳','联':'聯','聪':'聰','声':'聲','职':'職','肉':'肉','股':'股','肥':'肥','肩':'肩','肯':'肯','育':'育','胃':'胃','背':'背','胜':'勝','胡':'胡','能':'能','脉':'脈','脱':'脫','脑':'腦','脚':'腳','脸':'臉','自':'自','致':'致','航':'航','般':'般','船':'船','色':'色','艺':'藝','节':'節','芒':'芒','花':'花','芳':'芳','苍':'蒼','苏':'蘇','若':'若','苦':'苦','英':'英','苹':'蘋','茂':'茂','范':'范','茶':'茶','草':'草','荒':'荒','荣':'榮','药':'藥','荷':'荷','获':'獲','菜':'菜','华':'華','菲':'菲','萌':'萌','营':'營','落':'落','叶':'葉','著':'著','葛':'葛','葡':'葡','董':'董','蒋':'蔣','蓝':'藍','藏':'藏','虎':'虎','虑':'慮','虫':'蟲','虽':'雖','融':'融','血':'血','行':'行','街':'街','补':'補','表':'表','袋':'袋','被':'被','袭':'襲','装':'裝','西':'西','要':'要','覆':'覆','见':'見','观':'觀','规':'規','觉':'覺','览':'覽','解':'解','触':'觸','言':'言','计':'計','订':'訂','认':'認','讨':'討','让':'讓','议':'議','讯':'訊','记':'記','讲':'講','许':'許','论':'論','设':'設','访':'訪','证':'證','评':'評','识':'識','诉':'訴','词':'詞','译':'譯','试':'試','诗':'詩','诚':'誠','话':'話','该':'該','详':'詳','语':'語','误':'誤','说':'說','请':'請','诺':'諾','读':'讀','课':'課','谁':'誰','调':'調','谈':'談','谋':'謀','谢':'謝','谨':'謹','警':'警','谷':'谷','豆':'豆','象':'象','豪':'豪','贝':'貝','负':'負','贡':'貢','财':'財','责':'責','贤':'賢','败':'敗','货':'貨','质':'質','贪':'貪','贫':'貧','购':'購','贯':'貫','贴':'貼','贵':'貴','贷':'貸','贸':'貿','费':'費','贺':'賀','资':'資','赏':'賞','赐':'賜','赔':'賠','赖':'賴','赚':'賺','赛':'賽','赞':'贊','赠':'贈','赢':'贏','赶':'趕','起':'起','越':'越','足':'足','跃':'躍','跑':'跑','距':'距','跟':'跟','路':'路','跳':'跳','踏':'踏','身':'身','车':'車','轨':'軌','军':'軍','轩':'軒','软':'軟','轰':'轟','轻':'輕','载':'載','较':'較','辅':'輔','辆':'輛','辉':'輝','辈':'輩','输':'輸','转':'轉','轮':'輪','辞':'辭','农':'農','迎':'迎','近':'近','返':'返','还':'還','这':'這','进':'進','远':'遠','违':'違','连':'連','迟':'遲','迫':'迫','述':'述','迷':'迷','追':'追','退':'退','送':'送','逃':'逃','逆':'逆','选':'選','透':'透','途':'途','通':'通','速':'速','造':'造','逢':'逢','遍':'遍','道':'道','遗':'遺','遥':'遙','遭':'遭','避':'避','邀':'邀','那':'那','邦':'邦','邻':'鄰','邮':'郵','部':'部','郭':'郭','都':'都','乡':'鄉','配':'配','酒':'酒','酷':'酷','酸':'酸','酿':'釀','里':'裡','重':'重','野':'野','量':'量','金':'金','针':'針','钓':'釣','钢':'鋼','钱':'錢','铁':'鐵','铃':'鈴','铜':'銅','铝':'鋁','银':'銀','销':'銷','锁':'鎖','锐':'銳','错':'錯','锡':'錫','锦':'錦','键':'鍵','钟':'鐘','镇':'鎮','镜':'鏡','长':'長','门':'門','闪':'閃','闭':'閉','问':'問','闲':'閒','间':'間','闷':'悶','闹':'鬧','闻':'聞','阁':'閣','阅':'閱','队':'隊','防':'防','阳':'陽','阴':'陰','阵':'陣','阶':'階','阻':'阻','阿':'阿','附':'附','际':'際','陆':'陸','陈':'陳','降':'降','限':'限','院':'院','除':'除','险':'險','陪':'陪','随':'隨','隐':'隱','隔':'隔','难':'難','雄':'雄','集':'集','雨':'雨','雪':'雪','云':'雲','零':'零','雷':'雷','雾':'霧','需':'需','震':'震','霍':'霍','露':'露','青':'青','静':'靜','非':'非','靠':'靠','面':'面','革':'革','鞋':'鞋','音':'音','响':'響','页':'頁','顶':'頂','项':'項','顺':'順','须':'須','顽':'頑','顾':'顧','颁':'頒','预':'預','领':'領','颇':'頗','频':'頻','颗':'顆','题':'題','额':'額','颜':'顏','风':'風','飞':'飛','食':'食','餐':'餐','饭':'飯','饮':'飲','饰':'飾','馆':'館','首':'首','香':'香','马':'馬','驱':'驅','验':'驗','骑':'騎','骗':'騙','高':'高','魔':'魔','鱼':'魚','鲁':'魯','鲜':'鮮','鸟':'鳥','鸡':'雞','鸣':'鳴','鸭':'鴨','鹅':'鵝','麦':'麥','麻':'麻','黄':'黃','黎':'黎','黑':'黑','默':'默','鼓':'鼓','鼠':'鼠','鼻':'鼻','齐':'齊','齿':'齒','龙':'龍'
+    };
+
+    function toTraditionalChinese(str) {
+      if (!str) return str;
+      let s = String(str);
+      S2TW_PHRASES.forEach(([simp, trad]) => {
+        if (s.includes(simp)) s = s.split(simp).join(trad);
+      });
+      let out = '';
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        out += S2T_MAP[ch] || ch;
+      }
+      return out;
+    }
+
+    function normalizeForCompare(str) {
       return String(str || '').replace(/[\s\p{P}\p{S}|｜—–-]+/gu, '').toLowerCase();
     }
 
@@ -1420,10 +1466,10 @@
       const others = [];
 
       items.forEach((it, idx) => {
-        const title = stripHtmlTags(it.title);
-        const rawFull = stripHtmlTags(it.content || it.description);
+        const title = toTraditionalChinese(stripHtmlTags(it.title));
+        const rawFull = toTraditionalChinese(stripHtmlTags(it.content || it.description));
         const desc = rawFull.slice(0, 1200) || title;
-        const shortSummary = stripHtmlTags(it.description).slice(0, 180) || title;
+        const shortSummary = toTraditionalChinese(stripHtmlTags(it.description).slice(0, 180)) || title;
         const srcName = it._source || '國際媒體';
         const text = `${title} ${desc}`;
         const entry = {
@@ -1490,13 +1536,17 @@
     let trCache = {};
     try { trCache = JSON.parse(localStorage.getItem(TR_CACHE_KEY) || '{}') || {}; } catch (e) { trCache = {}; }
 
+    function hasSimplifiedChars(str) {
+      return /[劳将宫勋并准迈国对双却买关萧这为时报道湾军经济议论产业开关门间问题与专员长车马风飞机电话语说请让认识记设证验学习书画图广场厂厅历区医药卫处备复杂难离电视闻见观现际体总统领导党选举战争冲协签贸货币银价涨资竞减扩态边线网络软数据频录传媒编辑读写译转换变动强旧坏红蓝绿黄铁铜钢铝气陆众团队组织构舰弹虽还进远违连迟遗遥邻邮钱销锁锐错镇镜闪闭闲闹阁阅阳阴阵阶陈险随隐雾页顶项顺须顽顾颁预颇颗额颜餐饭饮饰馆驱骑骗鱼鲁鲜鸟鸡鸣鸭鹅麦齐齿龙]/.test(str || '');
+    }
+
     function needsTranslation(str) {
       if (!str) return false;
       const s = String(str).trim();
       if (!s) return false;
       const cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
       const latin = (s.match(/[A-Za-z]/g) || []).length;
-      return latin > 6 && cjk < latin * 0.45;
+      return (latin > 6 && cjk < latin * 0.45) || hasSimplifiedChars(s);
     }
 
     async function translateBatchWithGemini(texts) {
@@ -1534,7 +1584,7 @@
 
       // 1. Try Google Translate public endpoint
       try {
-        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=' + encodeURIComponent(text);
+        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-TW&dt=t&q=' + encodeURIComponent(text);
         const res = await fetch(url);
         if (res.ok) {
           const data = await res.json();
@@ -1550,7 +1600,8 @@
 
       // 2. Fallback to MyMemory public translation API
       try {
-        const url2 = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=en|zh-TW';
+        const pair = hasSimplifiedChars(text) ? 'zh-CN|zh-TW' : 'en|zh-TW';
+        const url2 = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=' + pair;
         const res2 = await fetch(url2);
         if (res2.ok) {
           const data2 = await res2.json();
@@ -1631,6 +1682,9 @@
 
       const syncPoint = (item) => {
         if (!item) return;
+        if (item.title) item.title = toTraditionalChinese(item.title);
+        if (item.summary) item.summary = toTraditionalChinese(item.summary);
+        if (item.point) item.point = toTraditionalChinese(item.point);
         if (!item.point || needsTranslation(item.point) || isDuplicateText(item.title, item.point)) {
           item.point = buildCleanPoint(item.title, item.summary, item.source || item.tag);
         }
@@ -1712,13 +1766,17 @@
       if (manual) showToast('正在連線抓取最新即時新聞...');
 
       try {
-        const settled = await Promise.allSettled(RSS_FEEDS.map(f => fetchRssFeed(f)));
         const allItems = [];
-        settled.forEach(r => {
-          if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-            allItems.push(...r.value);
-          }
-        });
+        const BATCH_SIZE = 10;
+        for (let i = 0; i < RSS_FEEDS.length; i += BATCH_SIZE) {
+          const batch = RSS_FEEDS.slice(i, i + BATCH_SIZE);
+          const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
+          settled.forEach(r => {
+            if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+              allItems.push(...r.value);
+            }
+          });
+        }
         if (allItems.length === 0) throw new Error('All feeds empty');
 
         const twItemsRaw = allItems.filter(it => it._kind === 'tw');
@@ -1740,10 +1798,10 @@
         const cnaTwList = twItemsRaw.filter(it => /中央社|天下|商周|科技新報|數位時代/.test(it._source || '')).slice(0, 3);
 
         const taiwan = twMixed.slice(0, 7).map((it, idx) => {
-          const title = stripHtmlTags(it.title);
-          const rawFull = stripHtmlTags(it.content || it.description);
+          const title = toTraditionalChinese(stripHtmlTags(it.title));
+          const rawFull = toTraditionalChinese(stripHtmlTags(it.content || it.description));
         const desc = rawFull.slice(0, 1200) || title;
-        const shortSummary = stripHtmlTags(it.description).slice(0, 180) || title;
+        const shortSummary = toTraditionalChinese(stripHtmlTags(it.description).slice(0, 180)) || title;
           const srcName = it._source || '台灣媒體';
           return attachRelatedSourceLinks({
             id: `tw-live-${idx}`,
@@ -1777,10 +1835,10 @@
 
         const { powers, others } = classifyPowerNews(intlMixed);
         const topIntl = intlMixed[0] || twMixed[0];
-        const topTitle = stripHtmlTags(topIntl.title);
-        const topRawFull = stripHtmlTags(topIntl.content || topIntl.description);
+        const topTitle = toTraditionalChinese(stripHtmlTags(topIntl.title));
+        const topRawFull = toTraditionalChinese(stripHtmlTags(topIntl.content || topIntl.description));
         const topDesc = topRawFull.slice(0, 1200) || topTitle;
-        const topShortSummary = stripHtmlTags(topIntl.description).slice(0, 180) || topTitle;
+        const topShortSummary = toTraditionalChinese(stripHtmlTags(topIntl.description).slice(0, 180)) || topTitle;
         const topSrc = topIntl._source || '國際媒體';
         const slot = getTodaySlotInfo();
 
@@ -1847,6 +1905,7 @@
           list.forEach((it, idx) => { it.isLocalHeadline = idx < 2; });
         });
         (liveEdition.others || []).forEach(it => attachRelatedSourceLinks(it, allItems));
+        (liveEdition.others || []).sort((a, b) => scoreArticle(b) - scoreArticle(a));
         EDITIONS[slot.dateKey] = liveEdition;
         state.currentDate = slot.dateKey;
         state.activeDetail = null;
@@ -1920,8 +1979,11 @@
         state.currentDate = todaySlot.dateKey;
       }
       render();
-      // Always silently auto-fetch latest news in the background on open
-      fetchLiveNews(false);
+      // Auto-fetch latest news in background if cache is missing or older than 15 mins
+      const isCacheFresh = existingToday && existingToday.isLive && existingToday.fetchedAt && (Date.now() - existingToday.fetchedAt < 15 * 60 * 1000);
+      if (!isCacheFresh) {
+        fetchLiveNews(false);
+      }
 
       document.getElementById('filter-nav').addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-pill');
