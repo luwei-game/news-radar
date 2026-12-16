@@ -1335,7 +1335,7 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v28';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v29';
     const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v7';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
@@ -2644,11 +2644,18 @@
           list.forEach(it => {
             if (needsTranslation(it.summary)) it.summary = it.title;
           });
+          const seenT = new Set(list.map(x => normalizeForCompare(x.title)));
           let bi = 0;
-          while (list.length < 2 && bi < baseItems.length) {
-            list.push(JSON.parse(JSON.stringify(baseItems[bi++])));
+          while (list.length < 6 && bi < baseItems.length) {
+            const cand = baseItems[bi++];
+            const k = normalizeForCompare(cand.title);
+            if (!seenT.has(k)) {
+              seenT.add(k);
+              list.push(JSON.parse(JSON.stringify(cand)));
+            }
           }
           p.articles = list;
+          p.items = list;
         });
       }
       if (Array.isArray(ed.others)) {
@@ -2656,8 +2663,16 @@
         ed.others.forEach(it => {
           if (needsTranslation(it.summary)) it.summary = it.title;
         });
-        if (ed.others.length < 2 && Array.isArray(baseEd?.others)) {
-          ed.others.push(...JSON.parse(JSON.stringify(baseEd.others.slice(0, 3 - ed.others.length))));
+        if (ed.others.length < 10 && Array.isArray(baseEd?.others)) {
+          const seenO = new Set(ed.others.map(x => normalizeForCompare(x.title)));
+          for (const cand of baseEd.others) {
+            if (ed.others.length >= 10) break;
+            const k = normalizeForCompare(cand.title);
+            if (!seenO.has(k)) {
+              seenO.add(k);
+              ed.others.push(JSON.parse(JSON.stringify(cand)));
+            }
+          }
         }
       }
 
@@ -3152,7 +3167,7 @@
         };
         const fallbackPowers = EDITIONS['2026-12-16']?.powers || [];
         (liveEdition.powers || []).forEach((p, pIdx) => {
-          const list = p.items || p.articles || [];
+          const list = p.articles || p.items || [];
           const seenP = new Set(list.map(x => normalizeForCompare(x.title)));
           const fbItems = fallbackPowers[pIdx]?.articles || [];
           for (const fb of fbItems) {
@@ -3166,6 +3181,8 @@
           list.forEach(it => attachRelatedSourceLinks(it, allItems));
           list.sort((a, b) => scoreArticle(b) - scoreArticle(a));
           list.forEach((it, idx) => { it.isLocalHeadline = idx < 2; });
+          p.articles = list;
+          p.items = list;
         });
         const fbOthers = EDITIONS['2026-12-16']?.others || [];
         const seenO = new Set((liveEdition.others || []).map(x => normalizeForCompare(x.title)));
