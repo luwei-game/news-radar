@@ -88,16 +88,20 @@
   <!-- Sticky Top Bar -->
   <header class="kawaii-header sticky top-0 z-30">
     <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
-      <div class="flex items-center justify-end gap-1.5">
-          <button id="btn-open-global-ask" type="button" class="flex items-center gap-1 px-2.5 py-2 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-sm transition active:scale-95">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+      <div class="flex items-center justify-end gap-1 flex-nowrap overflow-x-auto no-scrollbar">
+          <button id="btn-connect-gemini" type="button" class="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-[11px] font-bold text-amber-800 transition active:scale-95 whitespace-nowrap">
+            <span>🔑</span>
+            <span id="connect-btn-label">連結 Gemini</span>
+          </button>
+          <button id="btn-open-global-ask" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-[11px] font-bold text-white shadow-sm transition active:scale-95 whitespace-nowrap">
+            <i data-lucide="sparkles" class="w-3 h-3"></i>
             <span>問 Gemini</span>
           </button>
-          <button id="btn-open-calendar" type="button" class="flex items-center gap-1 px-3 py-2 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-xs font-bold text-[#33292a] transition active:scale-95">
-            <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-rose-500"></i>
+          <button id="btn-open-calendar" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-[11px] font-bold text-[#33292a] transition active:scale-95 whitespace-nowrap">
+            <i data-lucide="calendar-days" class="w-3 h-3 text-rose-500"></i>
             <span id="btn-cal-label">12/16</span>
           </button>
-        <button id="btn-font-toggle" type="button" class="px-2.5 py-2 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-xs font-bold text-[#4b3d3e] transition active:scale-95" title="切換字體大小">
+        <button id="btn-font-toggle" type="button" class="shrink-0 px-2 py-1.5 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-[11px] font-bold text-[#4b3d3e] transition active:scale-95 whitespace-nowrap" title="切換字體大小">
           <span id="font-label">字體 A</span>
         </button>
       </div>
@@ -123,6 +127,7 @@
         <span id="strip-edition-pill" class="shrink-0 text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">☀️ 00:00 早報</span>
       </div>
       <div class="flex items-center gap-1 shrink-0 ml-auto">
+        <button id="btn-notify-toggle" type="button" class="px-2 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-700 transition" title="開啟瀏覽器頭條通知">🔔 通知</button>
         <button id="btn-prev-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">上一期</button>
         <button id="btn-next-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">下一期</button>
       </div>
@@ -145,19 +150,6 @@
       </button>
     </section>
 
-    <!-- Takeaway Banner -->
-    <section id="section-takeaway" class="animate-card">
-      <div class="rounded-3xl p-4 bg-gradient-to-br from-[#fff3c4] via-[#ffe4e6] to-[#e0f2fe] border-2 border-white shadow-[0_6px_0_rgba(244,194,194,0.45)]">
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <span class="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1 rounded-full bg-white/90 text-rose-500 shadow-sm">
-            <span>✨ 今日一句看懂局勢</span>
-          </span>
-          <span class="text-[11px] font-bold text-[#6d595b]">點任意卡片看因果</span>
-        </div>
-        <p id="takeaway-text" class="news-body text-sm font-bold text-[#33292a] leading-relaxed"></p>
-      </div>
-    </section>
-
     <!-- Taiwan Domestic Section -->
     <section id="section-taiwan" class="space-y-3">
       <div class="flex items-center justify-between px-1">
@@ -173,9 +165,9 @@
     <section id="section-powers" class="space-y-3">
       <div class="flex items-center justify-between px-1">
         <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black border border-rose-200">🌏 美中俄日韓焦點（各 2 篇以上）</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black border border-rose-200">🌏 美中俄日韓焦點（各 6 篇・含當地 2 大頭條）</span>
         </h2>
-        <span class="text-xs font-bold text-[#8a7678]">點卡片看因果與意圖</span>
+        <span class="text-xs font-bold text-[#8a7678]">點卡片看完整細項</span>
       </div>
       <div id="powers-cards" class="space-y-3"></div>
     </section>
@@ -199,28 +191,6 @@
         </h2>
       </div>
       <div id="radar-card" class="kawaii-card rounded-3xl p-4 space-y-3.5 bg-gradient-to-b from-white to-[#f6fffb]"></div>
-    </section>
-
-    <!-- Utility Card -->
-    <section class="pt-1 pb-4">
-      <div class="kawaii-card rounded-3xl p-4 bg-gradient-to-br from-white to-[#fff5f7]">
-        <div class="flex items-center gap-2 mb-1.5">
-          <span class="text-base">📱</span>
-          <h3 class="text-sm font-black text-[#33292a]">加入主畫面＆隨時問 Gemini</h3>
-        </div>
-        <p class="text-xs text-[#665658] leading-relaxed mb-3">
-          把這頁下載後改名 <code class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 font-bold">index.html</code> 放上免費網頁空間並「加入主畫面」，就能像 App 一樣滑；看到任何不懂的新聞，點進卡片就能看完整前因後果，或一鍵帶問題去問 Gemini。
-        </p>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-copy-prompt" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-600 transition active:scale-95 flex items-center gap-1.5">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>複製半天更新提示詞</span>
-          </button>
-          <button id="btn-reset-default" type="button" class="px-3.5 py-2 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 transition active:scale-95">
-            回到最新日期
-          </button>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -268,32 +238,13 @@
           <p id="ask-topic-preview" class="text-xs text-rose-500 font-bold mt-0.5 truncate"></p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-toggle-apikey" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-700 transition">🔑 API Key</button>
           <button id="btn-close-ask" type="button" class="p-2 rounded-2xl text-[#7c6a6c] hover:text-[#33292a] hover:bg-rose-50 transition" aria-label="關閉提問視窗">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
-      <!-- Collapsible API Key Bar -->
-      <div id="apikey-bar" class="hidden px-4 sm:px-5 py-3 bg-amber-50/90 border-b border-amber-200 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-black text-amber-800">輸入一次 Gemini API Key（只存在你的手機瀏覽器）</span>
-          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-rose-600 underline shrink-0">免費取得 Key</a>
-        </div>
-        <div class="flex items-center gap-2">
-          <input id="input-apikey" type="password" class="flex-1 rounded-xl bg-white border border-amber-300 px-3 py-1.5 text-xs text-[#33292a] outline-none focus:border-rose-400" placeholder="貼上 AIza 開頭的 Gemini API Key..." />
-          <button id="btn-save-apikey" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-bold text-white transition shrink-0">儲存</button>
-        </div>
-      </div>
-
       <div class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1">
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" data-quick-q="請用白話文幫我解釋這件事的前因後果，我不太懂專有名詞。" class="quick-q-btn px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-[#f2e2dc] text-xs font-bold text-[#57494a] transition">🐣 白話文解釋</button>
-          <button type="button" data-quick-q="這件事對台灣一般人的生活、產業或我未來的出路會有什麼影響？" class="quick-q-btn px-3 py-1.5 rounded-full bg-white hover:bg-sky-50 border border-[#f2e2dc] text-xs font-bold text-[#57494a] transition">🇹🇼 對未來出路影響？</button>
-          <button type="button" data-quick-q="這件事接下來可能會怎麼發展？有哪些觀察重點？" class="quick-q-btn px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 border border-[#f2e2dc] text-xs font-bold text-[#57494a] transition">🔮 後續怎麼看？</button>
-        </div>
-
         <div class="flex gap-2 items-end">
           <textarea id="ask-textarea" rows="3" class="flex-1 rounded-2xl bg-white border-2 border-[#f2e2dc] focus:border-rose-400 outline-none p-3 text-sm text-[#33292a] placeholder:text-[#b4a3a5] leading-relaxed" placeholder="直接在這裡輸入你想問 Gemini 的問題（不會紀錄對話）..."></textarea>
           <button id="btn-submit-ask" type="button" class="px-4 py-3 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-md shadow-rose-200 transition active:scale-95 shrink-0">
@@ -314,6 +265,29 @@
       <div class="px-5 py-3 border-t border-[#f2e2dc] bg-white flex items-center justify-between gap-2">
         <span class="text-[11px] text-[#8a7678]">問答僅在當下顯示，關閉即清除不留紀錄</span>
         <button id="btn-cancel-ask" type="button" class="px-4 py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600 transition">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Connect Gemini Modal -->
+  <div id="connect-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="connect-modal-title">
+    <div class="w-full max-w-md bg-[#fffaf5] border-2 border-[#f2e2dc] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#f2e2dc] bg-white">
+        <h3 id="connect-modal-title" class="text-base font-black text-[#33292a]">🔑 連結 Gemini</h3>
+        <button id="btn-close-connect" type="button" class="p-2 rounded-2xl text-[#7c6a6c] hover:text-[#33292a] hover:bg-rose-50 transition" aria-label="關閉連結視窗">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#57494a]">輸入 Gemini API Key（只存在你的手機瀏覽器）</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-rose-600 underline shrink-0">免費取得 Key</a>
+        </div>
+        <input id="input-apikey" type="password" class="w-full rounded-2xl bg-white border-2 border-[#f2e2dc] focus:border-amber-400 px-3.5 py-2.5 text-sm text-[#33292a] outline-none" placeholder="貼上 AQ. 或 AIza 開頭的 Gemini API Key..." />
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btn-clear-apikey" type="button" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600 transition">清除</button>
+          <button id="btn-save-apikey" type="button" class="px-5 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-xs font-bold text-white shadow-sm transition">儲存連結</button>
+        </div>
       </div>
     </div>
   </div>
@@ -344,6 +318,11 @@
         headline: {
           id: 'main',
           tag: '全球焦點・美中科技戰',
+          links: [
+            { label: 'CBS News', url: 'https://www.cbsnews.com/live-updates/trump-g20-press-conference-miami/' },
+            { label: 'AP 美聯社', url: 'https://www.ctvnews.ca/world/article/putin-tells-the-g20-that-russia-is-open-to-peace-with-ukraine-but-european-leaders-hit-back-hard/' },
+            { label: 'Heritage 報告', url: 'https://www.heritage.org/china/report/the-back-door-beijing-what-the-nvidia-megaspeed-scandal-reveals-about-americas-0' }
+          ],
           title: '邁阿密 G20「川習晚宴」登場 × 輝達傳暫停對中交付 4 款合規 AI 晶片',
           summary: '台灣時間今晨川普與習近平舉行「無腳本」私人晚宴，同時外媒披露輝達通知中國客戶暫停交付多款合規 AI 晶片，全球科技與地緣政治神經緊繃。',
           point: '邁阿密 G20 峰會落幕後，美國總統川普與中國國家主席習近平舉行今年第 4 度會晤（「無腳本」私人晚宴）；與此同時，外媒 15、16 日披露輝達已通知中國客戶暫停交付 L20、RTX Pro 5000 與 6000D 等合規 AI 晶片，並取消 RTX Pro 5500 小批量出貨，美國眾院也推進納入晶片管制的 2027 NDAA 法案。',
@@ -765,26 +744,61 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v4';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v12';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
     }
     const RSS_FEEDS = [
+      // 台灣與深度中文媒體
       { key: 'pts', source: '公視新聞網', kind: 'tw', url: 'https://news.pts.org.tw/xml/newsfeed.xml' },
       { key: 'cna_pol', source: '中央社', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/politics' },
       { key: 'cna_fin', source: '中央社財經', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/finance' },
+      { key: 'reporter', source: '報導者', kind: 'tw', url: 'https://www.twreporter.org/a/rss2.xml' },
+      { key: 'technews', source: '科技新報', kind: 'tw', url: 'https://technews.tw/feed/' },
+      { key: 'bnext', source: '數位時代', kind: 'tw', url: 'https://www.bnext.com.tw/rss' },
+      { key: 'cw', source: '天下雜誌', kind: 'tw', url: 'https://news.google.com/rss/search?q=site:cw.com.tw+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'bw', source: '商業周刊', kind: 'tw', url: 'https://news.google.com/rss/search?q=site:businessweekly.com.tw+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'focustw', source: 'Focus Taiwan', kind: 'tw', url: 'https://news.google.com/rss/search?q="Focus+Taiwan"+台灣+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'taiwanplus', source: 'TaiwanPlus', kind: 'tw', url: 'https://news.google.com/rss/search?q=TaiwanPlus+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'taipeitimes', source: 'Taipei Times', kind: 'tw', url: 'https://news.google.com/rss/search?q="Taipei+Times"+台灣+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+
+      // 國際權威媒體與深度財經科技（全繁體中文來源）
       { key: 'bbc_trad', source: 'BBC 中文', kind: 'intl', url: 'https://feeds.bbci.co.uk/zhongwen/trad/rss.xml' },
-      { key: 'dw_zh', source: '德國之聲', kind: 'intl', url: 'https://rss.dw.com/xml/rss-chi-all' },
       { key: 'nyt_zh', source: '紐約時報', kind: 'intl', url: 'https://cn.nytimes.com/rss/zh-hant.xml' },
+      { key: 'dw_zh', source: '德國之聲', kind: 'intl', url: 'https://rss.dw.com/xml/rss-chi-all' },
+      { key: 'udn_global', source: '轉角國際', kind: 'intl', url: 'https://global.udn.com/rss/news/1020/8662' },
+      { key: 'initium', source: '端傳媒', kind: 'intl', url: 'https://news.google.com/rss/search?q=端傳媒+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'reuters_zh', source: '路透社', kind: 'intl', url: 'https://news.google.com/rss/search?q=路透社+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'ap_zh', source: '美聯社', kind: 'intl', url: 'https://news.google.com/rss/search?q=美聯社+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'afp_zh', source: '法新社', kind: 'intl', url: 'https://news.google.com/rss/search?q=法新社+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'bloomberg_zh', source: '彭博社', kind: 'intl', url: 'https://news.google.com/rss/search?q=彭博社+OR+Bloomberg+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'ft_zh', source: '金融時報', kind: 'intl', url: 'https://news.google.com/rss/search?q=金融時報+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'wsj_zh', source: '華爾街日報', kind: 'intl', url: 'https://news.google.com/rss/search?q=華爾街日報+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'economist_zh', source: '經濟學人', kind: 'intl', url: 'https://news.google.com/rss/search?q=經濟學人+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'cnbc_zh', source: 'CNBC', kind: 'intl', url: 'https://news.google.com/rss/search?q=CNBC+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'mit_zh', source: 'MIT 科技評論', kind: 'intl', url: 'https://news.google.com/rss/search?q="MIT+Technology+Review"+OR+麻省理工科技評論+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'wired_zh', source: 'Wired', kind: 'intl', url: 'https://news.google.com/rss/search?q=Wired+科技+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'scinews_zh', source: 'Science News', kind: 'intl', url: 'https://news.google.com/rss/search?q="Science+News"+OR+科學研究+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'guardian_zh', source: '英國衛報', kind: 'intl', url: 'https://news.google.com/rss/search?q=衛報+OR+Guardian+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'aljazeera_zh', source: '半島電視台', kind: 'intl', url: 'https://news.google.com/rss/search?q=半島電視台+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'nikkei_zh', source: '日經亞洲', kind: 'intl', url: 'https://news.google.com/rss/search?q=日經亞洲+OR+Nikkei+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'nhk_zh', source: 'NHK', kind: 'intl', url: 'https://news.google.com/rss/search?q=NHK+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'asahi_zh', source: '朝日新聞', kind: 'intl', url: 'https://news.google.com/rss/search?q=朝日新聞+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'yomiuri_zh', source: '讀賣新聞', kind: 'intl', url: 'https://news.google.com/rss/search?q=讀賣新聞+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'zaobao_zh', source: '聯合早報', kind: 'intl', url: 'https://news.google.com/rss/search?q=聯合早報+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'npr_zh', source: '美國 NPR', kind: 'intl', url: 'https://news.google.com/rss/search?q=NPR+美國+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'conv_zh', source: 'The Conversation', kind: 'intl', url: 'https://news.google.com/rss/search?q="The+Conversation"+研究+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'cnn_zh', source: 'CNN 國際', kind: 'intl', url: 'https://news.google.com/rss/search?q=CNN+國際+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'cna_intl', source: '中央社國際', kind: 'intl', url: 'https://feeds.feedburner.com/rsscna/intworld' }
+      { key: 'cna_intl', source: '中央社國際', kind: 'intl', url: 'https://feeds.feedburner.com/rsscna/intworld' },
+      { key: 'france24_zh', source: '法蘭西24', kind: 'intl', url: 'https://news.google.com/rss/search?q=France+24+OR+法蘭西24+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'euronews_zh', source: '歐洲新聞台', kind: 'intl', url: 'https://news.google.com/rss/search?q=Euronews+OR+歐洲新聞台+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'aseanplus_zh', source: '南洋誌', kind: 'intl', url: 'https://news.google.com/rss/search?q=南洋誌+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'channelnewsasia_zh', source: '亞洲新聞台 CNA', kind: 'intl', url: 'https://news.google.com/rss/search?q=亞洲新聞台+OR+"Channel+NewsAsia"+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'scmp_zh', source: '南華早報', kind: 'intl', url: 'https://news.google.com/rss/search?q=南華早報+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'foreignaffairs_zh', source: '外交事務', kind: 'intl', url: 'https://news.google.com/rss/search?q="Foreign+Affairs"+OR+外交事務+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'diplomat_zh', source: '外交家', kind: 'intl', url: 'https://news.google.com/rss/search?q="The+Diplomat"+OR+外交家雜誌+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'dq_zh', source: '地球圖輯隊', kind: 'intl', url: 'https://news.google.com/rss/search?q=site:dq.yam.com+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'mindi_zh', source: '敏迪選讀', kind: 'intl', url: 'https://news.google.com/rss/search?q=敏迪選讀+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' }
     ];
 
     let state = {
@@ -841,7 +855,6 @@
 
       document.getElementById('headline-title').textContent = ed.headline ? ed.headline.title : '';
       document.getElementById('headline-summary').textContent = ed.headline ? ed.headline.summary : '';
-      document.getElementById('takeaway-text').textContent = ed.takeaway;
 
       if (state.largeFont) {
         document.body.classList.add('font-large');
@@ -920,7 +933,8 @@
               <button type="button" data-open-detail="powers:${escapeHtml(p.id)}:${escapeHtml(art.id)}" class="w-full text-left px-4 py-3 hover:bg-rose-50/40 transition block">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <div class="flex items-center gap-1.5">
-                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${aIdx + 1}</span>
+                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full ${aIdx < 2 ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-600'}">${aIdx + 1}</span>
+                    ${aIdx < 2 ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 border border-rose-200">🔥 當地頭條</span>' : ''}
                     <span class="text-[11px] font-bold text-rose-500">${escapeHtml(art.tag)}</span>
                   </div>
                   <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5 shrink-0">
@@ -973,7 +987,6 @@
 
       // Filter sections
       document.getElementById('section-headline').classList.toggle('hidden', state.filter !== 'all');
-      document.getElementById('section-takeaway').classList.toggle('hidden', state.filter !== 'all');
       document.getElementById('section-taiwan').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'taiwan'));
       document.getElementById('section-powers').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'powers'));
       document.getElementById('section-others').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'others'));
@@ -985,6 +998,32 @@
           ? 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-rose-400 text-white shadow-sm'
           : 'filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-rose-50';
       });
+    }
+
+    function getActiveDetailContext(ed) {
+      if (!state.activeDetail || !ed) return null;
+      const { section, id } = state.activeDetail;
+      let item = null;
+      let badgeText = '';
+      let headerTitle = '';
+      if (section === 'headline') {
+        item = ed.headline;
+        if (item) { badgeText = `🔥 整天頭條・${item.tag}`; headerTitle = item.title; }
+      } else if (section === 'taiwan') {
+        item = (ed.taiwan || []).find(x => x.id === id);
+        if (item) { badgeText = `🇹🇼 台灣・${item.tag}`; headerTitle = item.title; }
+      } else if (section === 'powers') {
+        const country = (ed.powers || []).find(x => x.id === id);
+        if (country) {
+          const list = country.articles || country.items || [];
+          item = list.find(a => a.id === state.activeDetail.subId) || list[0];
+          if (item) { badgeText = `${country.flag} ${country.name}・${item.tag}`; headerTitle = item.title; }
+        }
+      } else if (section === 'others') {
+        item = (ed.others || []).find(x => x.id === id);
+        if (item) { badgeText = `${item.flag || '🌍'} ${item.region || '國際'}・${item.tag}`; headerTitle = item.title; }
+      }
+      return item ? { item, badgeText, headerTitle } : null;
     }
 
     function renderDetailView(ed) {
@@ -1043,37 +1082,116 @@
 
         <div class="p-5 space-y-4 text-sm">
           <div class="bg-[#fffaf5] rounded-2xl p-3.5 border border-[#f2e2dc]">
-            <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600 mb-1.5">📌 事件完整重點</span>
-            <p class="news-body text-[#33292a] leading-relaxed font-medium">${escapeHtml(item.point)}</p>
-          </div>
-
-          <div class="bg-sky-50/50 rounded-2xl p-3.5 border border-sky-100">
-            <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 mb-1.5">🧩 前因後果（為什麼會發生）</span>
-            <p class="news-body text-[#4b3d3e] leading-relaxed">${escapeHtml(item.cause)}</p>
-          </div>
-
-          <div class="bg-amber-50/60 rounded-2xl p-3.5 border border-amber-100">
-            <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 mb-1.5">🔮 會產生什麼影響／未來走向</span>
-            <p class="news-body text-[#33292a] leading-relaxed">${escapeHtml(item.impact)}</p>
-          </div>
-
-          <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#f2e2dc]">
-            <div class="flex items-center gap-2">
-              ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 transition inline-flex items-center gap-1"><span>閱讀原文（${escapeHtml(item.source || '來源')}）</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : '<span class="text-xs text-[#8a7678]">對這則還有疑問？</span>'}
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600">📌 事件完整重點</span>
+              <span id="detail-enrich-badge" class="hidden text-[11px] font-bold text-amber-600 animate-pulse">Gemini 整理中...</span>
             </div>
-            <button id="btn-detail-ask" type="button" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-md shadow-rose-200 transition active:scale-95 inline-flex items-center gap-1.5">
-              <span>💬 站內問 Gemini 因果</span>
-            </button>
+            <p id="detail-point-text" class="news-body text-[#33292a] leading-relaxed font-medium whitespace-pre-wrap">${escapeHtml(item.point)}</p>
+          </div>
+
+          ${(() => {
+            const linkList = (Array.isArray(item.links) && item.links.length > 0)
+              ? item.links
+              : (item.link ? [{ label: item.source || item.tag || '來源', url: item.link }] : []);
+            if (linkList.length === 0) return '';
+            return `<div class="pt-1 flex flex-wrap items-center gap-2">${linkList.map(lk => `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 transition inline-flex items-center gap-1"><span>閱讀原文（${escapeHtml(lk.label)}）</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`).join('')}</div>`;
+          })()}
+
+          <!-- Inline Ask Gemini directly inside detail page -->
+          <div class="pt-3 border-t border-[#f2e2dc] space-y-2.5">
+            <span class="inline-block text-xs font-black text-rose-500">💬 針對這則新聞直接問 Gemini</span>
+            <div class="flex gap-2 items-end">
+              <textarea id="inline-ask-textarea" rows="2" class="flex-1 rounded-2xl bg-white border-2 border-[#f2e2dc] focus:border-rose-400 outline-none p-2.5 text-sm text-[#33292a] placeholder:text-[#b4a3a5] leading-relaxed" placeholder="輸入你想問的問題..."></textarea>
+              <button id="btn-inline-ask-submit" type="button" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-sm transition active:scale-95 shrink-0">送出</button>
+            </div>
+            <div id="inline-ask-answer-wrap" class="hidden rounded-2xl bg-[#fffaf5] border border-[#f2e2dc] p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-rose-500">✨ Gemini 解答</span>
+                <span id="inline-ask-loading" class="hidden text-[11px] font-bold text-amber-600 animate-pulse">思考中...</span>
+              </div>
+              <div id="inline-ask-answer-content" class="text-sm text-[#33292a] leading-relaxed whitespace-pre-wrap"></div>
+            </div>
           </div>
         </div>
       `;
 
-      document.getElementById('btn-detail-ask').addEventListener('click', () => {
-        const ctx = `${badgeText}｜${headerTitle}：${item.point} 前因後果：${item.cause} 影響：${item.impact}`;
-        openAskModal(`${badgeText} - ${headerTitle}`, ctx);
+      document.getElementById('btn-inline-ask-submit').addEventListener('click', async () => {
+        const q = document.getElementById('inline-ask-textarea').value.trim();
+        if (!q) { showToast('請先輸入想問的問題'); return; }
+        const apiKey = getSavedApiKey().trim();
+        const wrap = document.getElementById('inline-ask-answer-wrap');
+        const contentEl = document.getElementById('inline-ask-answer-content');
+        const loadingEl = document.getElementById('inline-ask-loading');
+        wrap.classList.remove('hidden');
+        if (!apiKey) {
+          loadingEl.classList.add('hidden');
+          contentEl.textContent = '請先點畫面上方的「🔑 連結 Gemini」貼上你的 API Key，就可以直接在這裡發問！';
+          return;
+        }
+        loadingEl.classList.remove('hidden');
+        contentEl.textContent = '正在整理回答...';
+        const ctx = `${badgeText}｜${headerTitle}\n重點：${item.point || ''}\n前因後果：${item.cause || ''}`;
+        const prompt = `你是一位客觀中立且擅長新聞解析的助手。請用繁體中文回答使用者的問題，語氣自然清楚、不偏頗單一立場：\n\n【新聞內容】\n${ctx}\n\n【使用者提問】\n${q}`;
+        try {
+          const reply = await callGeminiDirect(apiKey, prompt);
+          loadingEl.classList.add('hidden');
+          contentEl.textContent = reply;
+        } catch (err) {
+          loadingEl.classList.add('hidden');
+          contentEl.textContent = `無法取得回答（${err.message || '連線失敗'}）。`;
+        }
       });
 
+      if (item.isRssBoilerplate && !item._enriched && getSavedApiKey().trim()) {
+        enrichDetailItemWithGemini(item, badgeText, headerTitle);
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function callGeminiDirect(apiKey, promptText) {
+      const cleanKey = apiKey.replace(/\s+/g, '');
+      const payload = JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] });
+      let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
+        body: payload
+      });
+      let data = await res.json().catch(() => ({}));
+      if (!res.ok && res.status === 401) {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload
+        });
+        data = await res.json().catch(() => ({}));
+      }
+      if (!res.ok) {
+        throw new Error((data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`);
+      }
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      return reply ? reply.trim() : '目前沒有收到文字回覆，請換個問法再試一次。';
+    }
+
+    async function enrichDetailItemWithGemini(item, badgeText, headerTitle) {
+      const apiKey = getSavedApiKey().trim();
+      if (!apiKey) return;
+      const badge = document.getElementById('detail-enrich-badge');
+      if (badge) badge.classList.remove('hidden');
+      try {
+        const prompt = `請根據以下新聞標題與摘要，用客觀、精練、好讀的台灣繁體中文，整理出 3～4 個具體細項重點（含背景脈絡、關鍵數字或人物表態），不要重複標題，條列呈現即可：\n\n【新聞來源與標題】${badgeText}｜${headerTitle}\n【原始內容】${item.point || item.summary || ''}`;
+        const enrichedText = await callGeminiDirect(apiKey, prompt);
+        if (enrichedText) {
+          item.point = enrichedText.trim();
+          item._enriched = true;
+          item.isRssBoilerplate = false;
+          const ptEl = document.getElementById('detail-point-text');
+          if (ptEl) ptEl.textContent = item.point;
+        }
+      } catch (e) {
+      } finally {
+        if (badge) badge.classList.add('hidden');
+      }
     }
 
     function renderCalendar() {
@@ -1121,15 +1239,11 @@
     function openAskModal(title, contextText) {
       currentAskContext = contextText || '今日全球與台灣重大新聞總覽';
       document.getElementById('ask-topic-preview').textContent = `主題：${title}`;
-      document.getElementById('ask-textarea').value = contextText
-        ? '請用白話文幫我解釋這件事的前因後果，以及對台灣和未來出路的具體影響。'
-        : '';
+      document.getElementById('ask-textarea').value = '';
       document.getElementById('ask-answer-wrap').classList.add('hidden');
       document.getElementById('ask-answer-content').textContent = '';
 
-      const savedKey = getSavedApiKey();
-      document.getElementById('input-apikey').value = savedKey;
-      document.getElementById('apikey-bar').classList.toggle('hidden', !!savedKey);
+
 
       const modal = document.getElementById('ask-modal');
       modal.classList.remove('hidden');
@@ -1156,9 +1270,8 @@
       wrap.classList.remove('hidden');
 
       if (!apiKey) {
-        document.getElementById('apikey-bar').classList.remove('hidden');
         loadingEl.classList.add('hidden');
-        contentEl.textContent = '請先在上方「🔑 API Key」貼上你的 Gemini API Key（免費取得後只存在你的瀏覽器中），就能直接在這裡得到即時回答！';
+        contentEl.textContent = '請先點畫面上方的「🔑 連結 Gemini」按鈕貼上你的 API Key，再回來送出問題即可！';
         return;
       }
 
@@ -1167,19 +1280,32 @@
 
       const fullPrompt = `你是一位客觀中立且親切的新聞解析師。請秉持多方觀點平衡與事實查核原則，用繁體中文與淺顯易懂的白話文回答使用者的問題（不偏頗單一立場，並重點說明前因後果、對台灣的影響或對未來產業與職涯出路的啟示）：\n\n【新聞內容】\n${currentAskContext}\n\n【使用者提問】\n${q}`;
 
+      const cleanKey = apiKey.replace(/\s+/g, '');
+      const payload = JSON.stringify({
+        contents: [{ parts: [{ text: fullPrompt }] }]
+      });
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: fullPrompt }] }]
-          })
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': cleanKey
+          },
+          body: payload
         });
-        const data = await res.json();
+        let data = await res.json().catch(() => ({}));
+        if (!res.ok && res.status === 401) {
+          res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+          data = await res.json().catch(() => ({}));
+        }
         loadingEl.classList.add('hidden');
         if (!res.ok) {
-          const errMsg = (data && data.error && data.error.message) ? data.error.message : '連線失敗';
-          contentEl.textContent = `無法取得回答（${errMsg}）。請確認你的 API Key 是否正確。`;
+          const errMsg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
+          contentEl.textContent = `無法取得回答（${errMsg}）。請確認你的 API Key 是否正確或是否有綁定 Gemini API 權限。`;
           return;
         }
         const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -1262,6 +1388,27 @@
       return data.items.map(it => ({ ...it, _source: feedObj.source, _kind: feedObj.kind }));
     }
 
+        function normalizeForCompare(str) {
+      return String(str || '').replace(/[\s\p{P}\p{S}|｜—–-]+/gu, '').toLowerCase();
+    }
+
+    function isDuplicateText(a, b) {
+      const na = normalizeForCompare(a);
+      const nb = normalizeForCompare(b);
+      if (!na || !nb) return false;
+      if (na === nb) return true;
+      if (nb.startsWith(na.slice(0, Math.min(18, na.length))) && Math.abs(nb.length - na.length) < 18) return true;
+      if (na.startsWith(nb.slice(0, Math.min(18, nb.length))) && Math.abs(na.length - nb.length) < 18) return true;
+      return false;
+    }
+
+    function buildCleanPoint(title, desc, srcName) {
+      if (desc && !isDuplicateText(title, desc)) {
+        return desc;
+      }
+      return `此則為「${srcName || '即時快訊'}」快訊（來源僅提供標題，尚未附帶全文摘要）。可直接點下方「閱讀原文」看完整報導，或點頂部「🔑 連結 Gemini」後自動整理條列細項。`;
+    }
+
     function classifyPowerNews(items) {
       const buckets = {
         us: { id: 'us', flag: '🇺🇸', name: '美國', headerBg: 'bg-sky-50 border-b border-sky-100', badgeClass: 'bg-white text-sky-600 border-sky-200', items: [] },
@@ -1274,7 +1421,9 @@
 
       items.forEach((it, idx) => {
         const title = stripHtmlTags(it.title);
-        const desc = stripHtmlTags(it.description).slice(0, 140) || title;
+        const rawFull = stripHtmlTags(it.content || it.description);
+        const desc = rawFull.slice(0, 1200) || title;
+        const shortSummary = stripHtmlTags(it.description).slice(0, 180) || title;
         const srcName = it._source || '國際媒體';
         const text = `${title} ${desc}`;
         const entry = {
@@ -1284,22 +1433,23 @@
           tag: srcName,
           source: srcName,
           title,
-          summary: desc,
-          point: `${title}。${desc}`,
-          cause: `本則整合自 ${srcName} 即時報導。點擊下方「站內問 Gemini 因果」可進一步交叉比對多方觀點與完整前因後果。`,
+          summary: shortSummary,
+          point: buildCleanPoint(title, desc, srcName),
+          isRssBoilerplate: true,
+          cause: `本則整合自 ${srcName} 即時報導。本則新聞已納入多方媒體交叉整理，點擊上方「閱讀原文」可看完整報導。`,
           impact: '點擊「閱讀原文」看完整報導，或用站內 Gemini 分析對台灣產業與未來出路的影響。',
           link: it.link || ''
         };
 
-        if (/美國|川普|白宮|華府|聯準會|美軍|輝達|蘋果|\bUS\b|\bU\.S\.\b|Trump|White House|Washington|Pentagon|Nvidia/i.test(text) && buckets.us.items.length < 3) {
+        if (/美國|川普|白宮|華府|聯準會|美軍|輝達|蘋果|\bUS\b|\bU\.S\.\b|Trump|White House|Washington|Pentagon|Nvidia/i.test(text) && buckets.us.items.length < 6) {
           buckets.us.items.push(entry);
-        } else if (/中國|北京|習近平|上海|大陸|港股|人民幣|China|Beijing|Xi Jinping|Chinese/i.test(text) && buckets.cn.items.length < 3) {
+        } else if (/中國|北京|習近平|上海|大陸|港股|人民幣|China|Beijing|Xi Jinping|Chinese/i.test(text) && buckets.cn.items.length < 6) {
           buckets.cn.items.push(entry);
-        } else if (/俄羅斯|俄烏|普丁|莫斯科|烏克蘭|克里姆林|Russia|Ukraine|Putin|Moscow|Kremlin/i.test(text) && buckets.ru.items.length < 3) {
+        } else if (/俄羅斯|俄烏|普丁|莫斯科|烏克蘭|克里姆林|Russia|Ukraine|Putin|Moscow|Kremlin/i.test(text) && buckets.ru.items.length < 6) {
           buckets.ru.items.push(entry);
-        } else if (/日本|東京|日圓|高市|日銀|自衛隊|Japan|Tokyo|Yen|Takaichi/i.test(text) && buckets.jp.items.length < 3) {
+        } else if (/日本|東京|日圓|高市|日銀|自衛隊|Japan|Tokyo|Yen|Takaichi/i.test(text) && buckets.jp.items.length < 6) {
           buckets.jp.items.push(entry);
-        } else if (/韓國|南韓|首爾|北韓|平壤|三星|海力士|李在明|Korea|Seoul|Pyongyang|Samsung/i.test(text) && buckets.kr.items.length < 3) {
+        } else if (/韓國|南韓|首爾|北韓|平壤|三星|海力士|李在明|Korea|Seoul|Pyongyang|Samsung/i.test(text) && buckets.kr.items.length < 6) {
           buckets.kr.items.push(entry);
         } else {
           if (/歐盟|歐洲|德國|法國|英國|EU\b|Europe|Germany|France|UK\b|Britain/i.test(text)) { entry.flag = '🇪🇺'; entry.region = '歐洲動態'; }
@@ -1316,10 +1466,10 @@
             tag: '多源追蹤',
             source: '綜合即時',
             title: `目前最新快訊尚無 ${b.name} 新增頭條`,
-            summary: `可點擊進入並使用「站內問 Gemini 因果」查詢 ${b.name} 今日多方綜合動態。`,
+            summary: `持續追蹤 ${b.name} 今日多方綜合動態。`,
             point: `最新一批即時快訊中暫無 ${b.name} 獨立頭條。`,
             cause: '即時新聞依時間排序，可能暫由其他區域要聞居前。',
-            impact: '可直接點下方「站內問 Gemini 因果」查詢最新進展。',
+            impact: '可點頂部「問 Gemini」按鈕隨時提問。',
             link: ''
           }
         ];
@@ -1333,7 +1483,7 @@
         };
       });
 
-      return { powers, others: others.slice(0, 5) };
+      return { powers, others: others.slice(0, 10) };
     }
 
     const TR_CACHE_KEY = 'news_radar_tr_v2';
@@ -1353,11 +1503,12 @@
       const apiKey = typeof getSavedApiKey === 'function' ? getSavedApiKey() : '';
       if (!apiKey || texts.length === 0) return;
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const cleanKey = apiKey.replace(/\s+/g, '');
+        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
         const prompt = `請將以下 JSON 陣列中的每一段英文新聞標題或摘要，翻譯成自然流暢的台灣繁體中文，維持原本順序並只回傳純 JSON 字串陣列（不要加 markdown 標記）：\n${JSON.stringify(texts)}`;
         const res = await fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
         });
         if (!res.ok) return;
@@ -1424,7 +1575,7 @@
       };
       if (ed.headline) collectEntry(ed.headline);
       (ed.taiwan || []).forEach(collectEntry);
-      (ed.powers || []).forEach(p => (p.items || []).forEach(collectEntry));
+      (ed.powers || []).forEach(p => (p.articles || p.items || []).forEach(collectEntry));
       (ed.others || []).forEach(collectEntry);
 
       const uniqueTexts = [...new Set(targets.map(t => t.obj[t.key]))];
@@ -1456,17 +1607,16 @@
       }
       if (Array.isArray(ed.powers) && Array.isArray(baseEd?.powers)) {
         ed.powers.forEach((p, pIdx) => {
-          const baseItems = baseEd.powers[pIdx]?.items || [];
-          p.items = (p.items || []).filter(it => !needsTranslation(it.title));
-          // Clean any untranslated summary to match translated title
-          p.items.forEach(it => {
+          const baseItems = baseEd.powers[pIdx]?.articles || baseEd.powers[pIdx]?.items || [];
+          const list = (p.articles || p.items || []).filter(it => !needsTranslation(it.title));
+          list.forEach(it => {
             if (needsTranslation(it.summary)) it.summary = it.title;
           });
-          // Ensure at least 2 Chinese articles per country
           let bi = 0;
-          while (p.items.length < 2 && bi < baseItems.length) {
-            p.items.push(JSON.parse(JSON.stringify(baseItems[bi++])));
+          while (list.length < 2 && bi < baseItems.length) {
+            list.push(JSON.parse(JSON.stringify(baseItems[bi++])));
           }
+          p.articles = list;
         });
       }
       if (Array.isArray(ed.others)) {
@@ -1481,13 +1631,13 @@
 
       const syncPoint = (item) => {
         if (!item) return;
-        if (item.title && item.summary) {
-          item.point = `${item.title}。${item.summary}`;
+        if (!item.point || needsTranslation(item.point) || isDuplicateText(item.title, item.point)) {
+          item.point = buildCleanPoint(item.title, item.summary, item.source || item.tag);
         }
       };
       if (ed.headline) syncPoint(ed.headline);
       (ed.taiwan || []).forEach(syncPoint);
-      (ed.powers || []).forEach(p => (p.items || []).forEach(syncPoint));
+      (ed.powers || []).forEach(p => (p.articles || p.items || []).forEach(syncPoint));
       (ed.others || []).forEach(syncPoint);
 
       if (ed.radar && ed.radar[1] && ed.headline) {
@@ -1502,6 +1652,60 @@
         localStorage.setItem(TR_CACHE_KEY, JSON.stringify(trCache));
       } catch (e) {}
       return ed;
+    }
+
+        function attachRelatedSourceLinks(entry, allPool) {
+      if (!entry) return entry;
+      const baseLinks = [];
+      if (entry.link) baseLinks.push({ label: entry.source || entry.tag || '來源', url: entry.link });
+      const titleTokens = (entry.title || '').match(/[\u4e00-\u9fff]{2,}|[A-Za-z0-9]{3,}/g) || [];
+      if (titleTokens.length > 0 && Array.isArray(allPool)) {
+        allPool.forEach(cand => {
+          if (!cand || !cand.link || cand.link === entry.link) return;
+          const src = cand._source || cand.source || '';
+          if (!src || baseLinks.some(b => b.label === src)) return;
+          const cText = `${cand.title || ''} ${cand.description || ''}`;
+          let hits = 0;
+          for (const tk of titleTokens) {
+            if (cText.includes(tk)) hits++;
+          }
+          if (hits >= 2 && baseLinks.length < 4) {
+            baseLinks.push({ label: src, url: cand.link });
+          }
+        });
+      }
+      entry.links = baseLinks;
+      return entry;
+    }
+
+        const LAST_NOTIFIED_KEY = 'news_radar_last_notified_v1';
+    function updateNotifyBtnUI() {
+      const btn = document.getElementById('btn-notify-toggle');
+      if (!btn) return;
+      if (!('Notification' in window)) {
+        btn.classList.add('hidden');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        btn.textContent = '🔔 已開通知';
+        btn.className = 'px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-700 transition';
+      } else {
+        btn.textContent = '🔔 通知';
+        btn.className = 'px-2 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-700 transition';
+      }
+    }
+
+    function maybeNotifyHeadline(ed) {
+      try {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        if (!ed || !ed.headline || !ed.headline.title) return;
+        const last = localStorage.getItem(LAST_NOTIFIED_KEY) || '';
+        if (last === ed.headline.title) return;
+        localStorage.setItem(LAST_NOTIFIED_KEY, ed.headline.title);
+        new Notification(`🔥 ${ed.headline.title}`, {
+          body: ed.headline.summary || '點開新聞雷達查看最新完整報導'
+        });
+      } catch (e) {}
     }
 
     async function fetchLiveNews(manual = false) {
@@ -1520,30 +1724,39 @@
         const twItemsRaw = allItems.filter(it => it._kind === 'tw');
         const intlItemsRaw = allItems.filter(it => it._kind === 'intl');
 
-        // Interleave PTS and CNA for Taiwan
-        const ptsList = twItemsRaw.filter(it => it._source === '公視新聞網').slice(0, 3);
-        const cnaTwList = twItemsRaw.filter(it => it._source !== '公視新聞網').slice(0, 3);
+        // Round-robin interleave across all Taiwan & local tech/business media
+        const twBySource = {};
+        twItemsRaw.forEach(it => {
+          const s = it._source || '台灣媒體';
+          if (!twBySource[s]) twBySource[s] = [];
+          twBySource[s].push(it);
+        });
+        const twLists = Object.values(twBySource);
         const twMixed = [];
-        for (let i = 0; i < 3; i++) {
-          if (ptsList[i]) twMixed.push(ptsList[i]);
-          if (cnaTwList[i]) twMixed.push(cnaTwList[i]);
+        const twMax = twLists.reduce((m, l) => Math.max(m, l.length), 0);
+        for (let i = 0; i < twMax; i++) {
+          twLists.forEach(list => { if (list[i]) twMixed.push(list[i]); });
         }
+        const cnaTwList = twItemsRaw.filter(it => /中央社|天下|商周|科技新報|數位時代/.test(it._source || '')).slice(0, 3);
 
-        const taiwan = twMixed.slice(0, 5).map((it, idx) => {
+        const taiwan = twMixed.slice(0, 7).map((it, idx) => {
           const title = stripHtmlTags(it.title);
-          const desc = stripHtmlTags(it.description).slice(0, 140) || title;
+          const rawFull = stripHtmlTags(it.content || it.description);
+        const desc = rawFull.slice(0, 1200) || title;
+        const shortSummary = stripHtmlTags(it.description).slice(0, 180) || title;
           const srcName = it._source || '台灣媒體';
-          return {
+          return attachRelatedSourceLinks({
             id: `tw-live-${idx}`,
             tag: srcName,
             source: srcName,
             title,
-            summary: desc,
-            point: `${title}。${desc}`,
-            cause: `本則摘自 ${srcName} 即時報導。點擊下方「站內問 Gemini 因果」可立即交叉比對各家觀點與完整背景。`,
+            summary: shortSummary,
+            point: buildCleanPoint(title, desc, srcName),
+          isRssBoilerplate: true,
+            cause: `本則摘自 ${srcName} 即時報導。本則新聞已納入台灣焦點整理，可點「閱讀原文」查看完整內容。`,
             impact: '點擊「閱讀原文」看報導全文，或用站內 Gemini 分析對個人生活與產業的影響。',
             link: it.link || ''
-          };
+          }, allItems);
         });
 
         // Round-robin interleave across all international media sources
@@ -1565,7 +1778,9 @@
         const { powers, others } = classifyPowerNews(intlMixed);
         const topIntl = intlMixed[0] || twMixed[0];
         const topTitle = stripHtmlTags(topIntl.title);
-        const topDesc = stripHtmlTags(topIntl.description).slice(0, 140) || topTitle;
+        const topRawFull = stripHtmlTags(topIntl.content || topIntl.description);
+        const topDesc = topRawFull.slice(0, 1200) || topTitle;
+        const topShortSummary = stripHtmlTags(topIntl.description).slice(0, 180) || topTitle;
         const topSrc = topIntl._source || '國際媒體';
         const slot = getTodaySlotInfo();
 
@@ -1582,13 +1797,14 @@
             tag: topSrc,
             source: topSrc,
             title: topTitle,
-            summary: topDesc,
-            point: `${topTitle}。${topDesc}`,
-            cause: `本則為 ${topSrc} 即時國際頭條。點下方「站內問 Gemini 因果」可自動結合多方觀點進行深度解析。`,
-            impact: '點擊下方「站內問 Gemini 因果」即可深入解析這則頭條對台灣與全球局勢的連鎖效應。',
+            summary: topShortSummary,
+            point: buildCleanPoint(topTitle, topDesc, topSrc),
+            isRssBoilerplate: true,
+            cause: `本則為 ${topSrc} 即時國際頭條。本則為今日重點國際頭條，可點「閱讀原文」查看完整內容。`,
+            impact: '可點頂部「問 Gemini」按鈕隨時針對這則頭條提問。',
             link: topIntl.link || ''
           },
-          takeaway: `已綜合路透社、美聯社、法新社、BBC、NPR、德國之聲、金融時報、華爾街日報、經濟學人、紐約時報、CNN 與台灣公視／中央社等多方來源完成 ${slot.dateLabel} ${slot.edition}更新（台灣 ${taiwan.length} 則、國際 ${others.length} 則及美中俄日韓焦點），點任一卡片可看來源原文或站內問 Gemini！`,
+          takeaway: `已綜合路透社、美聯社、法新社、BBC、NPR、德國之聲、金融時報、華爾街日報、經濟學人、紐約時報、CNN 與台灣公視／中央社等多方來源完成 ${slot.dateLabel} ${slot.edition}更新（台灣 ${taiwan.length} 則、國際 ${others.length} 則及美中俄日韓焦點），點任一卡片可看完整重點與來源原文。`,
           taiwan,
           powers,
           others,
@@ -1617,6 +1833,20 @@
         };
 
         await translateEditionEntries(liveEdition);
+        attachRelatedSourceLinks(liveEdition.headline, allItems);
+        const scoreArticle = (it) => {
+          const t = `${it.title || ''} ${it.summary || ''}`;
+          let sc = (it.links ? it.links.length : 1) * 10;
+          if (/總統|峰會|戰爭|停火|關稅|晶片|半導體|AI|央行|利率|國防|制裁|選舉|協議|條約|核|股市|經濟/.test(t)) sc += 5;
+          return sc;
+        };
+        (liveEdition.powers || []).forEach(p => {
+          const list = p.articles || p.items || [];
+          list.forEach(it => attachRelatedSourceLinks(it, allItems));
+          list.sort((a, b) => scoreArticle(b) - scoreArticle(a));
+          list.forEach((it, idx) => { it.isLocalHeadline = idx < 2; });
+        });
+        (liveEdition.others || []).forEach(it => attachRelatedSourceLinks(it, allItems));
         EDITIONS[slot.dateKey] = liveEdition;
         state.currentDate = slot.dateKey;
         state.activeDetail = null;
@@ -1627,6 +1857,7 @@
         } catch (e) {}
 
         render();
+        maybeNotifyHeadline(liveEdition);
         if (manual) showToast('已更新為最新多源即時新聞！');
       } catch (err) {
         if (manual) showToast('目前無法連線外部新聞源，先顯示既有版本');
@@ -1646,6 +1877,42 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       loadFontPref();
+      updateNotifyBtnUI();
+      const notifyBtn = document.getElementById('btn-notify-toggle');
+      if (notifyBtn) {
+        notifyBtn.addEventListener('click', async () => {
+          if (!('Notification' in window)) {
+            showToast('此瀏覽器不支援網頁通知');
+            return;
+          }
+          if (Notification.permission === 'granted') {
+            const ed = getCurrentEdition();
+            if (ed && ed.headline) {
+              try {
+                new Notification(`🔥 ${ed.headline.title}`, { body: ed.headline.summary || '' });
+              } catch (e) {}
+            }
+            showToast('頭條通知已開啟（有新頭條會自動跳出）');
+            return;
+          }
+          if (Notification.permission === 'denied') {
+            showToast('通知權限已被瀏覽器封鎖，請到手機設定中開啟');
+            return;
+          }
+          try {
+            const perm = await Notification.requestPermission();
+            updateNotifyBtnUI();
+            if (perm === 'granted') {
+              showToast('已開啟頭條通知！');
+              maybeNotifyHeadline(getCurrentEdition());
+            } else {
+              showToast('未允許通知權限');
+            }
+          } catch (e) {
+            showToast('目前裝置不支援網頁通知');
+          }
+        });
+      }
       loadCachedLiveEditions();
       const todaySlot = getTodaySlotInfo();
       const existingToday = EDITIONS[todaySlot.dateKey];
@@ -1720,12 +1987,48 @@
       // In-App Ask Gemini Modal
       document.getElementById('btn-open-global-ask').addEventListener('click', () => {
         const ed = getCurrentEdition();
-        const summaryCtx = `${ed.dateLabel} ${ed.edition}｜頭條：${ed.headline ? ed.headline.title : ''}｜總結：${ed.takeaway}`;
-        openAskModal('自由提問（今日新聞與未來趨勢）', summaryCtx);
+        const detail = getActiveDetailContext(ed);
+        if (detail) {
+          const { item, badgeText, headerTitle } = detail;
+          const ctx = `${badgeText}｜${headerTitle}\n重點：${item.point || item.summary || ''}\n前因後果：${item.cause || ''}\n影響：${item.impact || ''}`;
+          openAskModal(`${badgeText}｜${headerTitle}`, ctx);
+        } else {
+          const summaryCtx = `${ed.dateLabel} ${ed.edition}｜頭條：${ed.headline ? ed.headline.title : ''}｜總結：${ed.takeaway}`;
+          openAskModal('今日新聞與未來趨勢', summaryCtx);
+        }
       });
 
-      document.getElementById('btn-toggle-apikey').addEventListener('click', () => {
-        document.getElementById('apikey-bar').classList.toggle('hidden');
+      function updateConnectButtonState() {
+        const hasKey = !!getSavedApiKey().trim();
+        const btn = document.getElementById('btn-connect-gemini');
+        const lbl = document.getElementById('connect-btn-label');
+        if (!btn || !lbl) return;
+        if (hasKey) {
+          lbl.textContent = '已連結 Gemini';
+          btn.className = 'shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-[11px] font-bold text-emerald-700 transition active:scale-95 whitespace-nowrap';
+        } else {
+          lbl.textContent = '連結 Gemini';
+          btn.className = 'shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-[11px] font-bold text-amber-800 transition active:scale-95 whitespace-nowrap';
+        }
+      }
+      updateConnectButtonState();
+
+      function openConnectModal() {
+        document.getElementById('input-apikey').value = getSavedApiKey();
+        const modal = document.getElementById('connect-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeConnectModal() {
+        const modal = document.getElementById('connect-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('btn-connect-gemini').addEventListener('click', openConnectModal);
+      document.getElementById('btn-close-connect').addEventListener('click', closeConnectModal);
+      document.getElementById('connect-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'connect-modal') closeConnectModal();
       });
 
       document.getElementById('btn-save-apikey').addEventListener('click', () => {
@@ -1733,18 +2036,20 @@
         try {
           localStorage.setItem(API_KEY_STORAGE, val);
         } catch (e) {}
+        updateConnectButtonState();
         if (val) {
-          document.getElementById('apikey-bar').classList.add('hidden');
-          showToast('已儲存 API Key，現在可以直接發問！');
+          closeConnectModal();
+          showToast('已連結 Gemini，現在可以直接發問！');
         } else {
-          showToast('已清除 API Key');
+          showToast('請貼上有效的 API Key');
         }
       });
 
-      document.querySelectorAll('.quick-q-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('ask-textarea').value = btn.dataset.quickQ;
-        });
+      document.getElementById('btn-clear-apikey').addEventListener('click', () => {
+        document.getElementById('input-apikey').value = '';
+        try { localStorage.removeItem(API_KEY_STORAGE); } catch (e) {}
+        updateConnectButtonState();
+        showToast('已清除 Gemini 連結');
       });
 
       document.getElementById('btn-submit-ask').addEventListener('click', askGeminiInApp);
@@ -1754,17 +2059,7 @@
         if (e.target.id === 'ask-modal') closeAskModal();
       });
 
-      document.getElementById('btn-copy-prompt').addEventListener('click', () => {
-        copyTextSafe(HALF_DAY_PROMPT, '已複製半天更新提示詞');
-      });
 
-      document.getElementById('btn-reset-default').addEventListener('click', () => {
-        state.currentDate = '2026-12-16';
-        state.filter = 'all';
-        state.activeDetail = null;
-        render();
-        showToast('已回到最新一期（12/16 00:00）');
-      });
     });
   </script>
 </body>
