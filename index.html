@@ -2037,26 +2037,48 @@
     async function callGeminiDirect(apiKey, promptText) {
       const cleanKey = String(apiKey || '').replace(/[^\x21-\x7E]/g, '').replace(/^["']|["']$/g, '');
       if (!cleanKey) throw new Error('未設定 API Key');
-      const payload = JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] });
-      const models = ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
+      const WORKING_MODEL_KEY = 'daily_news_working_model_v1';
+      let cachedModel = '';
+      try { cachedModel = localStorage.getItem(WORKING_MODEL_KEY) || ''; } catch (e) {}
+      const baseModels = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-neon', 'gemini-4-carbon'];
+      const models = cachedModel ? [cachedModel, ...baseModels.filter(m => m !== cachedModel)] : baseModels;
+      const fastPayload = JSON.stringify({
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { thinkingConfig: { thinkingLevel: 'low' } }
+      });
+      const plainPayload = JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] });
       const modelErrors = [];
+
+      const saveWorkingModel = (m) => {
+        try { localStorage.setItem(WORKING_MODEL_KEY, m); } catch (e) {}
+      };
 
       for (const model of models) {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 22000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 16000) : null;
         try {
+          const useFast = /gemini-4|gemini-3\.[568]/i.test(model);
           let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: payload,
+            body: useFast ? fastPayload : plainPayload,
             ...(ctrl ? { signal: ctrl.signal } : {})
           });
           let data = await res.json().catch(() => ({}));
+          if (!res.ok && res.status === 400 && useFast && /thinking/i.test(data?.error?.message || '')) {
+            res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: plainPayload,
+              ...(ctrl ? { signal: ctrl.signal } : {})
+            });
+            data = await res.json().catch(() => ({}));
+          }
           if (!res.ok && res.status === 401) {
             res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
-              body: payload,
+              body: plainPayload,
               ...(ctrl ? { signal: ctrl.signal } : {})
             });
             data = await res.json().catch(() => ({}));
@@ -2064,7 +2086,10 @@
           if (res.ok) {
             const parts = data?.candidates?.[0]?.content?.parts || [];
             const reply = parts.map(p => p.text || '').join('').trim();
-            if (reply) return reply;
+            if (reply) {
+              saveWorkingModel(model);
+              return reply;
+            }
             modelErrors.push(`${model}: 回傳空白`);
             continue;
           }
@@ -2084,7 +2109,7 @@
         }
       }
 
-      // Fallback 1: Google Interactions API (recommended for latest Gemini models)
+      // Fallback 1: Google Interactions API
       for (const model of ['gemini-4-hydrogen', 'gemini-3.5-flash-lite']) {
         try {
           const iRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(cleanKey)}`, {
@@ -2116,13 +2141,16 @@
             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: payload
+              body: plainPayload
             });
             if (res.ok) {
               const data = await res.json().catch(() => ({}));
               const parts = data?.candidates?.[0]?.content?.parts || [];
               const reply = parts.map(p => p.text || '').join('').trim();
-              if (reply) return reply;
+              if (reply) {
+                saveWorkingModel(model);
+                return reply;
+              }
             }
           }
         }
@@ -2430,7 +2458,7 @@
         return { ...it, title: cleanTitle, _source: realSource, _feedSource: feedObj.source, _kind: feedObj.kind, _ts: pt.ts, _pubLabel: pt.label };
       });
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 2800) : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 2200) : null;
       try {
         const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
         const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
@@ -2444,19 +2472,19 @@
       } finally {
         if (timer) clearTimeout(timer);
       }
-      // Fallback: XML via independent CORS proxies (each gets its own fresh timeout)
+      // Fallback: race independent CORS proxies in parallel for fastest response
       if (typeof DOMParser !== 'undefined') {
         const proxyUrls = [
           `https://api.allorigins.win/raw?url=${encodeURIComponent(feedObj.url)}`,
           `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedObj.url)}`,
           `https://corsproxy.io/?${encodeURIComponent(feedObj.url)}`
         ];
-        for (const proxyUrl of proxyUrls) {
+        const tryProxy = async (proxyUrl) => {
           const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 2800) : null;
+          const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 2400) : null;
           try {
             const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
-            if (!res2.ok) continue;
+            if (!res2.ok) throw new Error('proxy HTTP ' + res2.status);
             const xmlText = await res2.text();
             const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
             const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 15);
@@ -2469,11 +2497,14 @@
               })).filter(x => x.title);
               if (parsed.length > 0) return mapItems(parsed);
             }
-          } catch (err) {
+            throw new Error('empty xml');
           } finally {
             if (timerP) clearTimeout(timerP);
           }
-        }
+        };
+        try {
+          return await Promise.any(proxyUrls.map(tryProxy));
+        } catch (err) {}
       }
       throw new Error('RSS fetch failed');
     }
@@ -2726,10 +2757,10 @@
         await translateBatchWithGemini(uncached);
       }
 
-      // Translate any remaining uncached strings in polite batches of 3
+      // Translate any remaining uncached strings in fast batches of 8
       const stillUncached = uncached.filter(t => !trCache[t]);
-      for (let i = 0; i < stillUncached.length; i += 3) {
-        const batch = stillUncached.slice(i, i + 3);
+      for (let i = 0; i < stillUncached.length; i += 8) {
+        const batch = stillUncached.slice(i, i + 8);
         await Promise.allSettled(batch.map(t => translateSingleToZhTW(t)));
       }
 
