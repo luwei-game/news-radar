@@ -2533,55 +2533,58 @@
         }
         return { ...it, title: cleanTitle, _source: realSource, _feedSource: feedObj.source, _kind: feedObj.kind, _ts: pt.ts, _pubLabel: pt.label };
       });
-      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 2200) : null;
-      try {
-        const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
-        const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
-        if (res.ok) {
+      const tryRss2Json = async () => {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 2000) : null;
+        try {
+          const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
+          const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
+          if (!res.ok) throw new Error('rss2json HTTP ' + res.status);
           const data = await res.json();
           if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
             return mapItems(data.items);
           }
+          throw new Error('rss2json empty');
+        } finally {
+          if (timer) clearTimeout(timer);
         }
-      } catch (e) {
-      } finally {
-        if (timer) clearTimeout(timer);
-      }
-      // Fallback: race independent CORS proxies in parallel for fastest response
+      };
+      const tasks = [tryRss2Json()];
       if (typeof DOMParser !== 'undefined') {
         const proxyUrls = [
           `https://api.allorigins.win/raw?url=${encodeURIComponent(feedObj.url)}`,
           `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedObj.url)}`,
           `https://corsproxy.io/?${encodeURIComponent(feedObj.url)}`
         ];
-        const tryProxy = async (proxyUrl) => {
-          const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 2400) : null;
-          try {
-            const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
-            if (!res2.ok) throw new Error('proxy HTTP ' + res2.status);
-            const xmlText = await res2.text();
-            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-            const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 15);
-            if (nodes.length > 0) {
-              const parsed = nodes.map(n => ({
-                title: (n.querySelector('title')?.textContent || '').trim(),
-                link: (n.querySelector('link')?.textContent || n.querySelector('link')?.getAttribute('href') || '').trim(),
-                description: (n.querySelector('description, summary')?.textContent || '').trim(),
-                pubDate: (n.querySelector('pubDate, published, updated')?.textContent || '').trim()
-              })).filter(x => x.title);
-              if (parsed.length > 0) return mapItems(parsed);
+        proxyUrls.forEach(proxyUrl => {
+          tasks.push((async () => {
+            const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 2200) : null;
+            try {
+              const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
+              if (!res2.ok) throw new Error('proxy HTTP ' + res2.status);
+              const xmlText = await res2.text();
+              const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+              const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 15);
+              if (nodes.length > 0) {
+                const parsed = nodes.map(n => ({
+                  title: (n.querySelector('title')?.textContent || '').trim(),
+                  link: (n.querySelector('link')?.textContent || n.querySelector('link')?.getAttribute('href') || '').trim(),
+                  description: (n.querySelector('description, summary')?.textContent || '').trim(),
+                  pubDate: (n.querySelector('pubDate, published, updated')?.textContent || '').trim()
+                })).filter(x => x.title);
+                if (parsed.length > 0) return mapItems(parsed);
+              }
+              throw new Error('empty xml');
+            } finally {
+              if (timerP) clearTimeout(timerP);
             }
-            throw new Error('empty xml');
-          } finally {
-            if (timerP) clearTimeout(timerP);
-          }
-        };
-        try {
-          return await Promise.any(proxyUrls.map(tryProxy));
-        } catch (err) {}
+          })());
+        });
       }
+      try {
+        return await Promise.any(tasks);
+      } catch (err) {}
       throw new Error('RSS fetch failed');
     }
 
@@ -3067,16 +3070,16 @@
             return dom || '國際媒體';
           };
 
-          const [gData, gdeltEng, gdeltZh, spaceData, gFoodData, gTravelData, gdeltFoodZh, gdeltTravelZh] = await Promise.all([
+          const [gData, gdeltEng, gdeltZh, spaceData, gFoodData, gTravelData] = await Promise.all([
             fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h'),
             fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6'),
             fetchJson('https://content.guardianapis.com/search?api-key=test&section=food&page-size=10&order-by=newest&show-fields=trailText'),
-            fetchJson('https://content.guardianapis.com/search?api-key=test&section=travel&page-size=10&order-by=newest&show-fields=trailText'),
-            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台北 OR 台南 OR 日本 OR 東京 OR 大阪 OR 韓國 OR 首爾 OR 釜山) (美食 OR 餐廳 OR 拉麵 OR 烤肉 OR 小吃 OR 米其林) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d'),
-            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 日本 OR 東京 OR 京都 OR 北海道 OR 韓國 OR 首爾 OR 釜山 OR 泰國 OR 歐洲) (旅遊 OR 景點 OR 飯店 OR 自由行 OR 溫泉 OR 賞楓) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')
+            fetchJson('https://content.guardianapis.com/search?api-key=test&section=travel&page-size=10&order-by=newest&show-fields=trailText')
           ]);
+          const gdeltFoodZh = null;
+          const gdeltTravelZh = null;
 
           if (gData && gData.response && Array.isArray(gData.response.results)) {
             gData.response.results.forEach(it => {
@@ -3513,14 +3516,14 @@
             localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(cached));
           } catch (e) {}
 
-          const userIsReading = isFinal && stage1Rendered && (Boolean(state.activeDetail) || (typeof window !== 'undefined' && (window.scrollY || 0) > 80));
-          if (userIsReading) {
-            // Do not jump or swap cards while the user is actively reading/scrolling!
-            return true;
-          }
-
           EDITIONS[slot.dateKey] = liveEdition;
           state.currentDate = slot.dateKey;
+
+          const userIsReading = !manual && isFinal && stage1Rendered && (Boolean(state.activeDetail) || (typeof window !== 'undefined' && (window.scrollY || 0) > 80 && state.filter !== 'food_travel'));
+          if (userIsReading) {
+            // Do not jump or swap cards while the user is actively reading/scrolling in background!
+            return true;
+          }
           if (!isFinal && manual) state.activeDetail = null;
           render();
           if (isFinal) {
@@ -3533,7 +3536,10 @@
         };
 
         // Stage 1: Instant First Paint (~1-2s via Direct CORS APIs + first 6 core RSS feeds)
-        const firstCoreBatch = coreFeeds.slice(0, BATCH_SIZE);
+        const ftPriorityFeeds = (!cachedFoodTravel || state.filter === 'food_travel')
+          ? coreFeeds.filter(f => f.kind === 'food_strict' || f.kind === 'travel_strict')
+          : [];
+        const firstCoreBatch = [...new Set([...ftPriorityFeeds, ...coreFeeds.slice(0, BATCH_SIZE)])];
         const [directRes, firstSettled] = await Promise.all([
           fetchDirectCorsNews(),
           Promise.allSettled(firstCoreBatch.map(f => fetchRssFeed(f)))
@@ -3548,8 +3554,8 @@
         }
 
         // Stage 2: Fast parallel enrichment (12 per batch, max 2 batches) so it finishes quickly
-        const remainingFeeds = [...coreFeeds.slice(BATCH_SIZE), ...extraFeeds.slice(0, 24)];
-        const STAGE2_BATCH = 12;
+        const firstSet = new Set(firstCoreBatch); const remainingFeeds = [...coreFeeds.filter(f => !firstSet.has(f)), ...extraFeeds.slice(0, 24)];
+        const STAGE2_BATCH = 18;
         for (let i = 0; i < remainingFeeds.length; i += STAGE2_BATCH) {
           const batch = remainingFeeds.slice(i, i + STAGE2_BATCH);
           const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
