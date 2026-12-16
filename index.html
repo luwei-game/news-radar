@@ -13,7 +13,7 @@
   <script>
     (function () {
       try {
-        var svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2318181b'/%3E%3Crect x='56' y='72' width='400' height='368' rx='72' fill='%2327272a'/%3E%3Crect x='104' y='128' width='168' height='112' rx='28' fill='%23e05a47'/%3E%3Crect x='304' y='136' width='104' height='32' rx='16' fill='%23f4f4f5'/%3E%3Crect x='304' y='192' width='88' height='32' rx='16' fill='%23a1a1aa'/%3E%3Crect x='104' y='280' width='304' height='32' rx='16' fill='%23f4f4f5'/%3E%3Crect x='104' y='344' width='232' height='32' rx='16' fill='%23a1a1aa'/%3E%3C/svg%3E";
+        var svgIcon = new URL("./icon.png", location.href).href;
         var manifest = {
           name: "每日新聞",
           short_name: "每日新聞",
@@ -24,8 +24,8 @@
           start_url: location.href.split('#')[0],
           scope: location.origin + location.pathname.replace(/[^/]*$/, ''),
           icons: [
-            { src: svgIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-            { src: svgIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+            { src: svgIcon, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: svgIcon, sizes: "512x512", type: "image/png", purpose: "any maskable" }
           ]
         };
         var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
@@ -34,8 +34,8 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ff8fa3'/%3E%3Crect x='14' y='18' width='100' height='92' rx='20' fill='%23fffaf5'/%3E%3Crect x='26' y='32' width='42' height='28' rx='8' fill='%237dd3fc'/%3E%3Crect x='76' y='34' width='26' height='8' rx='4' fill='%23fbbf24'/%3E%3Crect x='76' y='48' width='22' height='8' rx='4' fill='%23fda4af'/%3E%3Crect x='26' y='70' width='76' height='8' rx='4' fill='%23334155'/%3E%3Crect x='26' y='86' width='58' height='8' rx='4' fill='%2364748b'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ff8fa3'/%3E%3Crect x='14' y='18' width='100' height='92' rx='20' fill='%23fffaf5'/%3E%3Crect x='26' y='32' width='42' height='28' rx='8' fill='%237dd3fc'/%3E%3Crect x='76' y='34' width='26' height='8' rx='4' fill='%23fbbf24'/%3E%3Crect x='76' y='48' width='22' height='8' rx='4' fill='%23fda4af'/%3E%3Crect x='26' y='70' width='76' height='8' rx='4' fill='%23334155'/%3E%3Crect x='26' y='86' width='58' height='8' rx='4' fill='%2364748b'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
   <title>每日新聞</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -2035,27 +2035,51 @@
     }
 
     async function callGeminiDirect(apiKey, promptText) {
-      const cleanKey = apiKey.replace(/\s+/g, '');
+      const cleanKey = String(apiKey || '').replace(/\s+/g, '');
+      if (!cleanKey) throw new Error('未設定 API Key');
       const payload = JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] });
-      let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
-        body: payload
-      });
-      let data = await res.json().catch(() => ({}));
-      if (!res.ok && res.status === 401) {
-        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(cleanKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: payload
-        });
-        data = await res.json().catch(() => ({}));
+      const models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+      let lastErr = '';
+
+      for (const model of models) {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 18000) : null;
+        try {
+          let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
+            body: payload,
+            ...(ctrl ? { signal: ctrl.signal } : {})
+          });
+          let data = await res.json().catch(() => ({}));
+          if (!res.ok && res.status === 401) {
+            res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              ...(ctrl ? { signal: ctrl.signal } : {})
+            });
+            data = await res.json().catch(() => ({}));
+          }
+          if (res.ok) {
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const reply = parts.map(p => p.text || '').join('').trim();
+            if (reply) return reply;
+            lastErr = 'Gemini 回傳內容為空';
+            continue;
+          }
+          lastErr = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
+          if (res.status === 400 || res.status === 403) {
+            throw new Error(lastErr);
+          }
+        } catch (err) {
+          lastErr = err?.name === 'AbortError' ? '連線逾時' : (err?.message || '網路異常');
+          if (/API key|permission|forbidden/i.test(lastErr)) throw new Error(lastErr);
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
       }
-      if (!res.ok) {
-        throw new Error((data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`);
-      }
-      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      return reply ? reply.trim() : '目前沒有收到文字回覆，請換個問法再試一次。';
+      throw new Error(lastErr || '目前無法取得 Gemini 回覆，請稍後再試');
     }
 
     async function enrichDetailItemWithGemini(item, badgeText, headerTitle) {
