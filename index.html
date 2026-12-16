@@ -6,17 +6,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="新聞雷達" />
-  <meta name="application-name" content="新聞雷達" />
+  <meta name="apple-mobile-web-app-title" content="每日新聞" />
+  <meta name="application-name" content="每日新聞" />
   <meta name="theme-color" content="#0b0b0c" />
-  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E6%97%A9%E5%AE%89%EF%BC%81%E6%96%B0%E8%81%9E%E5%B0%8F%E5%A0%B1%22%2C%22short_name%22%3A%22%E6%96%B0%E8%81%9E%E9%9B%B7%E9%81%94%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0b0c%22%2C%22theme_color%22%3A%22%230b0b0c%22%2C%22start_url%22%3A%22https%3A%2F%2Fluwei-game.github.io%2Fnews-radar%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fluwei-game.github.io%2Fnews-radar%2F%22%7D" />
+  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E6%AF%8F%E6%97%A5%E6%96%B0%E8%81%9E%22%2C%22short_name%22%3A%22%E6%AF%8F%E6%97%A5%E6%96%B0%E8%81%9E%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0b0c%22%2C%22theme_color%22%3A%22%230b0b0c%22%2C%22start_url%22%3A%22https%3A%2F%2Fluwei-game.github.io%2Fnews-radar%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fluwei-game.github.io%2Fnews-radar%2F%22%7D" />
   <script>
     (function () {
       try {
         var svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2318181b'/%3E%3Crect x='56' y='72' width='400' height='368' rx='72' fill='%2327272a'/%3E%3Crect x='104' y='128' width='168' height='112' rx='28' fill='%23e05a47'/%3E%3Crect x='304' y='136' width='104' height='32' rx='16' fill='%23f4f4f5'/%3E%3Crect x='304' y='192' width='88' height='32' rx='16' fill='%23a1a1aa'/%3E%3Crect x='104' y='280' width='304' height='32' rx='16' fill='%23f4f4f5'/%3E%3Crect x='104' y='344' width='232' height='32' rx='16' fill='%23a1a1aa'/%3E%3C/svg%3E";
         var manifest = {
-          name: "早安！新聞小報",
-          short_name: "新聞雷達",
+          name: "每日新聞",
+          short_name: "每日新聞",
           display: "standalone",
           orientation: "portrait",
           background_color: "#0b0b0c",
@@ -36,7 +36,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ff8fa3'/%3E%3Crect x='14' y='18' width='100' height='92' rx='20' fill='%23fffaf5'/%3E%3Crect x='26' y='32' width='42' height='28' rx='8' fill='%237dd3fc'/%3E%3Crect x='76' y='34' width='26' height='8' rx='4' fill='%23fbbf24'/%3E%3Crect x='76' y='48' width='22' height='8' rx='4' fill='%23fda4af'/%3E%3Crect x='26' y='70' width='76' height='8' rx='4' fill='%23334155'/%3E%3Crect x='26' y='86' width='58' height='8' rx='4' fill='%2364748b'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ff8fa3'/%3E%3Crect x='14' y='18' width='100' height='92' rx='20' fill='%23fffaf5'/%3E%3Crect x='26' y='32' width='42' height='28' rx='8' fill='%237dd3fc'/%3E%3Crect x='76' y='34' width='26' height='8' rx='4' fill='%23fbbf24'/%3E%3Crect x='76' y='48' width='22' height='8' rx='4' fill='%23fda4af'/%3E%3Crect x='26' y='70' width='76' height='8' rx='4' fill='%23334155'/%3E%3Crect x='26' y='86' width='58' height='8' rx='4' fill='%2364748b'/%3E%3C/svg%3E" />
-  <title>早安！新聞小報</title>
+  <title>每日新聞</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -325,7 +325,7 @@
     <div class="max-w-2xl mx-auto px-4 pb-2.5" style="padding-top: max(14px, env(safe-area-inset-top));">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="text-sm font-bold text-[#f4f4f5] tracking-tight truncate">早安！新聞小報</span>
+          <span class="text-sm font-bold text-[#f4f4f5] tracking-tight truncate">每日新聞</span>
           <span id="btn-cal-label" class="text-[11px] font-medium text-[#71717a] shrink-0">12/16</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -2758,7 +2758,7 @@
         if (last === ed.headline.title) return;
         localStorage.setItem(LAST_NOTIFIED_KEY, ed.headline.title);
         new Notification(`🔥 ${ed.headline.title}`, {
-          body: ed.headline.summary || '點開新聞雷達查看最新完整報導'
+          body: ed.headline.summary || '點開每日新聞查看最新完整報導'
         });
       } catch (e) {}
     }
