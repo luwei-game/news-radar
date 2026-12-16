@@ -1335,8 +1335,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v33';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v12';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v34';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v13';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -2760,7 +2760,9 @@
       if (/[\u3040-\u30ff\uac00-\ud7af]/.test(s)) return true;
       const cjkCount = (s.match(/[\u4e00-\u9fff]/g) || []).length;
       const latinCount = (s.match(/[A-Za-z]/g) || []).length;
-      return latinCount >= 6 && cjkCount < 3;
+      if (latinCount >= 6 && cjkCount < 3) return true;
+      if (latinCount >= 14 && latinCount > cjkCount * 1.8) return true;
+      return false;
     }
 
     async function translateBatchWithGemini(texts) {
@@ -2787,10 +2789,17 @@
       if (!needsTranslation(text)) return text;
       if (trCache[text]) return trCache[text];
 
+      const fetchWithShortTimeout = async (u, ms = 4500) => {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), ms);
+        try { return await fetch(u, { signal: ctrl.signal }); }
+        finally { clearTimeout(tid); }
+      };
+
       // 1. Try Google Translate public endpoint
       try {
         const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-TW&dt=t&q=' + encodeURIComponent(text);
-        const res = await fetch(url);
+        const res = await fetchWithShortTimeout(url, 4500);
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && Array.isArray(data[0])) {
@@ -2807,7 +2816,7 @@
       try {
         const pair = hasSimplifiedChars(text) ? 'zh-CN|zh-TW' : 'en|zh-TW';
         const url2 = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=' + pair;
-        const res2 = await fetch(url2);
+        const res2 = await fetchWithShortTimeout(url2, 4500);
         if (res2.ok) {
           const data2 = await res2.json();
           const translated2 = (data2?.responseData?.translatedText || '').trim();
@@ -2828,12 +2837,23 @@
         if (!item) return;
         if (needsTranslation(item.title)) targets.push({ obj: item, key: 'title' });
         if (needsTranslation(item.summary)) targets.push({ obj: item, key: 'summary' });
+        if (needsTranslation(item.point)) targets.push({ obj: item, key: 'point' });
+        if (needsTranslation(item.cause)) targets.push({ obj: item, key: 'cause' });
+        if (needsTranslation(item.impact)) targets.push({ obj: item, key: 'impact' });
+        if (Array.isArray(item.points)) {
+          item.points.forEach((p, idx) => {
+            if (needsTranslation(p)) targets.push({ obj: item.points, key: idx });
+          });
+        }
       };
       if (ed.headline) collectEntry(ed.headline);
       (ed.taiwan || []).forEach(collectEntry);
       (ed.powers || []).forEach(p => (p.articles || p.items || []).forEach(collectEntry));
       (ed.others || []).forEach(collectEntry);
       (ed.foodTravel || []).forEach(collectEntry);
+      (ed.radar || []).forEach(r => {
+        if (r && needsTranslation(r.text)) targets.push({ obj: r, key: 'text' });
+      });
 
       const uniqueTexts = [...new Set(targets.map(t => t.obj[t.key]))];
       const uncached = uniqueTexts.filter(t => !trCache[t]);
@@ -2856,12 +2876,71 @@
           t.obj[t.key] = trCache[orig];
         }
       });
-      (ed.foodTravel || []).forEach(it => {
+
+      const sanitizeEntry = (it, isFt = false) => {
+        if (!it) return;
         if (it.summary && needsTranslation(it.summary)) it.summary = '';
+        if (it.point && needsTranslation(it.point)) {
+          if (isFt) {
+            const prefix = it.category === 'food' ? '【美食亮點】' : '【旅遊重點】';
+            const body = (it.summary && !isDuplicateText(it.title, it.summary)) ? it.summary : it.title;
+            it.point = `${prefix}${body}`;
+          } else {
+            it.point = buildCleanPoint(it.title, it.summary, it.source);
+          }
+        }
+        if (it.cause && needsTranslation(it.cause)) {
+          it.cause = `本則為「${it.source || '即時媒體'}」即時報導，可點「閱讀原文」查看完整內容。`;
+        }
+        if (it.impact && needsTranslation(it.impact)) {
+          it.impact = '可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。';
+        }
+        if (Array.isArray(it.points)) {
+          it.points = it.points.filter(p => p && !needsTranslation(p));
+          if (it.points.length === 0 && !needsTranslation(it.title)) {
+            it.points = [it.summary && !needsTranslation(it.summary) ? it.summary : it.title];
+          }
+        }
+      };
+
+      if (ed.headline) sanitizeEntry(ed.headline, false);
+      ed.taiwan = (ed.taiwan || []).filter(it => it && !needsTranslation(it.title));
+      ed.taiwan.forEach(it => sanitizeEntry(it, false));
+
+      (ed.powers || []).forEach(p => {
+        if (Array.isArray(p.articles)) {
+          p.articles = p.articles.filter(it => it && !needsTranslation(it.title));
+          p.articles.forEach(it => sanitizeEntry(it, false));
+        }
+        if (Array.isArray(p.items)) {
+          p.items = p.items.filter(it => it && !needsTranslation(it.title));
+          p.items.forEach(it => sanitizeEntry(it, false));
+        }
+      });
+
+      ed.others = (ed.others || []).filter(it => it && !needsTranslation(it.title));
+      ed.others.forEach(it => sanitizeEntry(it, false));
+
+      ed.foodTravel = (ed.foodTravel || []).filter(it => it && !needsTranslation(it.title));
+      ed.foodTravel.forEach(it => {
+        sanitizeEntry(it, true);
         const prefix = it.category === 'food' ? '【美食亮點】' : '【旅遊重點】';
         const body = (it.summary && !isDuplicateText(it.title, it.summary)) ? it.summary : it.title;
         it.point = `${prefix}${body}`;
       });
+
+      (ed.radar || []).forEach(r => {
+        if (r && needsTranslation(r.text)) {
+          r.text = '持續追蹤最新國際與產業動態。';
+        }
+      });
+
+      if (ed.headline && needsTranslation(ed.headline.title)) {
+        const replacement = ed.others[0] || ed.taiwan[0];
+        if (replacement) {
+          ed.headline = Object.assign({}, replacement, { id: 'main' });
+        }
+      }
       try {
         const keys = Object.keys(trCache);
         if (keys.length > 300) {
