@@ -1339,8 +1339,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v38';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v17';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v39';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v18';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -2546,7 +2546,7 @@
       });
       const tryRss2Json = async () => {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4200) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 6500) : null;
         try {
           const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
           const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
@@ -2570,7 +2570,7 @@
         proxyUrls.forEach(proxyUrl => {
           tasks.push((async () => {
             const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 4200) : null;
+            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 6500) : null;
             try {
               const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
               if (!res2.ok) throw new Error('proxy HTTP ' + res2.status);
@@ -3171,16 +3171,32 @@
             return dom || '國際媒體';
           };
 
-          const [gData, gdeltEng, gdeltZh, spaceData, gFtData, gdeltTravelZh, gdeltFoodZh] = await Promise.all([
-            fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
-            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
-            new Promise(r => setTimeout(r, 900)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h')),
-            fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6'),
-            new Promise(r => setTimeout(r, 350)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText')),
-            new Promise(r => setTimeout(r, 1800)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣旅遊 OR 韓國旅遊 OR 日本旅遊 OR 自由行 OR 景點 OR 花蓮 OR 宜蘭 OR 首爾 OR 釜山 OR 溫泉) sourcelang:zho') + '&mode=artlist&maxrecords=50&format=json&timespan=14d')),
-            new Promise(r => setTimeout(r, 2700)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 燒肉 OR 夜市 OR 咖啡廳) sourcelang:zho') + '&mode=artlist&maxrecords=40&format=json&timespan=14d'))
+          const [gData, spaceData, gFtData, gdeltFtCombined] = await Promise.all([
+            fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText', 6500),
+            fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6', 6500),
+            new Promise(r => setTimeout(r, 250)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText', 6500)),
+            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 旅遊 OR 自由行 OR 景點 OR 溫泉 OR 台灣旅遊 OR 韓國旅遊 OR 日本旅遊) sourcelang:zho') + '&mode=artlist&maxrecords=60&format=json&timespan=14d', 6500)
           ]);
-          const gdeltTravelTwZh = null, gdeltTravelKrZh = null;
+          const gdeltEng = null, gdeltZh = null, gdeltTravelZh = null, gdeltFoodZh = null, gdeltTravelTwZh = null, gdeltTravelKrZh = null;
+          if (gdeltFtCombined && Array.isArray(gdeltFtCombined.articles)) {
+            gdeltFtCombined.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const srcName = domainToSource(it.domain);
+              const t = String(it.title || '');
+              const isFood = /美食|餐廳|米其林|拉麵|小吃|燒肉|夜市|咖啡|甜點|火鍋|料理/.test(t);
+              const isTravel = /旅遊|自由行|景點|溫泉|賞楓|飯店|民宿|機票|步道|秘境|花蓮|宜蘭|首爾|釜山/.test(t);
+              directItems.push({
+                title: t,
+                link: it.url || '',
+                description: t,
+                _source: srcName,
+                _feedSource: srcName,
+                _kind: (isFood && !isTravel) ? 'food_strict' : 'travel_strict',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
 
           if (gData && gData.response && Array.isArray(gData.response.results)) {
             gData.response.results.forEach(it => {
@@ -3329,12 +3345,12 @@
         };
 
         const CORE_KEYS = new Set([
-          'pts', 'reporter', 'technews', 'storm_tw', 'tnl_tw',
-          'bbc_trad', 'nyt_zh', 'rfi_zh', 'cnn_intl', 'nhk_zh', 'reuters_zh', 'ap_zh',
-          'yonhap_kr', 'straitstimes_sg',
+          'pts', 'technews', 'storm_tw', 'tnl_tw',
+          'bbc_trad', 'nyt_zh', 'dw_zh', 'cnn_intl', 'nhk_zh', 'reuters_zh', 'ap_zh',
+          'yonhap_kr',
           'cna_life', 'ltn_life', 'ettoday_travel',
-          'foodnext_tw', 'soranews_jp', 'eater_global', 'food_tw', 'food_jp', 'food_kr', 'food_global',
-          'udn_travel', 'japan_guide', 'nomadic_matt', 'travel_tw', 'travel_jp', 'travel_kr', 'travel_global'
+          'foodnext_tw', 'food_tw', 'food_jp', 'food_kr', 'food_global',
+          'udn_travel', 'travel_tw', 'travel_jp', 'travel_kr', 'travel_global'
         ]);
         const coreFeeds = feedsToFetch.filter(f => CORE_KEYS.has(f.key));
         const extraFeeds = feedsToFetch.filter(f => !CORE_KEYS.has(f.key));
@@ -3680,7 +3696,7 @@
         }
 
         // Stage 2: Fast parallel enrichment (12 per batch, max 2 batches) so it finishes quickly
-        const firstSet = new Set(firstCoreBatch); const remainingFeeds = [...coreFeeds.filter(f => !firstSet.has(f)), ...extraFeeds.slice(0, 24)];
+        const firstSet = new Set(firstCoreBatch); const remainingFeeds = coreFeeds.filter(f => !firstSet.has(f));
         const STAGE2_BATCH = 6;
         for (let i = 0; i < remainingFeeds.length; i += STAGE2_BATCH) {
           const batch = remainingFeeds.slice(i, i + STAGE2_BATCH);
