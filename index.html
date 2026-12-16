@@ -1335,8 +1335,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v30';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v9';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v31';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v10';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -1346,6 +1346,9 @@
       { key: 'cna_life', source: '中央社生活', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/life' },
       { key: 'ltn_life', source: '自由時報生活', kind: 'tw', url: 'https://news.ltn.com.tw/rss/life.xml' },
       { key: 'ettoday_travel', source: 'ETtoday旅遊雲', kind: 'travel_strict', url: 'https://www.ettoday.net/rss/feed/24.xml' },
+      { key: 'foodnext_tw', source: '食力 foodNEXT', kind: 'food_strict', url: 'https://www.foodnext.net/rss' },
+      { key: 'soranews_jp', source: 'SoraNews24', kind: 'food_strict', url: 'https://soranews24.com/feed/' },
+      { key: 'eater_global', source: 'Eater', kind: 'food_strict', url: 'https://www.eater.com/rss/index.xml' },
       { key: 'food_tw', source: '台灣美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣美食 OR 米其林 OR 必比登 OR 夜市美食 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'food_jp', source: '日本美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本美食 OR 東京美食 OR 大阪美食 OR 京都美食 OR 日本拉麵 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'food_kr', source: '韓國美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國美食 OR 首爾美食 OR 釜山美食 OR 韓國烤肉 OR 韓式料理 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
@@ -2535,7 +2538,7 @@
       });
       const tryRss2Json = async () => {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 2000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4200) : null;
         try {
           const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
           const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
@@ -2559,7 +2562,7 @@
         proxyUrls.forEach(proxyUrl => {
           tasks.push((async () => {
             const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 2200) : null;
+            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 4200) : null;
             try {
               const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
               if (!res2.ok) throw new Error('proxy HTTP ' + res2.status);
@@ -3070,16 +3073,13 @@
             return dom || '國際媒體';
           };
 
-          const [gData, gdeltEng, gdeltZh, spaceData, gFoodData, gTravelData] = await Promise.all([
+          const [gData, gdeltEng, gdeltZh, spaceData, gFtData] = await Promise.all([
             fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h'),
             fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6'),
-            fetchJson('https://content.guardianapis.com/search?api-key=test&section=food&page-size=10&order-by=newest&show-fields=trailText'),
-            fetchJson('https://content.guardianapis.com/search?api-key=test&section=travel&page-size=10&order-by=newest&show-fields=trailText')
+            new Promise(r => setTimeout(r, 350)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText'))
           ]);
-          const gdeltFoodZh = null;
-          const gdeltTravelZh = null;
 
           if (gData && gData.response && Array.isArray(gData.response.results)) {
             gData.response.results.forEach(it => {
@@ -3144,63 +3144,17 @@
               });
             });
           }
-          if (gFoodData && gFoodData.response && Array.isArray(gFoodData.response.results)) {
-            gFoodData.response.results.forEach(it => {
+          if (gFtData && gFtData.response && Array.isArray(gFtData.response.results)) {
+            gFtData.response.results.forEach(it => {
               const pt = parsePubTime(it.webPublicationDate || '');
+              const isFoodSec = it.sectionId === 'food';
               directItems.push({
                 title: it.webTitle || '',
                 link: it.webUrl || '',
                 description: (it.fields && it.fields.trailText) || it.webTitle || '',
-                _source: '英國衛報美食',
-                _feedSource: '世界美食',
-                _kind: 'food_strict',
-                _ts: pt.ts,
-                _pubLabel: pt.label
-              });
-            });
-          }
-          if (gTravelData && gTravelData.response && Array.isArray(gTravelData.response.results)) {
-            gTravelData.response.results.forEach(it => {
-              const pt = parsePubTime(it.webPublicationDate || '');
-              directItems.push({
-                title: it.webTitle || '',
-                link: it.webUrl || '',
-                description: (it.fields && it.fields.trailText) || it.webTitle || '',
-                _source: '英國衛報旅遊',
-                _feedSource: '世界旅遊',
-                _kind: 'travel_strict',
-                _ts: pt.ts,
-                _pubLabel: pt.label
-              });
-            });
-          }
-          if (gdeltFoodZh && Array.isArray(gdeltFoodZh.articles)) {
-            gdeltFoodZh.articles.forEach(it => {
-              const pt = parsePubTime(it.seendate || '');
-              const src = domainToSource(it.domain);
-              directItems.push({
-                title: it.title || '',
-                link: it.url || '',
-                description: it.title || '',
-                _source: src,
-                _feedSource: src,
-                _kind: 'food_strict',
-                _ts: pt.ts,
-                _pubLabel: pt.label
-              });
-            });
-          }
-          if (gdeltTravelZh && Array.isArray(gdeltTravelZh.articles)) {
-            gdeltTravelZh.articles.forEach(it => {
-              const pt = parsePubTime(it.seendate || '');
-              const src = domainToSource(it.domain);
-              directItems.push({
-                title: it.title || '',
-                link: it.url || '',
-                description: it.title || '',
-                _source: src,
-                _feedSource: src,
-                _kind: 'travel_strict',
+                _source: isFoodSec ? '英國衛報美食' : '英國衛報旅遊',
+                _feedSource: isFoodSec ? '世界美食' : '世界旅遊',
+                _kind: isFoodSec ? 'food_strict' : 'travel_strict',
                 _ts: pt.ts,
                 _pubLabel: pt.label
               });
@@ -3214,7 +3168,7 @@
           'bbc_trad', 'nyt_zh', 'rfi_zh', 'cnn_intl', 'nhk_zh', 'reuters_zh', 'ap_zh',
           'yonhap_kr', 'straitstimes_sg',
           'cna_life', 'ltn_life', 'ettoday_travel',
-          'food_tw', 'food_jp', 'food_kr', 'food_global',
+          'foodnext_tw', 'soranews_jp', 'eater_global', 'food_tw', 'food_jp', 'food_kr', 'food_global',
           'travel_tw', 'travel_jp', 'travel_kr', 'travel_global'
         ]);
         const coreFeeds = feedsToFetch.filter(f => CORE_KEYS.has(f.key));
@@ -3292,7 +3246,7 @@
           // Strictly classify ONLY genuine food & travel news (exclude politics/crime/weather/tech)
           const foodMatches = [];
           const travelMatches = [];
-          [...foodItemsRaw, ...travelItemsRaw, ...allItems].forEach(it => {
+          [...foodItemsRaw, ...travelItemsRaw].forEach(it => {
             const txt = `${it.title || ''} ${it.description || ''}`;
             if (/地震|颱風|豪雨|停班|車禍|命案|判決|羈押|起訴|選舉|罷免|立委|軍演|飛彈|關稅|台積電|央行|利率/.test(txt)) return;
             const isFoodKw = /美食|餐廳|米其林|必比登|小吃|夜市|拉麵|咖啡|甜點|燒肉|烤肉|火鍋|牛肉麵|名店|美味|料理|餐飲|排隊|吃到飽|早午餐|居酒屋|壽司|醬蟹|烘焙|菜單|食記/.test(txt);
