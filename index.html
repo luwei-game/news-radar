@@ -9,6 +9,10 @@
   <meta name="apple-mobile-web-app-title" content="每日新聞" />
   <meta name="application-name" content="每日新聞" />
   <meta name="theme-color" content="#0b0b0c" />
+  <link rel="preconnect" href="https://api.gdeltproject.org" crossorigin />
+  <link rel="preconnect" href="https://content.guardianapis.com" crossorigin />
+  <link rel="preconnect" href="https://api.rss2json.com" crossorigin />
+  <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
   <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E6%AF%8F%E6%97%A5%E6%96%B0%E8%81%9E%22%2C%22short_name%22%3A%22%E6%AF%8F%E6%97%A5%E6%96%B0%E8%81%9E%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0b0c%22%2C%22theme_color%22%3A%22%230b0b0c%22%2C%22start_url%22%3A%22https%3A%2F%2Fluwei-game.github.io%2Fnews-radar%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fluwei-game.github.io%2Fnews-radar%2F%22%7D" />
   <script>
     (function () {
@@ -1335,8 +1339,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v34';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v13';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v36';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v15';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -1462,7 +1466,7 @@
     }
     function getFoodTravelList(ed) {
       const list = (ed && Array.isArray(ed.foodTravel)) ? ed.foodTravel : DEFAULT_FOOD_TRAVEL;
-      return list.filter(hasValidSourceUrl);
+      return list.filter(it => hasValidSourceUrl(it) && it.title && !needsTranslation(it.title));
     }
 
     function loadBookmarks() {
@@ -1669,7 +1673,7 @@
       // Taiwan Cards (Concise headline + summary, tap for detail!)
       const twWrap = document.getElementById('taiwan-cards');
       document.getElementById('taiwan-count').textContent = `共 ${ed.taiwan.length} 則`;
-      twWrap.innerHTML = ed.taiwan.map((item, idx) => `
+      twWrap.innerHTML = (ed.taiwan || []).filter(item => item && !needsTranslation(item.title)).map((item, idx) => `
         <div role="button" tabindex="0" data-open-detail="taiwan:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card cursor-pointer">
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <div class="flex items-center gap-1.5">
@@ -1692,7 +1696,7 @@
       // Major Powers Cards (US, CN, RU, JP, KR - 2+ articles each)
       const pwWrap = document.getElementById('powers-cards');
       pwWrap.innerHTML = ed.powers.map(p => {
-        const list = p.articles || p.items || [];
+        const list = (p.articles || p.items || []).filter(art => art && !needsTranslation(art.title));
         return `
         <div id="power-card-${escapeHtml(p.id)}" style="scroll-margin-top: 112px;" class="kawaii-card rounded-3xl overflow-hidden animate-card">
           <div class="px-4 py-2.5 ${p.headerBg} flex items-center justify-between gap-2">
@@ -1730,8 +1734,9 @@
 
       // Other Countries Cards (top 2 highlighted as 🔥 必看精選)
       const othWrap = document.getElementById('others-cards');
-      document.getElementById('others-count').textContent = `共 ${ed.others.length} 則（前 2 則為必看精選）`;
-      othWrap.innerHTML = ed.others.map((item, oIdx) => {
+      const safeOthers = (ed.others || []).filter(item => item && !needsTranslation(item.title));
+      document.getElementById('others-count').textContent = `共 ${safeOthers.length} 則（前 2 則為必看精選）`;
+      othWrap.innerHTML = safeOthers.map((item, oIdx) => {
         const showSummary = item.summary && !isDuplicateText(item.title, item.summary);
         return `
         <div role="button" tabindex="0" data-open-detail="others:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card cursor-pointer">
@@ -1965,7 +1970,7 @@
               <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600">📌 事件完整重點</span>
               <span id="detail-enrich-badge" class="hidden text-[11px] font-bold text-amber-600 animate-pulse">Gemini 整理中...</span>
             </div>
-            <div id="detail-point-text">${formatCleanRichHtml(item.point)}</div>
+            <div id="detail-point-text">${formatCleanRichHtml(needsTranslation(item.point) ? (item.summary && !needsTranslation(item.summary) ? item.summary : item.title) : item.point)}</div>
           </div>
 
           ${(() => {
@@ -2759,9 +2764,10 @@
       if (!s) return false;
       if (/[\u3040-\u30ff\uac00-\ud7af]/.test(s)) return true;
       const cjkCount = (s.match(/[\u4e00-\u9fff]/g) || []).length;
-      const latinCount = (s.match(/[A-Za-z]/g) || []).length;
+      const stripped = s.replace(/\b(AI|GPT|NVIDIA|AMD|TSMC|CPU|GPU|API|ETF|GDP|CPI|G20|NATO|EU|US|UK|UN|WHO|WTO|IMF|CEO|CFO|iPhone|iOS|Android|Google|Apple|Meta|Tesla|SpaceX|SKT|Kakao|KT|BBC|CNN|NHK|CNA|UDN|RSS)\b/gi, '');
+      const latinCount = (stripped.match(/[A-Za-z]/g) || []).length;
       if (latinCount >= 6 && cjkCount < 3) return true;
-      if (latinCount >= 14 && latinCount > cjkCount * 1.8) return true;
+      if (latinCount >= 6 && latinCount > cjkCount * 1.2) return true;
       return false;
     }
 
@@ -3164,11 +3170,11 @@
           const [gData, gdeltEng, gdeltZh, spaceData, gFtData, gdeltTravelZh, gdeltFoodZh] = await Promise.all([
             fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
-            new Promise(r => setTimeout(r, 450)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h')),
+            new Promise(r => setTimeout(r, 250)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h')),
             fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6'),
             new Promise(r => setTimeout(r, 350)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText')),
-            new Promise(r => setTimeout(r, 950)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(旅遊 OR 自由行 OR 景點 OR 溫泉 OR 賞楓 OR 飯店) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')),
-            new Promise(r => setTimeout(r, 1450)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 燒肉) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d'))
+            new Promise(r => setTimeout(r, 500)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(旅遊 OR 自由行 OR 景點 OR 溫泉 OR 賞楓 OR 飯店) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')),
+            new Promise(r => setTimeout(r, 750)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 燒肉) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d'))
           ]);
 
           if (gData && gData.response && Array.isArray(gData.response.results)) {
@@ -3371,7 +3377,8 @@
           // Strictly classify ONLY genuine food & travel news (exclude politics/crime/weather/tech)
           const foodMatches = [];
           const travelMatches = [];
-          [...foodItemsRaw, ...travelItemsRaw].forEach(it => {
+          const FT_NOISE_RE = /火警|火災|車禍|墜落|逮捕|起訴|判決|通緝|命案|凶殺|搶劫|詐騙|酒駕|股價|財報|營收|法說會|選舉|政黨|總統|軍演|戰爭|關稅|制裁|核武|停火|逝世|病逝|食物中毒/;
+        [...foodItemsRaw, ...travelItemsRaw].filter(it => !FT_NOISE_RE.test(`${it.title || ''} ${it.description || ''}`)).forEach(it => {
             const txt = `${it.title || ''} ${it.description || ''}`;
             if (/地震|颱風|豪雨|停班|車禍|命案|判決|羈押|起訴|選舉|罷免|立委|軍演|飛彈|關稅|台積電|央行|利率/.test(txt)) return;
             const isFoodKw = /美食|餐廳|米其林|必比登|小吃|夜市|拉麵|咖啡|甜點|燒肉|烤肉|火鍋|牛肉麵|名店|美味|料理|餐飲|排隊|吃到飽|早午餐|居酒屋|壽司|醬蟹|烘焙|菜單|食記/.test(txt);
