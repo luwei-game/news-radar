@@ -2035,27 +2035,27 @@
     }
 
     async function callGeminiDirect(apiKey, promptText) {
-      const cleanKey = String(apiKey || '').replace(/\s+/g, '');
+      const cleanKey = String(apiKey || '').replace(/[^\x21-\x7E]/g, '');
       if (!cleanKey) throw new Error('未設定 API Key');
       const payload = JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] });
-      const models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+      const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
       let lastErr = '';
 
       for (const model of models) {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 18000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
         try {
-          let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
+            headers: { 'Content-Type': 'application/json' },
             body: payload,
             ...(ctrl ? { signal: ctrl.signal } : {})
           });
           let data = await res.json().catch(() => ({}));
           if (!res.ok && res.status === 401) {
-            res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
+            res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
               body: payload,
               ...(ctrl ? { signal: ctrl.signal } : {})
             });
@@ -2069,12 +2069,14 @@
             continue;
           }
           lastErr = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
-          if (res.status === 400 || res.status === 403) {
+          if (/API[_\s]?KEY[_\s]?INVALID|API key not valid|PERMISSION_DENIED/i.test(lastErr)) {
             throw new Error(lastErr);
           }
         } catch (err) {
           lastErr = err?.name === 'AbortError' ? '連線逾時' : (err?.message || '網路異常');
-          if (/API key|permission|forbidden/i.test(lastErr)) throw new Error(lastErr);
+          if (/API[_\s]?KEY[_\s]?INVALID|API key not valid|PERMISSION_DENIED/i.test(lastErr)) {
+            throw new Error(lastErr);
+          }
         } finally {
           if (timer) clearTimeout(timer);
         }
@@ -2265,39 +2267,13 @@
 
       const fullPrompt = `你是一位客觀中立且親切的新聞解析師。請秉持多方觀點平衡與事實查核原則，用繁體中文與淺顯易懂的白話文回答使用者的問題（不偏頗單一立場，並重點說明前因後果、對台灣的影響或對未來產業與職涯出路的啟示）：\n\n【新聞內容】\n${currentAskContext}\n\n【使用者提問】\n${q}`;
 
-      const cleanKey = apiKey.replace(/\s+/g, '');
-      const payload = JSON.stringify({
-        contents: [{ parts: [{ text: fullPrompt }] }]
-      });
       try {
-        let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': cleanKey
-          },
-          body: payload
-        });
-        let data = await res.json().catch(() => ({}));
-        if (!res.ok && res.status === 401) {
-          res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(cleanKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: payload
-          });
-          data = await res.json().catch(() => ({}));
-        }
+        const reply = await callGeminiDirect(apiKey, fullPrompt);
         loadingEl.classList.add('hidden');
-        if (!res.ok) {
-          const errMsg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
-          contentEl.textContent = `無法取得回答（${errMsg}）。請確認你的 API Key 是否正確或是否有綁定 Gemini API 權限。`;
-          return;
-        }
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         contentEl.innerHTML = reply ? formatCleanRichHtml(reply.trim()) : '<p>目前沒有收到文字回覆，請換個問法再試一次。</p>';
       } catch (err) {
         loadingEl.classList.add('hidden');
-        contentEl.textContent = '網路連線發生錯誤，請稍後再試。';
+        contentEl.textContent = `無法取得回答（${err.message || '連線失敗'}）。請確認你的 API Key 是否正確或是否有綁定 Gemini API 權限。`;
       }
     }
 
@@ -2628,17 +2604,8 @@
       const apiKey = typeof getSavedApiKey === 'function' ? getSavedApiKey() : '';
       if (!apiKey || texts.length === 0) return;
       try {
-        const cleanKey = apiKey.replace(/\s+/g, '');
-        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
         const prompt = `請將以下 JSON 陣列中的每一段英文新聞標題或摘要，翻譯成自然流暢的台灣繁體中文，維持原本順序並只回傳純 JSON 字串陣列（不要加 markdown 標記）：\n${JSON.stringify(texts)}`;
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const raw = await callGeminiDirect(apiKey, prompt);
         const match = raw.match(/\[[\s\S]*\]/);
         if (match) {
           const arr = JSON.parse(match[0]);
