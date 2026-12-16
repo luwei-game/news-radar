@@ -2505,6 +2505,23 @@
       return { powers: Object.values(buckets), others };
     }
 
+    const trCache = (() => {
+      try {
+        return JSON.parse(localStorage.getItem('daily_news_tr_cache_v1') || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    })();
+
+    function needsTranslation(text) {
+      const s = String(text || '').trim();
+      if (!s) return false;
+      if (/[\u3040-\u30ff\uac00-\ud7af]/.test(s)) return true;
+      const cjkCount = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+      const latinCount = (s.match(/[A-Za-z]/g) || []).length;
+      return latinCount >= 6 && cjkCount < 3;
+    }
+
     async function translateBatchWithGemini(texts) {
       const apiKey = typeof getSavedApiKey === 'function' ? getSavedApiKey() : '';
       if (!apiKey || texts.length === 0) return;
