@@ -1335,8 +1335,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v32';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v11';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v33';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v12';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -2857,6 +2857,7 @@
         }
       });
       (ed.foodTravel || []).forEach(it => {
+        if (it.summary && needsTranslation(it.summary)) it.summary = '';
         const prefix = it.category === 'food' ? '【美食亮點】' : '【旅遊重點】';
         const body = (it.summary && !isDuplicateText(it.title, it.summary)) ? it.summary : it.title;
         it.point = `${prefix}${body}`;
@@ -3081,12 +3082,14 @@
             return dom || '國際媒體';
           };
 
-          const [gData, gdeltEng, gdeltZh, spaceData, gFtData] = await Promise.all([
+          const [gData, gdeltEng, gdeltZh, spaceData, gFtData, gdeltTravelZh, gdeltFoodZh] = await Promise.all([
             fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
-            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h'),
+            new Promise(r => setTimeout(r, 450)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h')),
             fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6'),
-            new Promise(r => setTimeout(r, 350)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText'))
+            new Promise(r => setTimeout(r, 350)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText')),
+            new Promise(r => setTimeout(r, 950)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(旅遊 OR 自由行 OR 景點 OR 溫泉 OR 賞楓 OR 飯店) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')),
+            new Promise(r => setTimeout(r, 1450)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 燒肉) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d'))
           ]);
 
           if (gData && gData.response && Array.isArray(gData.response.results)) {
@@ -3163,6 +3166,38 @@
                 _source: isFoodSec ? '英國衛報美食' : '英國衛報旅遊',
                 _feedSource: isFoodSec ? '世界美食' : '世界旅遊',
                 _kind: isFoodSec ? 'food_strict' : 'travel_strict',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gdeltTravelZh && Array.isArray(gdeltTravelZh.articles)) {
+            gdeltTravelZh.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const srcName = domainToSource(it.domain);
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.title || '',
+                _source: srcName,
+                _feedSource: srcName,
+                _kind: 'travel_strict',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gdeltFoodZh && Array.isArray(gdeltFoodZh.articles)) {
+            gdeltFoodZh.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const srcName = domainToSource(it.domain);
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.title || '',
+                _source: srcName,
+                _feedSource: srcName,
+                _kind: 'food_strict',
                 _ts: pt.ts,
                 _pubLabel: pt.label
               });
@@ -3504,9 +3539,9 @@
 
         // Stage 1: Instant First Paint (~1-2s via Direct CORS APIs + first 6 core RSS feeds)
         const ftPriorityFeeds = (!cachedFoodTravel || state.filter === 'food_travel')
-          ? coreFeeds.filter(f => f.kind === 'food_strict' || f.kind === 'travel_strict')
+          ? coreFeeds.filter(f => f.kind === 'travel_strict' || f.kind === 'food_strict').slice(0, 4)
           : [];
-        const firstCoreBatch = [...new Set([...ftPriorityFeeds, ...coreFeeds.slice(0, BATCH_SIZE)])];
+        const firstCoreBatch = [...new Set([...ftPriorityFeeds, ...coreFeeds.slice(0, BATCH_SIZE)])].slice(0, 8);
         const [directRes, firstSettled] = await Promise.all([
           fetchDirectCorsNews(),
           Promise.allSettled(firstCoreBatch.map(f => fetchRssFeed(f)))
