@@ -1339,8 +1339,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v37';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v16';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v38';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v17';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -3106,12 +3106,16 @@
         const slot = getTodaySlotInfo();
         const currentMonthKey = slot.dateKey.slice(0, 7);
         let cachedFoodTravel = null;
-        try {
-          const ftRaw = JSON.parse(localStorage.getItem(FT_CACHE_KEY) || 'null');
-          if (ftRaw && ftRaw.month === currentMonthKey && Array.isArray(ftRaw.items) && ftRaw.items.length > 0) {
-            cachedFoodTravel = ftRaw.items;
-          }
-        } catch (e) {}
+        if (!manual) {
+          try {
+            const ftRaw = JSON.parse(localStorage.getItem(FT_CACHE_KEY) || 'null');
+            if (ftRaw && ftRaw.month === currentMonthKey && Array.isArray(ftRaw.items) && ftRaw.items.length >= 16) {
+              const hasTwTravel = ftRaw.items.some(x => x.category === 'travel' && x.region === 'taiwan');
+              const hasKrTravel = ftRaw.items.some(x => x.category === 'travel' && x.region === 'korea');
+              if (hasTwTravel && hasKrTravel) cachedFoodTravel = ftRaw.items;
+            }
+          } catch (e) {}
+        }
 
         const feedsToFetch = cachedFoodTravel
           ? RSS_FEEDS.filter(f => f.kind !== 'food_strict' && f.kind !== 'travel_strict')
@@ -3167,17 +3171,16 @@
             return dom || '國際媒體';
           };
 
-          const [gData, gdeltEng, gdeltZh, spaceData, gFtData, gdeltTravelZh, gdeltFoodZh, gdeltTravelTwZh, gdeltTravelKrZh] = await Promise.all([
+          const [gData, gdeltEng, gdeltZh, spaceData, gFtData, gdeltTravelZh, gdeltFoodZh] = await Promise.all([
             fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
-            new Promise(r => setTimeout(r, 250)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h')),
+            new Promise(r => setTimeout(r, 900)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h')),
             fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6'),
             new Promise(r => setTimeout(r, 350)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText')),
-            new Promise(r => setTimeout(r, 500)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(旅遊 OR 自由行 OR 景點 OR 溫泉 OR 賞楓 OR 飯店) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')),
-            new Promise(r => setTimeout(r, 750)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 燒肉) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')),
-            new Promise(r => setTimeout(r, 1000)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣旅遊 OR 國旅 OR 花蓮 OR 宜蘭 OR 墾丁 OR 阿里山 OR 日月潭 OR 台北景點) (旅遊 OR 景點 OR 秘境 OR 溫泉 OR 住宿) sourcelang:zho') + '&mode=artlist&maxrecords=25&format=json&timespan=14d')),
-            new Promise(r => setTimeout(r, 1250)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(韓國旅遊 OR 首爾 OR 釜山 OR 濟州島 OR 明洞 OR 弘大 OR 聖水洞) (旅遊 OR 景點 OR 自由行 OR 機票 OR 賞楓 OR 美食) sourcelang:zho') + '&mode=artlist&maxrecords=25&format=json&timespan=14d'))
+            new Promise(r => setTimeout(r, 1800)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣旅遊 OR 韓國旅遊 OR 日本旅遊 OR 自由行 OR 景點 OR 花蓮 OR 宜蘭 OR 首爾 OR 釜山 OR 溫泉) sourcelang:zho') + '&mode=artlist&maxrecords=50&format=json&timespan=14d')),
+            new Promise(r => setTimeout(r, 2700)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 燒肉 OR 夜市 OR 咖啡廳) sourcelang:zho') + '&mode=artlist&maxrecords=40&format=json&timespan=14d'))
           ]);
+          const gdeltTravelTwZh = null, gdeltTravelKrZh = null;
 
           if (gData && gData.response && Array.isArray(gData.response.results)) {
             gData.response.results.forEach(it => {
@@ -3434,7 +3437,7 @@
           pushFtList(foodMatches, 'food', '🍽️ 美食', 20);
           pushFtList(travelMatches, 'travel', '✈️ 旅遊', 20);
           const ftRegionsCount = new Set(foodTravel.map(x => x.region)).size;
-          if (foodTravel.length >= 4 && ftRegionsCount >= 2) {
+          if (isFinal && foodTravel.length >= 8 && ftRegionsCount >= 3) {
             try {
               localStorage.setItem(FT_CACHE_KEY, JSON.stringify({ month: currentMonthKey, fetchedAt: Date.now(), items: foodTravel }));
             } catch (e) {}
