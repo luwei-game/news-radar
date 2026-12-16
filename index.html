@@ -1335,8 +1335,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v29';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v7';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v30';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v8';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -1447,20 +1447,16 @@
       activeDetail: null // { section: 'taiwan'|'powers'|'others', id: string }
     };
 
-    const DEFAULT_FOOD_TRAVEL = [
-      { id: 'ft-cur-1', category: 'food', categoryLabel: '🍽️ 美食', region: 'taiwan', regionLabel: '🇹🇼 台灣', tag: '本月美食精選', title: '米其林與必比登推介熱議：台北、台南夜市與老店小吃成國際觀光客必訪清單', summary: '近一個月台灣多家傳統小吃、牛肉麵與創意台菜入選國際美食評比，帶動夜市與巷弄名店排隊熱潮。', point: '【美食亮點】台灣在地小吃與精緻台菜持續獲得國際美食評鑑關注，台北、台中、台南與高雄多家老店與新銳餐廳成焦點。' },
-      { id: 'ft-cur-2', category: 'food', categoryLabel: '🍽️ 美食', region: 'japan', regionLabel: '🇯🇵 日本', tag: '日本美食精選', title: '東京與大阪冬季限定美食盤點：和牛燒肉、濃厚系拉麵與抹茶甜點成話題', summary: '赴日旅客最關注東京銀座、新宿與大阪道頓堀的高評價排隊名店與預約制餐廳攻略。', point: '【美食亮點】日本冬季美食聚焦拉麵、和牛與季節限定甜點，建議熱門名店提前線上訂位。' },
-      { id: 'ft-cur-3', category: 'food', categoryLabel: '🍽️ 美食', region: 'korea', regionLabel: '🇰🇷 韓國', tag: '韓國美食精選', title: '首爾聖水洞與弘大咖啡廳、醬蟹及烤肉名店掀起打卡熱潮', summary: '韓國旅遊美食熱點從明洞延伸至聖水洞與漢南洞，精品烘焙與傳統韓食同樣受歡迎。', point: '【美食亮點】首爾新興商圈聚集大量特色咖啡廳與韓式烤肉名店，成為旅客必排行程。' },
-      { id: 'ft-cur-4', category: 'food', categoryLabel: '🍽️ 美食', region: 'korea', regionLabel: '🇰🇷 韓國', tag: '韓國美食精選', title: '釜山海雲台海鮮鍋、豬肉湯飯與廣安里夜景餐酒館人氣攀升', summary: '除首爾外，釜山在地傳統市場小吃與海景餐廳在本月韓旅美食搜尋榜中熱度大增。', point: '【美食亮點】釜山豬肉湯飯、黑糖餅與札嘎其市場海鮮深受自由行旅客推薦。' },
-      { id: 'ft-cur-5', category: 'food', categoryLabel: '🍽️ 美食', region: 'global', regionLabel: '🌍 歐美東南亞', tag: '世界美食精選', title: '全球最佳餐廳與街頭美食榜單公布：曼谷米其林小吃與巴黎烘焙坊上榜', summary: '國際飲食媒體本月評選出最具代表性的城市美食，泰國街頭料理與歐洲經典甜點雙雙入列。', point: '【美食亮點】曼谷唐人街與巴黎、東京並列全球美食旅客最常造訪的城市地標。' },
-      { id: 'ft-cur-6', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'taiwan', regionLabel: '🇹🇼 台灣', tag: '台灣旅遊精選', title: '武嶺、阿里山日出與花東縱谷入選「此生必訪亞洲自然秘境」', summary: '結合高山雪景、森林鐵路與溫泉旅宿的深度慢旅，成為近期國旅與外國旅客首選。', point: '【旅遊重點】台灣山海景觀與溫泉秘境屢獲國際旅遊雜誌肯定，適合規劃 2 至 3 天慢活小旅行。' },
-      { id: 'ft-cur-7', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'japan', regionLabel: '🇯🇵 日本', tag: '日本旅遊精選', title: '北海道雪景、京都古寺與九州溫泉鄉入列冬季全球最美旅遊勝地', summary: '日圓匯率加上直飛航線增班，帶動日本雪國秘境與溫泉小鎮訂房率持續攀升。', point: '【旅遊重點】北海道粉雪與九州由布院、黑川溫泉是近期最受台灣旅客青睞的日本行程。' },
-      { id: 'ft-cur-8', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'korea', regionLabel: '🇰🇷 韓國', tag: '韓國旅遊精選', title: '首爾景福宮韓服漫步、南怡島雪景與濟州島海岸咖啡路線成冬季首選', summary: '台韓航線班次密集，加上釜山膠囊列車與濟州自駕遊話題不斷，吸引大批台灣旅客赴韓。', point: '【旅遊重點】首爾近郊雪景與釜山海雲台藍線公園膠囊列車是本月最熱門的韓國旅遊路線。' },
-      { id: 'ft-cur-9', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'korea', regionLabel: '🇰🇷 韓國', tag: '韓國旅遊精選', title: '釜山甘川洞文化村與慶州千年古都入選韓國必訪文化旅遊亮點', summary: '韓國觀光公社力推南部雙城深度遊，結合海岸鐵道、韓屋體驗與夜間燈光市集。', point: '【旅遊重點】釜山搭配慶州 KTX 只要半小時，適合一次體驗海港風情與新羅歷史古蹟。' },
-      { id: 'ft-cur-10', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'global', regionLabel: '🌍 歐美東南亞', tag: '世界旅遊精選', title: '北歐極光、瑞士阿爾卑斯山與泰國清邁獲評全球最佳冬季旅遊目的地', summary: '國際旅遊評比指出，具備自然奇景與高性價比文化的城市最受全球自由行旅客喜愛。', point: '【旅遊重點】歐洲冬季雪景與東南亞清邁、富國島等度假勝地在本月國際旅遊榜單表現亮眼。' }
-    ];
+    const DEFAULT_FOOD_TRAVEL = [];
+    function hasValidSourceUrl(it) {
+      if (!it) return false;
+      if (typeof it.link === 'string' && /^https?:\/\//i.test(it.link.trim())) return true;
+      if (Array.isArray(it.links) && it.links.some(l => l && typeof l.url === 'string' && /^https?:\/\//i.test(l.url.trim()))) return true;
+      return false;
+    }
     function getFoodTravelList(ed) {
-      return (ed && Array.isArray(ed.foodTravel) && ed.foodTravel.length > 0) ? ed.foodTravel : DEFAULT_FOOD_TRAVEL;
+      const list = (ed && Array.isArray(ed.foodTravel)) ? ed.foodTravel : DEFAULT_FOOD_TRAVEL;
+      return list.filter(hasValidSourceUrl);
     }
 
     function loadBookmarks() {
@@ -3128,7 +3124,10 @@
         const CORE_KEYS = new Set([
           'pts', 'reporter', 'technews', 'storm_tw', 'tnl_tw',
           'bbc_trad', 'nyt_zh', 'rfi_zh', 'cnn_intl', 'nhk_zh', 'reuters_zh', 'ap_zh',
-          'yonhap_kr', 'straitstimes_sg', 'cna_life', 'ettoday_travel', 'food_jp', 'travel_kr'
+          'yonhap_kr', 'straitstimes_sg',
+          'cna_life', 'ltn_life', 'ettoday_travel',
+          'food_tw', 'food_jp', 'food_kr', 'food_supertaste',
+          'travel_tw', 'travel_jp', 'travel_kr', 'travel_global'
         ]);
         const coreFeeds = feedsToFetch.filter(f => CORE_KEYS.has(f.key));
         const extraFeeds = feedsToFetch.filter(f => !CORE_KEYS.has(f.key));
@@ -3166,6 +3165,7 @@
           const perRegionCap = 5;
           const byReg = { taiwan: [], japan: [], korea: [], global: [] };
           for (const it of arr) {
+            if (!/^https?:\/\//i.test(String(it.link || '').trim())) continue;
             const title = toTraditionalChinese(stripHtmlTags(it.title));
             const key = normalizeForCompare(title);
             if (!title || seenFT.has(key)) continue;
@@ -3189,13 +3189,7 @@
               links: [{ label: toTraditionalChinese(it._source || '來源'), url: it.link }]
             });
           }
-          // Supplement any empty region from DEFAULT_FOOD_TRAVEL so every region always has content
-          ['taiwan', 'japan', 'korea', 'global'].forEach(rId => {
-            if (byReg[rId].length === 0) {
-              const fallbacks = DEFAULT_FOOD_TRAVEL.filter(d => d.category === cat && d.region === rId);
-              byReg[rId].push(...fallbacks);
-            }
-          });
+          // Only keep real sourced news items (no synthetic placeholders)
           // Interleave regions cleanly
           let added = 0;
           for (let i = 0; i < perRegionCap && added < maxCount; i++) {
@@ -3467,7 +3461,7 @@
         }
 
         // Stage 2: Fast parallel enrichment (12 per batch, max 2 batches) so it finishes quickly
-        const remainingFeeds = [...coreFeeds.slice(BATCH_SIZE), ...extraFeeds].slice(0, 24);
+        const remainingFeeds = [...coreFeeds.slice(BATCH_SIZE), ...extraFeeds.slice(0, 24)];
         const STAGE2_BATCH = 12;
         for (let i = 0; i < remainingFeeds.length; i += STAGE2_BATCH) {
           const batch = remainingFeeds.slice(i, i + STAGE2_BATCH);
