@@ -2,12 +2,12 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="新聞雷達" />
-  <meta name="theme-color" content="#fffaf5" />
+  <meta name="theme-color" content="#0b0b0c" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ff8fa3'/%3E%3Crect x='14' y='18' width='100' height='92' rx='20' fill='%23fffaf5'/%3E%3Crect x='26' y='32' width='42' height='28' rx='8' fill='%237dd3fc'/%3E%3Crect x='76' y='34' width='26' height='8' rx='4' fill='%23fbbf24'/%3E%3Crect x='76' y='48' width='22' height='8' rx='4' fill='%23fda4af'/%3E%3Crect x='26' y='70' width='76' height='8' rx='4' fill='%23334155'/%3E%3Crect x='26' y='86' width='58' height='8' rx='4' fill='%2364748b'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ff8fa3'/%3E%3Crect x='14' y='18' width='100' height='92' rx='20' fill='%23fffaf5'/%3E%3Crect x='26' y='32' width='42' height='28' rx='8' fill='%237dd3fc'/%3E%3Crect x='76' y='34' width='26' height='8' rx='4' fill='%23fbbf24'/%3E%3Crect x='76' y='48' width='22' height='8' rx='4' fill='%23fda4af'/%3E%3Crect x='26' y='70' width='76' height='8' rx='4' fill='%23334155'/%3E%3Crect x='26' y='86' width='58' height='8' rx='4' fill='%2364748b'/%3E%3C/svg%3E" />
   <title>早安！新聞小報</title>
@@ -16,46 +16,255 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
 
+    :root {
+      --bg-page: #0b0b0c;
+      --bg-card: #18181b;
+      --bg-inset: #27272a;
+      --bg-header: rgba(11, 11, 12, 0.92);
+      --border-card: transparent;
+      --text-main: #f4f4f5;
+      --text-sub: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-coral: #e05a47;
+    }
+
     html {
       scroll-behavior: smooth;
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'Inter', system-ui, -apple-system, sans-serif;
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       min-height: 100vh;
-      background-color: #fffaf5;
-      background-image:
-        radial-gradient(rgba(251, 113, 133, 0.14) 1.2px, transparent 1.2px),
-        radial-gradient(circle at 10% 5%, rgba(254, 205, 211, 0.45), transparent 36%),
-        radial-gradient(circle at 92% 15%, rgba(186, 230, 253, 0.45), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(254, 240, 138, 0.35), transparent 45%);
-      background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
-      color: #33292a;
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+      background-color: #0b0b0c;
+      color: #f4f4f5;
       -webkit-font-smoothing: antialiased;
     }
 
+    button, a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     .kawaii-card {
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid #f2e2dc;
-      box-shadow: 0 6px 0 rgba(235, 205, 196, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: #18181b;
+      border: none;
+      box-shadow: none;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     .kawaii-card-interactive:active {
-      transform: translateY(2px);
-      box-shadow: 0 3px 0 rgba(235, 205, 196, 0.45);
+      transform: translateY(1px);
+      background: #202024;
     }
 
     .kawaii-header {
-      background: rgba(255, 250, 245, 0.92);
+      background: rgba(11, 11, 12, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 2px solid #f4e3dd;
+      border-bottom: none;
     }
 
+    /* Dark-only 60-30-10 surface & text overrides */
+    .bg-white,
+    .bg-white\/85,
+    .bg-\[\#fffaf5\] {
+      background-color: #18181b !important;
+    }
+    .bg-\[\#faf8f4\] {
+      background-color: #27272a !important;
+    }
+    .border-\[\#f2e2dc\],
+    .border-\[\#e6e1d6\] {
+      border-color: rgba(255, 255, 255, 0.06) !important;
+    }
+    .text-\[\#1e293b\],
+    .text-\[\#33292a\],
+    .text-\[\#0f172a\] {
+      color: #f4f4f5 !important;
+    }
+    .text-\[\#4b3d3e\],
+    .text-\[\#57494a\],
+    .text-\[\#665658\],
+    .text-\[\#7c6a6c\],
+    .text-\[\#8a7678\] {
+      color: #a1a1aa !important;
+    }
+
+    /* Filter pills */
+    #filter-nav .filter-pill {
+      background-color: #27272a !important;
+      color: #a1a1aa !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    #filter-nav .filter-pill.bg-rose-400 {
+      background-color: #e05a47 !important;
+      color: #ffffff !important;
+    }
+
+    /* Borderless cards & generous spacing */
+    #btn-headline-card,
+    #view-feed > section:first-child,
+    #radar-card,
+    #others-cards [data-open-detail],
+    #taiwan-cards [data-open-detail],
+    #detail-article {
+      border: none !important;
+      box-shadow: none !important;
+      background: #18181b !important;
+    }
+    #view-feed {
+      gap: 1.5rem;
+    }
+    #taiwan-cards,
+    #powers-cards,
+    #others-cards {
+      gap: 0.875rem;
+    }
+    .divide-y > :not([hidden]) ~ :not([hidden]),
+    #radar-card > div {
+      border-color: rgba(255, 255, 255, 0.06) !important;
+    }
+
+    /* Fix detail view header (previously bright gradient/pastel) & powers header */
+    #detail-article > div:first-child,
+    #powers-cards .px-4.py-2\.5 {
+      background: #1f1f23 !important;
+      background-image: none !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+
+    /* De-noise secondary badges, number circles & pills to #27272A */
+    .bg-sky-50,
+    .bg-sky-100,
+    .bg-sky-400,
+    .bg-teal-50,
+    .bg-amber-50,
+    .bg-amber-100,
+    .bg-rose-50,
+    .bg-emerald-50,
+    .bg-emerald-100,
+    .bg-slate-100,
+    #powers-cards .rounded-full.border,
+    #radar-card .rounded-full.border,
+    #section-powers h2 span {
+      background-color: #27272a !important;
+      border-color: transparent !important;
+      color: #a1a1aa !important;
+    }
+
+    /* Single accent color (#E05A47) reserved ONLY for active filter & headline tags */
+    #btn-headline-card .bg-rose-500,
+    #powers-cards .bg-rose-500,
+    #powers-cards .bg-rose-100,
+    #others-cards .bg-rose-500 {
+      background-color: #e05a47 !important;
+      border-color: transparent !important;
+      color: #ffffff !important;
+    }
+    #detail-article .bg-rose-100 {
+      background-color: #27272a !important;
+      color: #a1a1aa !important;
+    }
+    #btn-inline-ask-submit,
+    #btn-submit-ask,
+    #btn-save-apikey {
+      background: #3f3f46 !important;
+      color: #f4f4f5 !important;
+      box-shadow: none !important;
+    }
+    #btn-inline-ask-submit:hover,
+    #btn-submit-ask:hover,
+    #btn-save-apikey:hover {
+      background: #52525b !important;
+    }
+
+    /* Typography & Contrast Hierarchy */
+    .news-title,
+    #headline-title,
+    #detail-article h1,
+    #detail-article h2,
+    #detail-article h3,
+    #detail-article h4 {
+      color: #f4f4f5 !important;
+      font-weight: 700 !important;
+      line-height: 1.45 !important;
+    }
+    .news-body,
+    #headline-summary,
+    #detail-point-text p {
+      color: #a1a1aa !important;
+      line-height: 1.58 !important;
+    }
+    [data-open-detail] .text-rose-500,
+    [data-open-detail] .text-rose-600,
+    #section-powers span.text-xs,
+    #others-cards .text-xs.font-black,
+    #taiwan-cards .text-\[11px\].font-bold,
+    #others-cards .text-\[11px\].font-bold {
+      color: #71717a !important;
+      font-size: 11px !important;
+      font-weight: 500 !important;
+    }
+    #taiwan-cards .bg-sky-50,
+    #others-cards .bg-amber-50 {
+      color: #a1a1aa !important;
+      font-size: 11px !important;
+    }
+
+    /* Subtle emoji desaturation */
+    #filter-nav button,
+    #view-feed > section:first-child span:first-child,
+    h2 span,
+    #powers-cards .text-lg,
+    #others-cards .text-base {
+      filter: saturate(0.65);
+    }
+
+    /* Inputs & Detail back button */
+    input,
+    textarea {
+      background-color: #27272a !important;
+      color: #f4f4f5 !important;
+      border: 1px solid #3f3f46 !important;
+      font-size: 16px !important;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: #71717a !important;
+    }
+    .bg-gradient-to-br.from-white,
+    .bg-gradient-to-b.from-white {
+      background: #18181b !important;
+    }
+    #btn-back-feed {
+      background-color: #18181b !important;
+      border: none !important;
+      color: #a1a1aa !important;
+    }
+    #btn-back-feed svg {
+      color: #a1a1aa !important;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar,
     .no-scrollbar::-webkit-scrollbar {
       display: none;
+      width: 0;
+      height: 0;
     }
+    html,
+    body,
+    *,
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
@@ -84,26 +293,25 @@
     }
   </style>
 </head>
-<body class="selection:bg-rose-200 selection:text-rose-900 pb-20">
+<body data-theme="dark" class="selection:bg-[#e05a47]/30 selection:text-white pb-20">
   <!-- Sticky Top Bar -->
   <header class="kawaii-header sticky top-0 z-30">
     <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
-      <div class="flex items-center justify-end gap-1 flex-nowrap overflow-x-auto no-scrollbar">
-          <button id="btn-connect-gemini" type="button" class="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-[11px] font-bold text-amber-800 transition active:scale-95 whitespace-nowrap">
-            <span>🔑</span>
-            <span id="connect-btn-label">連結 Gemini</span>
-          </button>
-          <button id="btn-open-global-ask" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-[11px] font-bold text-white shadow-sm transition active:scale-95 whitespace-nowrap">
-            <i data-lucide="sparkles" class="w-3 h-3"></i>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-sm font-bold text-[#f4f4f5] tracking-tight truncate">早安！新聞小報</span>
+          <span id="btn-cal-label" class="text-[11px] font-medium text-[#71717a] shrink-0">12/16</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-open-global-ask" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-[11px] font-semibold text-[#e4e4e7] transition active:scale-95 whitespace-nowrap">
+            <i data-lucide="sparkles" class="w-3 h-3 text-[#a1a1aa]"></i>
             <span>問 Gemini</span>
           </button>
-          <button id="btn-open-calendar" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-[11px] font-bold text-[#33292a] transition active:scale-95 whitespace-nowrap">
-            <i data-lucide="calendar-days" class="w-3 h-3 text-rose-500"></i>
-            <span id="btn-cal-label">12/16</span>
+          <button id="btn-open-settings" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#f4f4f5] transition active:scale-95 whitespace-nowrap">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span>設定</span>
           </button>
-        <button id="btn-font-toggle" type="button" class="shrink-0 px-2 py-1.5 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-[11px] font-bold text-[#4b3d3e] transition active:scale-95 whitespace-nowrap" title="切換字體大小">
-          <span id="font-label">字體 A</span>
-        </button>
+        </div>
       </div>
 
       <!-- Filter Pills (hidden on detail view) -->
@@ -112,7 +320,9 @@
         <button type="button" data-filter="taiwan" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-sky-50">🇹🇼 台灣</button>
         <button type="button" data-filter="powers" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-rose-50">🌏 美中俄日韓</button>
         <button type="button" data-filter="others" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-amber-50">🌍 其他國家</button>
+        <button type="button" data-filter="food_travel" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-amber-50">🍽️ 美食旅遊</button>
         <button type="button" data-filter="radar" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-emerald-50">📡 影響雷達</button>
+        <button type="button" data-filter="bookmarks" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc]">⭐ 收藏</button>
       </nav>
     </div>
   </header>
@@ -127,7 +337,6 @@
         <span id="strip-edition-pill" class="shrink-0 text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">☀️ 00:00 早報</span>
       </div>
       <div class="flex items-center gap-1 shrink-0 ml-auto">
-        <button id="btn-notify-toggle" type="button" class="px-2 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-700 transition" title="開啟瀏覽器頭條通知">🔔 通知</button>
         <button id="btn-prev-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">上一期</button>
         <button id="btn-next-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">下一期</button>
       </div>
@@ -156,18 +365,24 @@
         <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-black border border-sky-200">🇹🇼 台灣焦點</span>
         </h2>
-        <span id="taiwan-count" class="text-xs font-bold text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200"></span>
+        <span id="taiwan-count" class="hidden"></span>
       </div>
       <div id="taiwan-cards" class="space-y-3"></div>
     </section>
 
-    <!-- Major Powers Section (US, CN, RU, JP) -->
+    <!-- Major Powers Section (US, CN, RU, JP, KR) -->
     <section id="section-powers" class="space-y-3">
       <div class="flex items-center justify-between px-1">
         <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black border border-rose-200">🌏 美中俄日韓焦點（各 6 篇・含當地 2 大頭條）</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black border border-rose-200">🌏 美中俄日韓焦點</span>
         </h2>
-        <span class="text-xs font-bold text-[#8a7678]">點卡片看完整細項</span>
+      </div>
+      <div id="powers-quick-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-jump-power="us" class="shrink-0 px-3 py-1.5 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-xs font-semibold text-[#d4d4d8] transition active:scale-95">🇺🇸 美國</button>
+        <button type="button" data-jump-power="cn" class="shrink-0 px-3 py-1.5 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-xs font-semibold text-[#d4d4d8] transition active:scale-95">🇨🇳 中國</button>
+        <button type="button" data-jump-power="ru" class="shrink-0 px-3 py-1.5 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-xs font-semibold text-[#d4d4d8] transition active:scale-95">🇷🇺 俄羅斯</button>
+        <button type="button" data-jump-power="jp" class="shrink-0 px-3 py-1.5 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-xs font-semibold text-[#d4d4d8] transition active:scale-95">🇯🇵 日本</button>
+        <button type="button" data-jump-power="kr" class="shrink-0 px-3 py-1.5 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-xs font-semibold text-[#d4d4d8] transition active:scale-95">🇰🇷 韓國</button>
       </div>
       <div id="powers-cards" class="space-y-3"></div>
     </section>
@@ -178,9 +393,44 @@
         <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-black border border-amber-200">🌍 其他國家與國際大事</span>
         </h2>
-        <span id="others-count" class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200"></span>
+        <span id="others-count" class="hidden"></span>
       </div>
       <div id="others-cards" class="space-y-3"></div>
+    </section>
+
+    <!-- Food & Travel Section (美食旅遊) -->
+    <section id="section-food-travel" class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#27272a] text-[#a1a1aa] text-xs font-black">🍽️ 美食旅遊</span>
+        </h2>
+        <button id="btn-refresh-ft" type="button" class="px-2.5 py-1 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-[11px] font-semibold text-[#a1a1aa] transition active:scale-95">🔄 重新抓取</button>
+      </div>
+      <!-- Category Buttons: 美食 / 旅遊 -->
+      <div id="ft-cat-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-ft-cat="all" class="ft-cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-[#e05a47] text-white">全部</button>
+        <button type="button" data-ft-cat="food" class="ft-cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-[#27272a] text-[#a1a1aa]">🍽️ 美食</button>
+        <button type="button" data-ft-cat="travel" class="ft-cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-[#27272a] text-[#a1a1aa]">✈️ 旅遊</button>
+      </div>
+      <!-- Region Filter Pills -->
+      <div id="ft-region-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-ft-region="all" class="ft-region-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-[#3f3f46] text-[#f4f4f5]">全部地區</button>
+        <button type="button" data-ft-region="taiwan" class="ft-region-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-[#27272a] text-[#a1a1aa]">🇹🇼 台灣</button>
+        <button type="button" data-ft-region="japan" class="ft-region-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-[#27272a] text-[#a1a1aa]">🇯🇵 日本</button>
+        <button type="button" data-ft-region="korea" class="ft-region-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-[#27272a] text-[#a1a1aa]">🇰🇷 韓國</button>
+        <button type="button" data-ft-region="global" class="ft-region-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-[#27272a] text-[#a1a1aa]">🌍 歐美東南亞</button>
+      </div>
+      <div id="food-travel-cards" class="space-y-3"></div>
+    </section>
+
+    <!-- Bookmarks Section (⭐ 收藏貼文) -->
+    <section id="section-bookmarks" class="hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-base font-bold text-[#f4f4f5] flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#27272a] text-[#a1a1aa] text-xs font-bold">⭐ 收藏貼文（稍後閱讀）</span>
+        </h2>
+      </div>
+      <div id="bookmarks-cards" class="space-y-3"></div>
     </section>
 
     <!-- Taiwan Impact Radar Section -->
@@ -197,15 +447,80 @@
   <!-- VIEW 2: Detail Sub-Page (Cause, Effect, Future Impact, Ask Gemini) -->
   <main id="view-detail" class="hidden max-w-2xl mx-auto px-4 pt-4 space-y-4">
     <div class="flex items-center justify-between gap-2">
-      <button id="btn-back-feed" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-xs font-black text-[#33292a] transition active:scale-95">
+      <button id="btn-back-feed" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition active:scale-95 whitespace-nowrap shrink-0">
         <i data-lucide="arrow-left" class="w-4 h-4 text-rose-500"></i>
         <span>返回新聞列表</span>
       </button>
-      <span id="detail-date-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200"></span>
+      <span id="detail-date-pill" class="text-[11px] font-medium px-3 py-1 rounded-full bg-[#18181b] text-[#71717a] whitespace-nowrap truncate"></span>
     </div>
 
     <article id="detail-article" class="kawaii-card rounded-3xl overflow-hidden animate-card"></article>
   </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="w-full max-w-md bg-[#18181b] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <div>
+          <h3 id="settings-modal-title" class="text-base font-bold text-[#f4f4f5]">⚙️ 閱讀與功能設定</h3>
+          <p class="text-xs text-[#71717a] mt-0.5">管理 Gemini 連線、日期、字體與頭條通知</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="p-2 rounded-full text-[#71717a] hover:text-[#f4f4f5] hover:bg-[#27272a] transition" aria-label="關閉設定">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3">
+        <!-- Gemini API Key -->
+        <button id="btn-connect-gemini" type="button" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-[#27272a] hover:bg-[#323236] transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="text-base">🔑</span>
+            <div>
+              <div class="text-sm font-bold text-[#f4f4f5]">連結 Gemini</div>
+              <div class="text-xs text-[#71717a]">設定 API 金鑰以啟用站內 AI 問答與重點整理</div>
+            </div>
+          </div>
+          <span id="connect-btn-label" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#18181b] text-[#a1a1aa] shrink-0">未連結</span>
+        </button>
+
+        <!-- Calendar / Date -->
+        <button id="btn-open-calendar" type="button" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-[#27272a] hover:bg-[#323236] transition text-left">
+          <div class="flex items-center gap-3">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-[#a1a1aa]"></i>
+            <div>
+              <div class="text-sm font-bold text-[#f4f4f5]">新聞日曆與期數</div>
+              <div class="text-xs text-[#71717a]">切換 00:00 早報 / 12:00 午報或歷史日期</div>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-[#a1a1aa] shrink-0">開啟日曆</span>
+        </button>
+
+        <!-- Font Size -->
+        <button id="btn-font-toggle" type="button" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-[#27272a] hover:bg-[#323236] transition text-left">
+          <div class="flex items-center gap-3">
+            <i data-lucide="type" class="w-4 h-4 text-[#a1a1aa]"></i>
+            <div>
+              <div class="text-sm font-bold text-[#f4f4f5]">閱讀字體大小</div>
+              <div class="text-xs text-[#71717a]">切換標準或大字舒適閱讀模式</div>
+            </div>
+          </div>
+          <span id="font-label" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#18181b] text-[#a1a1aa] shrink-0">字體 A</span>
+        </button>
+
+        <!-- Notifications -->
+        <button id="btn-notify-toggle" type="button" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-[#27272a] hover:bg-[#323236] transition text-left">
+          <div class="flex items-center gap-3">
+            <i data-lucide="bell" class="w-4 h-4 text-[#a1a1aa]"></i>
+            <div>
+              <div class="text-sm font-bold text-[#f4f4f5]">頭條推播通知</div>
+              <div class="text-xs text-[#71717a]">開啟瀏覽器即時頭條提醒</div>
+            </div>
+          </div>
+          <span id="notify-status-label" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#18181b] text-[#a1a1aa] shrink-0">未開啟</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Calendar Modal -->
   <div id="calendar-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
@@ -744,11 +1059,25 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v16';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v22';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v7';
+    const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
     }
     const RSS_FEEDS = [
+      // 美食與旅遊新聞（優先抓取、依地區與主題分類，30天內精選）
+      { key: 'cna_life', source: '中央社生活', kind: 'food', url: 'https://feeds.feedburner.com/rsscna/life' },
+      { key: 'ltn_life', source: '自由時報生活', kind: 'food', url: 'https://news.ltn.com.tw/rss/life.xml' },
+      { key: 'ettoday_travel', source: 'ETtoday旅遊雲', kind: 'travel', url: 'https://www.ettoday.net/rss/feed/24.xml' },
+      { key: 'food_tw', source: '台灣美食', kind: 'food', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣美食 OR 米其林 OR 必比登 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'food_jp', source: '日本美食', kind: 'food', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本美食 OR 東京美食 OR 大阪美食 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'food_kr', source: '韓國美食', kind: 'food', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國美食 OR 首爾美食 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'food_supertaste', source: '美食焦點', kind: 'food', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('排隊名店 OR 夜市小吃 OR 世界最佳餐廳 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_tw', source: '台灣旅遊', kind: 'travel', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣旅遊 OR 武嶺 OR 秘境 OR 最美景點 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_jp', source: '日本旅遊', kind: 'travel', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本旅遊 OR 東京旅遊 OR 京都旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_kr', source: '韓國旅遊', kind: 'travel', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國旅遊 OR 首爾旅遊 OR 釜山旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_global', source: '世界旅遊', kind: 'travel', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('被譽為 旅遊 OR 世界最美 OR 全球最佳旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       // 台灣與深度中文媒體
       { key: 'pts', source: '公視新聞網', kind: 'tw', url: 'https://news.pts.org.tw/xml/newsfeed.xml' },
       { key: 'cna_pol', source: '中央社', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/politics' },
@@ -804,9 +1133,103 @@
     let state = {
       currentDate: '2026-12-16',
       filter: 'all',
+      ftCategory: 'all',
+      ftRegion: 'all',
       largeFont: false,
       activeDetail: null // { section: 'taiwan'|'powers'|'others', id: string }
     };
+
+    const DEFAULT_FOOD_TRAVEL = [
+      { id: 'ft-cur-1', category: 'food', categoryLabel: '🍽️ 美食', region: 'taiwan', regionLabel: '🇹🇼 台灣', tag: '本月美食精選', title: '米其林與必比登推介熱議：台北、台南夜市與老店小吃成國際觀光客必訪清單', summary: '近一個月台灣多家傳統小吃、牛肉麵與創意台菜入選國際美食評比，帶動夜市與巷弄名店排隊熱潮。', point: '【美食亮點】台灣在地小吃與精緻台菜持續獲得國際美食評鑑關注，台北、台中、台南與高雄多家老店與新銳餐廳成焦點。' },
+      { id: 'ft-cur-2', category: 'food', categoryLabel: '🍽️ 美食', region: 'japan', regionLabel: '🇯🇵 日本', tag: '日本美食精選', title: '東京與大阪冬季限定美食盤點：和牛燒肉、濃厚系拉麵與抹茶甜點成話題', summary: '赴日旅客最關注東京銀座、新宿與大阪道頓堀的高評價排隊名店與預約制餐廳攻略。', point: '【美食亮點】日本冬季美食聚焦拉麵、和牛與季節限定甜點，建議熱門名店提前線上訂位。' },
+      { id: 'ft-cur-3', category: 'food', categoryLabel: '🍽️ 美食', region: 'korea', regionLabel: '🇰🇷 韓國', tag: '韓國美食精選', title: '首爾聖水洞與弘大咖啡廳、醬蟹及烤肉名店掀起打卡熱潮', summary: '韓國旅遊美食熱點從明洞延伸至聖水洞與漢南洞，精品烘焙與傳統韓食同樣受歡迎。', point: '【美食亮點】首爾新興商圈聚集大量特色咖啡廳與韓式烤肉名店，成為旅客必排行程。' },
+      { id: 'ft-cur-4', category: 'food', categoryLabel: '🍽️ 美食', region: 'korea', regionLabel: '🇰🇷 韓國', tag: '韓國美食精選', title: '釜山海雲台海鮮鍋、豬肉湯飯與廣安里夜景餐酒館人氣攀升', summary: '除首爾外，釜山在地傳統市場小吃與海景餐廳在本月韓旅美食搜尋榜中熱度大增。', point: '【美食亮點】釜山豬肉湯飯、黑糖餅與札嘎其市場海鮮深受自由行旅客推薦。' },
+      { id: 'ft-cur-5', category: 'food', categoryLabel: '🍽️ 美食', region: 'global', regionLabel: '🌍 歐美東南亞', tag: '世界美食精選', title: '全球最佳餐廳與街頭美食榜單公布：曼谷米其林小吃與巴黎烘焙坊上榜', summary: '國際飲食媒體本月評選出最具代表性的城市美食，泰國街頭料理與歐洲經典甜點雙雙入列。', point: '【美食亮點】曼谷唐人街與巴黎、東京並列全球美食旅客最常造訪的城市地標。' },
+      { id: 'ft-cur-6', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'taiwan', regionLabel: '🇹🇼 台灣', tag: '台灣旅遊精選', title: '武嶺、阿里山日出與花東縱谷入選「此生必訪亞洲自然秘境」', summary: '結合高山雪景、森林鐵路與溫泉旅宿的深度慢旅，成為近期國旅與外國旅客首選。', point: '【旅遊重點】台灣山海景觀與溫泉秘境屢獲國際旅遊雜誌肯定，適合規劃 2 至 3 天慢活小旅行。' },
+      { id: 'ft-cur-7', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'japan', regionLabel: '🇯🇵 日本', tag: '日本旅遊精選', title: '北海道雪景、京都古寺與九州溫泉鄉入列冬季全球最美旅遊勝地', summary: '日圓匯率加上直飛航線增班，帶動日本雪國秘境與溫泉小鎮訂房率持續攀升。', point: '【旅遊重點】北海道粉雪與九州由布院、黑川溫泉是近期最受台灣旅客青睞的日本行程。' },
+      { id: 'ft-cur-8', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'korea', regionLabel: '🇰🇷 韓國', tag: '韓國旅遊精選', title: '首爾景福宮韓服漫步、南怡島雪景與濟州島海岸咖啡路線成冬季首選', summary: '台韓航線班次密集，加上釜山膠囊列車與濟州自駕遊話題不斷，吸引大批台灣旅客赴韓。', point: '【旅遊重點】首爾近郊雪景與釜山海雲台藍線公園膠囊列車是本月最熱門的韓國旅遊路線。' },
+      { id: 'ft-cur-9', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'korea', regionLabel: '🇰🇷 韓國', tag: '韓國旅遊精選', title: '釜山甘川洞文化村與慶州千年古都入選韓國必訪文化旅遊亮點', summary: '韓國觀光公社力推南部雙城深度遊，結合海岸鐵道、韓屋體驗與夜間燈光市集。', point: '【旅遊重點】釜山搭配慶州 KTX 只要半小時，適合一次體驗海港風情與新羅歷史古蹟。' },
+      { id: 'ft-cur-10', category: 'travel', categoryLabel: '✈️ 旅遊', region: 'global', regionLabel: '🌍 歐美東南亞', tag: '世界旅遊精選', title: '北歐極光、瑞士阿爾卑斯山與泰國清邁獲評全球最佳冬季旅遊目的地', summary: '國際旅遊評比指出，具備自然奇景與高性價比文化的城市最受全球自由行旅客喜愛。', point: '【旅遊重點】歐洲冬季雪景與東南亞清邁、富國島等度假勝地在本月國際旅遊榜單表現亮眼。' }
+    ];
+    function getFoodTravelList(ed) {
+      return (ed && Array.isArray(ed.foodTravel) && ed.foodTravel.length > 0) ? ed.foodTravel : DEFAULT_FOOD_TRAVEL;
+    }
+
+    function loadBookmarks() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function saveBookmarks(list) {
+      try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function isBookmarked(title) {
+      const t = String(title || '').trim();
+      return !!t && loadBookmarks().some(b => String(b.title || '').trim() === t);
+    }
+
+    function findArticleForBookmark(ed, ref) {
+      const parts = String(ref || '').split(':');
+      const sec = parts[0], id = parts[1], subId = parts[2];
+      if (sec === 'headline' && ed.headline) return { ...ed.headline, badgeText: `🔥 整天頭條・${ed.headline.tag}` };
+      if (sec === 'taiwan') {
+        const it = (ed.taiwan || []).find(x => x.id === id);
+        if (it) return { ...it, badgeText: `🇹🇼 台灣・${it.tag}` };
+      }
+      if (sec === 'powers') {
+        const c = (ed.powers || []).find(x => x.id === id);
+        const it = c && (c.articles || []).find(a => a.id === subId);
+        if (it) return { ...it, badgeText: `${c.flag} ${c.name}・${it.tag}` };
+      }
+      if (sec === 'others') {
+        const it = (ed.others || []).find(x => x.id === id);
+        if (it) return { ...it, badgeText: `${it.flag || '🌍'} ${it.region || '國際'}・${it.tag}` };
+      }
+      if (sec === 'food_travel') {
+        const it = getFoodTravelList(ed).find(x => x.id === id);
+        if (it) return { ...it, badgeText: `${it.regionLabel || '🍽️'}・${it.categoryLabel || '美食旅遊'}・${it.tag}` };
+      }
+      if (sec === 'bookmarks') {
+        return loadBookmarks().find(x => x.id === id) || null;
+      }
+      return null;
+    }
+
+    function toggleBookmarkByRef(ed, ref) {
+      const item = findArticleForBookmark(ed, ref);
+      if (!item || !item.title) return;
+      const list = loadBookmarks();
+      const idx = list.findIndex(b => String(b.title || '').trim() === String(item.title).trim());
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        saveBookmarks(list);
+        showToast('已從收藏移除');
+      } else {
+        list.unshift({
+          id: 'bm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          title: item.title,
+          summary: item.summary || '',
+          point: item.point || item.summary || item.title,
+          tag: item.tag || item.source || '新聞',
+          source: item.source || item.tag || '',
+          badgeText: item.badgeText || item.tag || '收藏新聞',
+          link: item.link || '',
+          links: Array.isArray(item.links) ? item.links : (item.link ? [{ label: item.source || item.tag || '來源', url: item.link }] : []),
+          savedAt: new Date().toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' })
+        });
+        saveBookmarks(list);
+        showToast('已加入「⭐ 收藏」稍後閱讀');
+      }
+      render();
+    }
+
+    function renderBookmarkIconBtn(ref, title) {
+      const saved = isBookmarked(title);
+      return `<button type="button" data-toggle-bookmark="${escapeHtml(ref)}" class="p-1.5 rounded-full transition active:scale-90 ${saved ? 'text-[#e05a47]' : 'text-[#71717a] hover:text-[#f4f4f5]'}" title="${saved ? '取消收藏' : '收藏貼文'}" aria-label="${saved ? '取消收藏' : '收藏貼文'}"><i data-lucide="bookmark" class="w-3.5 h-3.5 ${saved ? 'fill-current' : ''}"></i></button>`;
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -815,6 +1238,36 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function formatCleanRichHtml(rawText) {
+      const lines = String(rawText || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return '';
+      const badgeStyles = [
+        'bg-teal-50 text-teal-800 border-teal-200',
+        'bg-sky-50 text-sky-800 border-sky-200',
+        'bg-amber-50 text-amber-800 border-amber-200',
+        'bg-rose-50 text-rose-800 border-rose-200'
+      ];
+      let htmlParts = [];
+      let cardIdx = 0;
+      lines.forEach(line => {
+        // Strip leading markdown bullet (* or - or •)
+        let clean = line.replace(/^[\*\-•]\s*/, '');
+        // Check for 【Label】 or **Label：** pattern
+        let labelMatch = clean.match(/^【([^】]+)】\s*(.*)$/) || clean.match(/^\*\*([^*：:]+)[：:]\*\*\s*(.*)$/);
+        if (labelMatch) {
+          const label = escapeHtml(labelMatch[1].trim());
+          let body = escapeHtml(labelMatch[2].trim()).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#0f172a]">$1</strong>');
+          const styleCls = badgeStyles[cardIdx % badgeStyles.length];
+          cardIdx++;
+          htmlParts.push(`<div class="rounded-2xl bg-[#faf8f4] border border-[#e6e1d6] p-3.5 space-y-1.5"><span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full border ${styleCls}">${label}</span><p class="news-body text-[15px] text-[#1e293b] leading-[1.75]">${body}</p></div>`);
+        } else {
+          let body = escapeHtml(clean).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#0f172a]">$1</strong>');
+          htmlParts.push(`<p class="news-body text-[15px] text-[#1e293b] leading-[1.75]">${body}</p>`);
+        }
+      });
+      return `<div class="space-y-2.5">${htmlParts.join('')}</div>`;
     }
 
     function showToast(msg) {
@@ -899,20 +1352,23 @@
       const twWrap = document.getElementById('taiwan-cards');
       document.getElementById('taiwan-count').textContent = `共 ${ed.taiwan.length} 則`;
       twWrap.innerHTML = ed.taiwan.map((item, idx) => `
-        <button type="button" data-open-detail="taiwan:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card">
+        <div role="button" tabindex="0" data-open-detail="taiwan:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card cursor-pointer">
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <div class="flex items-center gap-1.5">
               <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-sky-400 text-white">${idx + 1}</span>
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(item.tag)}</span>
             </div>
-            <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5 shrink-0">
-              <span>看因果與影響</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </span>
+            <div class="flex items-center gap-1 shrink-0">
+              ${renderBookmarkIconBtn(`taiwan:${item.id}`, item.title)}
+              <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5">
+                <span>看因果與影響</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
           </div>
           <h3 class="news-title text-base font-black text-[#33292a] leading-snug mb-1">${escapeHtml(item.title)}</h3>
           <p class="news-body text-xs text-[#665658] leading-relaxed">${escapeHtml(item.summary)}</p>
-        </button>
+        </div>
       `).join('');
 
       // Major Powers Cards (US, CN, RU, JP, KR - 2+ articles each)
@@ -920,31 +1376,34 @@
       pwWrap.innerHTML = ed.powers.map(p => {
         const list = p.articles || [];
         return `
-        <div class="kawaii-card rounded-3xl overflow-hidden animate-card">
+        <div id="power-card-${escapeHtml(p.id)}" style="scroll-margin-top: 112px;" class="kawaii-card rounded-3xl overflow-hidden animate-card">
           <div class="px-4 py-2.5 ${p.headerBg} flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="text-lg leading-none">${p.flag}</span>
               <span class="news-title text-sm font-black text-[#33292a]">${escapeHtml(p.name)}</span>
             </div>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${p.badgeClass}">${list.length} 篇</span>
+            
           </div>
           <div class="divide-y divide-[#f2e2dc]">
             ${list.map((art, aIdx) => `
-              <button type="button" data-open-detail="powers:${escapeHtml(p.id)}:${escapeHtml(art.id)}" class="w-full text-left px-4 py-3 hover:bg-rose-50/40 transition block">
+              <div role="button" tabindex="0" data-open-detail="powers:${escapeHtml(p.id)}:${escapeHtml(art.id)}" class="w-full text-left px-4 py-3 active:bg-white/5 transition block cursor-pointer">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <div class="flex items-center gap-1.5">
                     <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full ${aIdx < 2 ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-600'}">${aIdx + 1}</span>
                     ${aIdx < 2 ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 border border-rose-200">🔥 當地頭條</span>' : ''}
                     <span class="text-[11px] font-bold text-rose-500">${escapeHtml(art.tag)}</span>
                   </div>
-                  <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5 shrink-0">
-                    <span>看因果</span>
-                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                  </span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    ${renderBookmarkIconBtn(`powers:${p.id}:${art.id}`, art.title)}
+                    <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5">
+                      <span>看因果</span>
+                      <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
                 </div>
                 <h4 class="news-title text-sm font-black text-[#33292a] leading-snug mb-1">${escapeHtml(art.title)}</h4>
                 <p class="news-body text-xs text-[#665658] leading-relaxed">${escapeHtml(art.summary)}</p>
-              </button>
+              </div>
             `).join('')}
           </div>
         </div>
@@ -957,7 +1416,7 @@
       othWrap.innerHTML = ed.others.map((item, oIdx) => {
         const showSummary = item.summary && !isDuplicateText(item.title, item.summary);
         return `
-        <button type="button" data-open-detail="others:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card ${oIdx < 2 ? 'border-rose-200 bg-gradient-to-br from-white to-[#fff8f6]' : ''}">
+        <div role="button" tabindex="0" data-open-detail="others:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card cursor-pointer">
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-base leading-none">${item.flag || '🌍'}</span>
@@ -965,14 +1424,17 @@
               ${oIdx < 2 ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-500 text-white">🔥 必看精選</span>' : ''}
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">${escapeHtml(item.tag)}</span>
             </div>
-            <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5 shrink-0">
-              <span>看細項</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </span>
+            <div class="flex items-center gap-1 shrink-0">
+              ${renderBookmarkIconBtn(`others:${item.id}`, item.title || item.tag)}
+              <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5">
+                <span>看細項</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
           </div>
           <h3 class="news-title text-sm font-black text-[#33292a] leading-snug ${showSummary ? 'mb-1' : ''}">${escapeHtml(item.title || item.tag)}</h3>
           ${showSummary ? `<p class="news-body text-xs text-[#665658] leading-relaxed line-clamp-2">${escapeHtml(item.summary)}</p>` : ''}
-        </button>
+        </div>
       `;
       }).join('');
 
@@ -990,12 +1452,83 @@
         </div>
       `).join('');
 
+      // Food & Travel Cards (美食旅遊)
+      const ftWrap = document.getElementById('food-travel-cards');
+      const ftAll = getFoodTravelList(ed);
+      const ftFiltered = ftAll.filter(item => {
+        const matchCat = state.ftCategory === 'all' || item.category === state.ftCategory;
+        const matchReg = state.ftRegion === 'all' || item.region === state.ftRegion;
+        return matchCat && matchReg;
+      });
+      ftWrap.innerHTML = ftFiltered.length > 0 ? ftFiltered.map(item => {
+        const showSummary = item.summary && !isDuplicateText(item.title, item.summary);
+        return `
+        <div role="button" tabindex="0" data-open-detail="food_travel:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card cursor-pointer">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#27272a] text-[#a1a1aa]">${escapeHtml(item.regionLabel)}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#27272a] text-[#a1a1aa]">${escapeHtml(item.categoryLabel)}</span>
+              <span class="text-[11px] font-medium text-[#71717a]">${escapeHtml(item.tag)}${item.pubLabel ? " · " + escapeHtml(item.pubLabel) : ""}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${renderBookmarkIconBtn(`food_travel:${item.id}`, item.title)}
+              <span class="text-[11px] font-medium text-[#71717a] inline-flex items-center gap-0.5">
+                <span>看詳情</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+          <h3 class="news-title text-sm font-bold text-[#f4f4f5] leading-snug ${showSummary ? 'mb-1' : ''}">${escapeHtml(item.title)}</h3>
+          ${showSummary ? `<p class="news-body text-xs text-[#a1a1aa] leading-relaxed line-clamp-2">${escapeHtml(item.summary)}</p>` : ''}
+        </div>`;
+      }).join('') : '<div class="kawaii-card rounded-3xl p-5 text-center text-xs text-[#71717a]">此分類與地區目前沒有符合的文章，試試切換其他地區或「全部」！</div>';
+
+      document.querySelectorAll('.ft-cat-pill').forEach(btn => {
+        const active = btn.dataset.ftCat === state.ftCategory;
+        btn.className = active
+          ? 'ft-cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-[#e05a47] text-white'
+          : 'ft-cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-[#27272a] text-[#a1a1aa]';
+      });
+      document.querySelectorAll('.ft-region-pill').forEach(btn => {
+        const active = btn.dataset.ftRegion === state.ftRegion;
+        btn.className = active
+          ? 'ft-region-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-[#3f3f46] text-[#f4f4f5]'
+          : 'ft-region-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-[#27272a] text-[#a1a1aa]';
+      });
+
+      // Bookmarks Cards (⭐ 收藏貼文)
+      const bmList = loadBookmarks();
+      const bmWrap = document.getElementById('bookmarks-cards');
+      if (bmWrap) {
+        bmWrap.innerHTML = bmList.length > 0 ? bmList.map(item => `
+          <div role="button" tabindex="0" data-open-detail="bookmarks:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#27272a] text-[#a1a1aa]">${escapeHtml(item.badgeText || item.tag)}</span>
+                ${item.savedAt ? `<span class="text-[11px] text-[#71717a]">收藏於 ${escapeHtml(item.savedAt)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                ${renderBookmarkIconBtn(`bookmarks:${item.id}`, item.title)}
+                <span class="text-[11px] font-medium text-[#71717a] inline-flex items-center gap-0.5">
+                  <span>閱讀</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+            <h3 class="news-title text-sm font-bold text-[#f4f4f5] leading-snug mb-1">${escapeHtml(item.title)}</h3>
+            ${item.summary ? `<p class="news-body text-xs text-[#a1a1aa] leading-relaxed line-clamp-2">${escapeHtml(item.summary)}</p>` : ''}
+          </div>
+        `).join('') : '<div class="kawaii-card rounded-3xl p-6 text-center space-y-1.5"><div class="text-sm font-bold text-[#f4f4f5]">還沒有收藏的貼文</div><div class="text-xs text-[#71717a]">點任一新聞卡片右上角的書籤圖示，就能存起來有空再看</div></div>';
+      }
+
       // Filter sections
       document.getElementById('section-headline').classList.toggle('hidden', state.filter !== 'all');
       document.getElementById('section-taiwan').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'taiwan'));
       document.getElementById('section-powers').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'powers'));
       document.getElementById('section-others').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'others'));
+      document.getElementById('section-food-travel').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'food_travel'));
       document.getElementById('section-radar').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'radar'));
+      document.getElementById('section-bookmarks').classList.toggle('hidden', state.filter !== 'bookmarks');
 
       document.querySelectorAll('.filter-pill').forEach(btn => {
         const active = btn.dataset.filter === state.filter;
@@ -1027,6 +1560,12 @@
       } else if (section === 'others') {
         item = (ed.others || []).find(x => x.id === id);
         if (item) { badgeText = `${item.flag || '🌍'} ${item.region || '國際'}・${item.tag}`; headerTitle = item.title; }
+      } else if (section === 'food_travel') {
+        item = getFoodTravelList(ed).find(x => x.id === id);
+        if (item) { badgeText = `${item.regionLabel || '🍽️'}・${item.categoryLabel || '美食旅遊'}・${item.tag}`; headerTitle = item.title; }
+      } else if (section === 'bookmarks') {
+        item = loadBookmarks().find(x => x.id === id);
+        if (item) { badgeText = item.badgeText || item.tag || '⭐ 收藏貼文'; headerTitle = item.title; }
       }
       return item ? { item, badgeText, headerTitle } : null;
     }
@@ -1069,6 +1608,20 @@
           headerTitle = item.title || item.tag;
           headerBg = 'bg-amber-50 border-b border-amber-100';
         }
+      } else if (section === 'food_travel') {
+        item = getFoodTravelList(ed).find(x => x.id === id);
+        if (item) {
+          badgeText = `${item.regionLabel || '🍽️'}・${item.categoryLabel || '美食旅遊'}・${item.tag}`;
+          headerTitle = item.title || item.tag;
+          headerBg = 'bg-[#1f1f23] border-b border-white/10';
+        }
+      } else if (section === 'bookmarks') {
+        item = loadBookmarks().find(x => x.id === id);
+        if (item) {
+          badgeText = item.badgeText || item.tag || '⭐ 收藏貼文';
+          headerTitle = item.title;
+          headerBg = 'bg-[#1f1f23] border-b border-white/10';
+        }
       }
 
       if (!item) {
@@ -1081,8 +1634,11 @@
       const article = document.getElementById('detail-article');
       article.innerHTML = `
         <div class="px-5 py-4 ${headerBg}">
-          <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-white text-[#33292a] border border-[#f2e2dc] mb-2">${escapeHtml(badgeText)}</span>
-          <h2 class="news-title text-lg font-black text-[#33292a] leading-snug">${escapeHtml(headerTitle)}</h2>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-white text-[#33292a] border border-[#f2e2dc]">${escapeHtml(badgeText)}</span>
+            ${renderBookmarkIconBtn(`${section}:${id}${state.activeDetail.subId ? ':' + state.activeDetail.subId : ''}`, headerTitle)}
+          </div>
+          <h2 class="news-title text-[19px] font-black text-[#0f172a] leading-snug border-l-4 border-[#e05a47] pl-3">${escapeHtml(headerTitle)}</h2>
         </div>
 
         <div class="p-5 space-y-4 text-sm">
@@ -1091,20 +1647,24 @@
               <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600">📌 事件完整重點</span>
               <span id="detail-enrich-badge" class="hidden text-[11px] font-bold text-amber-600 animate-pulse">Gemini 整理中...</span>
             </div>
-            <p id="detail-point-text" class="news-body text-[#33292a] leading-relaxed font-medium whitespace-pre-wrap">${escapeHtml(item.point)}</p>
+            <div id="detail-point-text">${formatCleanRichHtml(item.point)}</div>
           </div>
 
           ${(() => {
-            const linkList = (Array.isArray(item.links) && item.links.length > 0)
+            let linkList = (Array.isArray(item.links) && item.links.length > 0)
               ? item.links
               : (item.link ? [{ label: item.source || item.tag || '來源', url: item.link }] : []);
+            if (linkList.length === 0 && headerTitle) {
+              const qUrl = `https://news.google.com/search?q=${encodeURIComponent(headerTitle)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`;
+              linkList = [{ label: item.source || item.tag || 'Google 新聞', url: qUrl, isSearch: true }];
+            }
             if (linkList.length === 0) return '';
-            return `<div class="pt-1 flex flex-wrap items-center gap-2">${linkList.map(lk => `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 transition inline-flex items-center gap-1"><span>閱讀原文（${escapeHtml(lk.label)}）</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`).join('')}</div>`;
+            return `<div class="pt-1 flex flex-wrap items-center gap-2">${linkList.map(lk => `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 transition inline-flex items-center gap-1"><span>${lk.isSearch ? '搜尋相關報導' : '閱讀原文'}（${escapeHtml(lk.label)}）</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`).join('')}</div>`;
           })()}
 
           <!-- Inline Ask Gemini directly inside detail page -->
           <div class="pt-3 border-t border-[#f2e2dc] space-y-2.5">
-            <span class="inline-block text-xs font-black text-rose-500">💬 針對這則新聞直接問 Gemini</span>
+            <span class="inline-block text-xs font-bold text-[#d4d4d8]">💬 針對這則新聞直接問 Gemini</span>
             <div class="flex gap-2 items-end">
               <textarea id="inline-ask-textarea" rows="2" class="flex-1 rounded-2xl bg-white border-2 border-[#f2e2dc] focus:border-rose-400 outline-none p-2.5 text-sm text-[#33292a] placeholder:text-[#b4a3a5] leading-relaxed" placeholder="輸入你想問的問題..."></textarea>
               <button id="btn-inline-ask-submit" type="button" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-sm transition active:scale-95 shrink-0">送出</button>
@@ -1140,7 +1700,7 @@
         try {
           const reply = await callGeminiDirect(apiKey, prompt);
           loadingEl.classList.add('hidden');
-          contentEl.textContent = reply;
+          contentEl.innerHTML = formatCleanRichHtml(reply);
         } catch (err) {
           loadingEl.classList.add('hidden');
           contentEl.textContent = `無法取得回答（${err.message || '連線失敗'}）。`;
@@ -1185,14 +1745,14 @@
       if (badge) badge.classList.remove('hidden');
       try {
         const cleanSummary = (item.summary && !isDuplicateText(headerTitle, item.summary)) ? item.summary : '';
-        const prompt = `請根據這則新聞標題與已知摘要，用客觀、精練、好讀的台灣繁體中文整理出 3 個重點（包含事件核心、相關國家/機構背景脈絡與觀察關鍵），直接條列重點即可，不要回覆「資料不足」或要求使用者貼上內文：\n\n【新聞來源】${badgeText}\n【新聞標題】${headerTitle}${cleanSummary ? `\n【已知摘要】${cleanSummary}` : ''}`;
+        const prompt = `請根據這則新聞標題與已知摘要，用客觀、精練、好讀的台灣繁體中文整理出 3 個重點，嚴格使用以下三行開頭格式（不要用星號或 Markdown）：\n【事件核心】...\n【背景脈絡】...\n【觀察關鍵】...\n不要回覆「資料不足」或要求使用者貼上內文：\n\n【新聞來源】${badgeText}\n【新聞標題】${headerTitle}${cleanSummary ? `\n【已知摘要】${cleanSummary}` : ''}`;
         const enrichedText = await callGeminiDirect(apiKey, prompt);
         if (enrichedText) {
           item.point = enrichedText.trim();
           item._enriched = true;
           item.isRssBoilerplate = false;
           const ptEl = document.getElementById('detail-point-text');
-          if (ptEl) ptEl.textContent = item.point;
+          if (ptEl) ptEl.innerHTML = formatCleanRichHtml(item.point);
           try {
             const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
             const cur = EDITIONS[state.currentDate];
@@ -1217,11 +1777,13 @@
       }
       for (let d = 1; d <= 31; d++) {
         const key = `2026-12-${String(d).padStart(2, '0')}`;
-        const hasNews = !!EDITIONS[key];
-        const isSelected = state.currentDate === key;
+        const pmKey = `${key}-pm`;
+        const latestKey = EDITIONS[pmKey] ? pmKey : key;
+        const hasNews = !!EDITIONS[latestKey];
+        const isSelected = state.currentDate === key || state.currentDate === pmKey;
         if (hasNews) {
           cells.push(`
-            <button type="button" data-cal-date="${key}" class="relative h-10 rounded-2xl text-xs font-black transition flex flex-col items-center justify-center ${
+            <button type="button" data-cal-date="${latestKey}" class="relative h-10 rounded-2xl text-xs font-black transition flex flex-col items-center justify-center ${
               isSelected
                 ? 'bg-rose-400 text-white shadow-md shadow-rose-200'
                 : 'bg-white hover:bg-rose-50 text-[#33292a] border border-[#f2e2dc]'
@@ -1323,7 +1885,7 @@
           return;
         }
         const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        contentEl.textContent = reply ? reply.trim() : '目前沒有收到文字回覆，請換個問法再試一次。';
+        contentEl.innerHTML = reply ? formatCleanRichHtml(reply.trim()) : '<p>目前沒有收到文字回覆，請換個問法再試一次。</p>';
       } catch (err) {
         loadingEl.classList.add('hidden');
         contentEl.textContent = '網路連線發生錯誤，請稍後再試。';
@@ -1379,33 +1941,102 @@
 
     function getTodaySlotInfo() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
+      let y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, '0'), d = String(now.getDate()).padStart(2, '0');
+      let hour = now.getHours(), dayIdx = now.getDay();
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false, weekday: 'short'
+        }).formatToParts(now);
+        const getP = (t) => (parts.find(p => p.type === t) || {}).value;
+        y = getP('year') || y;
+        m = getP('month') || m;
+        d = getP('day') || d;
+        hour = Number(getP('hour') ?? hour) % 24;
+        const wkMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        if (wkMap[getP('weekday')] !== undefined) dayIdx = wkMap[getP('weekday')];
+      } catch (e) {}
       const weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-      const isAfternoon = now.getHours() >= 12;
+      const isAfternoon = hour >= 12;
+      const baseDate = `${y}-${m}-${d}`;
       return {
-        dateKey: `${y}-${m}-${d}`,
+        dateKey: isAfternoon ? `${baseDate}-pm` : baseDate,
         shortDate: `${Number(m)}/${Number(d)}`,
-        dateLabel: `${y}年${Number(m)}月${Number(d)}日 ${weekdays[now.getDay()]}`,
+        dateLabel: `${y}年${Number(m)}月${Number(d)}日 ${weekdays[dayIdx]}`,
         edition: isAfternoon ? '🌤️ 12:00 午報' : '☀️ 00:00 早報',
         slotTag: isAfternoon ? 'pm' : 'am'
       };
     }
 
-    async function fetchRssFeed(feedObj) {
-      const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
-      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+    function parsePubTime(rawDate) {
+      if (!rawDate) return { ts: 0, label: '' };
+      const str = String(rawDate).trim();
+      const isoGuess = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(str) ? str.replace(' ', 'T') + 'Z' : str;
+      const ts = Date.parse(isoGuess) || Date.parse(str) || 0;
+      if (!ts) return { ts: 0, label: '' };
+      let label = '';
       try {
+        const dt = new Date(ts);
+        label = dt.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+      } catch (e) {}
+      return { ts, label };
+    }
+
+    async function fetchRssFeed(feedObj) {
+      const genericSources = new Set(['台灣美食', '日本美食', '韓國美食', '美食焦點', '台灣旅遊', '日本旅遊', '韓國旅遊', '世界旅遊']);
+      const mapItems = (items) => items.map(it => {
+        const pt = parsePubTime(it.pubDate || it.isoDate || '');
+        let cleanTitle = String(it.title || '').trim();
+        let realSource = feedObj.source;
+        const m = cleanTitle.match(/^(.{6,}?)\s[-–|｜]\s([^\-–|｜]{2,24})$/);
+        if (m) {
+          cleanTitle = m[1].trim();
+          const extracted = m[2].trim();
+          if (genericSources.has(feedObj.source) || /Google/i.test(feedObj.source)) {
+            realSource = extracted;
+          }
+        }
+        return { ...it, title: cleanTitle, _source: realSource, _feedSource: feedObj.source, _kind: feedObj.kind, _ts: pt.ts, _pubLabel: pt.label };
+      });
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+      try {
+        const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
         const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
-        if (!res.ok) throw new Error('RSS fetch failed');
-        const data = await res.json();
-        if (data.status !== 'ok' || !Array.isArray(data.items)) throw new Error('Invalid RSS payload');
-        return data.items.map(it => ({ ...it, _source: feedObj.source, _kind: feedObj.kind }));
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+            return mapItems(data.items);
+          }
+        }
+      } catch (e) {
       } finally {
         if (timer) clearTimeout(timer);
       }
+      // Fallback: XML via allorigins when rss2json rate-limits (429) or returns empty
+      if (typeof DOMParser !== 'undefined') {
+        const ctrl2 = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer2 = ctrl2 ? setTimeout(() => ctrl2.abort(), 4500) : null;
+        try {
+          const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(feedObj.url)}`;
+          const res2 = await fetch(proxyUrl, ctrl2 ? { signal: ctrl2.signal } : undefined);
+          if (!res2.ok) throw new Error('Proxy RSS failed');
+          const xmlText = await res2.text();
+          const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+          const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 15);
+          if (nodes.length > 0) {
+            const parsed = nodes.map(n => ({
+              title: (n.querySelector('title')?.textContent || '').trim(),
+              link: (n.querySelector('link')?.textContent || n.querySelector('link')?.getAttribute('href') || '').trim(),
+              description: (n.querySelector('description, summary')?.textContent || '').trim(),
+              pubDate: (n.querySelector('pubDate, published, updated')?.textContent || '').trim()
+            })).filter(x => x.title);
+            return mapItems(parsed);
+          }
+        } finally {
+          if (timer2) clearTimeout(timer2);
+        }
+      }
+      throw new Error('RSS fetch failed');
     }
 
             const S2TW_PHRASES = [
@@ -1735,17 +2366,22 @@
         const LAST_NOTIFIED_KEY = 'news_radar_last_notified_v1';
     function updateNotifyBtnUI() {
       const btn = document.getElementById('btn-notify-toggle');
-      if (!btn) return;
+      const lbl = document.getElementById('notify-status-label');
+      if (!btn || !lbl) return;
       if (!('Notification' in window)) {
-        btn.classList.add('hidden');
+        lbl.textContent = '不支援';
+        lbl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#18181b] text-[#71717a] shrink-0';
         return;
       }
       if (Notification.permission === 'granted') {
-        btn.textContent = '🔔 已開通知';
-        btn.className = 'px-2 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-700 transition';
+        lbl.textContent = '已開啟';
+        lbl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#e05a47] text-white shrink-0';
+      } else if (Notification.permission === 'denied') {
+        lbl.textContent = '已封鎖';
+        lbl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#18181b] text-[#71717a] shrink-0';
       } else {
-        btn.textContent = '🔔 通知';
-        btn.className = 'px-2 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-700 transition';
+        lbl.textContent = '未開啟';
+        lbl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#18181b] text-[#a1a1aa] shrink-0';
       }
     }
 
@@ -1766,21 +2402,131 @@
       if (manual) showToast('正在連線抓取最新即時新聞...');
 
       try {
+        const slot = getTodaySlotInfo();
+        const currentMonthKey = slot.dateKey.slice(0, 7);
+        let cachedFoodTravel = null;
+        try {
+          const ftRaw = JSON.parse(localStorage.getItem(FT_CACHE_KEY) || 'null');
+          if (ftRaw && ftRaw.month === currentMonthKey && Array.isArray(ftRaw.items) && ftRaw.items.length > 0) {
+            cachedFoodTravel = ftRaw.items;
+          }
+        } catch (e) {}
+
+        const feedsToFetch = cachedFoodTravel
+          ? RSS_FEEDS.filter(f => f.kind !== 'food' && f.kind !== 'travel')
+          : RSS_FEEDS;
         const allItems = [];
         const BATCH_SIZE = 10;
-        for (let i = 0; i < RSS_FEEDS.length; i += BATCH_SIZE) {
-          const batch = RSS_FEEDS.slice(i, i + BATCH_SIZE);
+        for (let i = 0; i < feedsToFetch.length; i += BATCH_SIZE) {
+          const batch = feedsToFetch.slice(i, i + BATCH_SIZE);
           const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
           settled.forEach(r => {
             if (r.status === 'fulfilled' && Array.isArray(r.value)) {
               allItems.push(...r.value);
             }
           });
+          if (i + BATCH_SIZE < feedsToFetch.length) {
+            await new Promise(r => setTimeout(r, 60));
+          }
         }
         if (allItems.length === 0) throw new Error('All feeds empty');
 
-        const twItemsRaw = allItems.filter(it => it._kind === 'tw');
-        const intlItemsRaw = allItems.filter(it => it._kind === 'intl');
+        const nowTs = Date.now();
+        const maxAge48h = 48 * 60 * 60 * 1000;
+        const filterFreshAndSort = (arr) => {
+          const sorted = [...arr].sort((a, b) => (b._ts || 0) - (a._ts || 0));
+          const fresh = sorted.filter(it => !it._ts || (nowTs - it._ts <= maxAge48h));
+          return fresh.length >= 12 ? fresh : sorted;
+        };
+        const twItemsRaw = filterFreshAndSort(allItems.filter(it => it._kind === 'tw'));
+        const intlItemsRaw = filterFreshAndSort(allItems.filter(it => it._kind === 'intl'));
+        const foodItemsRaw = [...allItems.filter(it => it._kind === 'food')].sort((a, b) => (b._ts || 0) - (a._ts || 0));
+        const travelItemsRaw = [...allItems.filter(it => it._kind === 'travel')].sort((a, b) => (b._ts || 0) - (a._ts || 0));
+
+        const detectFtRegion = (txt, src, feedSrc) => {
+          const s = `${txt} ${src || ''} ${feedSrc || ''}`;
+          if (/日本|東京|大阪|京都|北海道|沖繩|福岡|名古屋|富士山|橫濱|札幌|日圓|日本美食|日本旅遊/.test(s)) return { id: 'japan', label: '🇯🇵 日本' };
+          if (/韓國|首爾|釜山|濟州|大邱|仁川|韓式|韓國美食|韓國旅遊/.test(s)) return { id: 'korea', label: '🇰🇷 韓國' };
+          if (/台灣|台北|新北|桃園|台中|台南|高雄|花蓮|宜蘭|台東|屏東|南投|武嶺|合歡山|日月潭|清境|溪頭|杉林溪|基隆|新竹|苗栗|彰化|鹿港|雲林|嘉義|阿里山|墾丁|恆春|澎湖|金門|馬祖|小琉球|綠島|蘭嶼|九份|淡水|北投|陽明山|太魯閣|礁溪|羅東|玉山|雪霸|梨山|福壽山|太平山|大雪山|拉拉山|夜市|國旅|台灣美食|台灣旅遊|食尚玩家|中央社生活|自由時報生活|ETtoday旅遊雲/.test(s)) {
+            if (!/歐洲|法國|巴黎|英國|倫敦|美國|紐約|泰國|曼谷|清邁|越南|新加坡|瑞士|北歐|極光|澳洲/.test(txt)) {
+              return { id: 'taiwan', label: '🇹🇼 台灣' };
+            }
+          }
+          return { id: 'global', label: '🌍 歐美東南亞' };
+        };
+        const foodTravel = [];
+        const seenFT = new Set();
+        const pushFtList = (arr, cat, catLabel, maxCount) => {
+          const perRegionCap = 5;
+          const byReg = { taiwan: [], japan: [], korea: [], global: [] };
+          for (const it of arr) {
+            const title = toTraditionalChinese(stripHtmlTags(it.title));
+            const key = normalizeForCompare(title);
+            if (!title || seenFT.has(key)) continue;
+            seenFT.add(key);
+            const rawSum = stripHtmlTags(it.description || '');
+            const summary = (rawSum && !isDuplicateText(title, rawSum)) ? toTraditionalChinese(rawSum) : '';
+            const reg = detectFtRegion(`${title} ${summary}`, it._source, it._feedSource);
+            if ((byReg[reg.id] || []).length >= perRegionCap) continue;
+            byReg[reg.id].push({
+              id: `ft-${cat}-${reg.id}-${byReg[reg.id].length + 1}`,
+              category: cat,
+              categoryLabel: catLabel,
+              region: reg.id,
+              regionLabel: reg.label,
+              tag: toTraditionalChinese(it._source || (cat === 'food' ? '美食情報' : '旅遊情報')),
+              pubLabel: it._pubLabel || '',
+              title,
+              summary,
+              point: summary ? `【${cat === 'food' ? '美食亮點' : '旅遊重點'}】${summary}` : `【${cat === 'food' ? '美食亮點' : '旅遊重點'}】${title}`,
+              link: it.link,
+              links: [{ label: toTraditionalChinese(it._source || '來源'), url: it.link }]
+            });
+          }
+          // Supplement any empty region from DEFAULT_FOOD_TRAVEL so every region always has content
+          ['taiwan', 'japan', 'korea', 'global'].forEach(rId => {
+            if (byReg[rId].length === 0) {
+              const fallbacks = DEFAULT_FOOD_TRAVEL.filter(d => d.category === cat && d.region === rId);
+              byReg[rId].push(...fallbacks);
+            }
+          });
+          // Interleave regions cleanly
+          let added = 0;
+          for (let i = 0; i < perRegionCap && added < maxCount; i++) {
+            for (const rId of ['taiwan', 'japan', 'korea', 'global']) {
+              if (byReg[rId][i] && added < maxCount) {
+                foodTravel.push(byReg[rId][i]);
+                added++;
+              }
+            }
+          }
+        };
+        if (cachedFoodTravel) {
+          foodTravel.push(...cachedFoodTravel);
+        } else {
+          // Classify general lifestyle RSS items into food vs travel cleanly
+          const foodMatches = [];
+          const travelMatches = [];
+          [...foodItemsRaw, ...travelItemsRaw, ...allItems].forEach(it => {
+            const txt = `${it.title || ''} ${it.description || ''}`;
+            const isTravelKw = /旅遊|景點|飯店|機票|自由行|出國|賞櫻|賞楓|溫泉|秘境|航空|觀光|渡假|度假|民宿|世界最美|被譽為/.test(txt);
+            const isFoodKw = /美食|餐廳|米其林|必比登|小吃|夜市|拉麵|咖啡|甜點|燒肉|火鍋|牛肉麵|名店|美味|料理|餐飲/.test(txt);
+            if (it._kind === 'food' && isTravelKw && !isFoodKw) {
+              travelMatches.push(it);
+            } else if (it._kind === 'food' || isFoodKw) {
+              foodMatches.push(it);
+            } else if (it._kind === 'travel' || isTravelKw) {
+              travelMatches.push(it);
+            }
+          });
+          pushFtList(foodMatches, 'food', '🍽️ 美食', 20);
+          pushFtList(travelMatches, 'travel', '✈️ 旅遊', 20);
+          if (foodTravel.length > 0) {
+            try {
+              localStorage.setItem(FT_CACHE_KEY, JSON.stringify({ month: currentMonthKey, fetchedAt: Date.now(), items: foodTravel }));
+            } catch (e) {}
+          }
+        }
 
         // Round-robin interleave across all Taiwan & local tech/business media
         const twBySource = {};
@@ -1797,7 +2543,26 @@
         }
         const cnaTwList = twItemsRaw.filter(it => /中央社|天下|商周|科技新報|數位時代/.test(it._source || '')).slice(0, 3);
 
-        const taiwan = twMixed.slice(0, 7).map((it, idx) => {
+        const twDiverse = [];
+        const twSrcCount = {};
+        const twSeen = new Set();
+        for (const it of twMixed) {
+          if (twDiverse.length >= 7) break;
+          const k = normalizeForCompare(it.title);
+          const s = it._source || '台灣媒體';
+          if (twSeen.has(k) || (twSrcCount[s] || 0) >= 2) continue;
+          twSeen.add(k);
+          twSrcCount[s] = (twSrcCount[s] || 0) + 1;
+          twDiverse.push(it);
+        }
+        if (twDiverse.length < 7) {
+          for (const it of twMixed) {
+            if (twDiverse.length >= 7) break;
+            const k = normalizeForCompare(it.title);
+            if (!twSeen.has(k)) { twSeen.add(k); twDiverse.push(it); }
+          }
+        }
+        const taiwan = twDiverse.map((it, idx) => {
           const title = toTraditionalChinese(stripHtmlTags(it.title));
           const rawFull = toTraditionalChinese(stripHtmlTags(it.content || it.description));
         const desc = rawFull.slice(0, 1200) || title;
@@ -1840,7 +2605,6 @@
         const topDesc = topRawFull.slice(0, 1200) || topTitle;
         const topShortSummary = toTraditionalChinese(stripHtmlTags(topIntl.description).slice(0, 180)) || topTitle;
         const topSrc = topIntl._source || '國際媒體';
-        const slot = getTodaySlotInfo();
 
         const liveEdition = {
           dateKey: slot.dateKey,
@@ -1866,6 +2630,7 @@
           taiwan,
           powers,
           others,
+          foodTravel,
           radar: [
             {
               label: '晶片與產業出路',
@@ -1896,6 +2661,10 @@
           const t = `${it.title || ''} ${it.summary || ''}`;
           let sc = (it.links ? it.links.length : 1) * 10;
           if (/總統|峰會|戰爭|停火|關稅|晶片|半導體|AI|央行|利率|國防|制裁|選舉|協議|條約|核|股市|經濟/.test(t)) sc += 5;
+          if (it._ts) {
+            const ageHours = Math.max(0, (Date.now() - it._ts) / 3600000);
+            sc += Math.max(0, 12 - ageHours * 0.25);
+          }
           return sc;
         };
         (liveEdition.powers || []).forEach(p => {
@@ -1906,6 +2675,15 @@
         });
         (liveEdition.others || []).forEach(it => attachRelatedSourceLinks(it, allItems));
         (liveEdition.others || []).sort((a, b) => scoreArticle(b) - scoreArticle(a));
+        if ((liveEdition.others || []).length > 6) {
+          const othDiv = [], othOverflow = [], othCnt = {};
+          for (const it of liveEdition.others) {
+            const s = it.source || it.tag || '國際媒體';
+            if ((othCnt[s] || 0) < 2) { othCnt[s] = (othCnt[s] || 0) + 1; othDiv.push(it); }
+            else othOverflow.push(it);
+          }
+          liveEdition.others = [...othDiv, ...othOverflow].slice(0, 10);
+        }
         EDITIONS[slot.dateKey] = liveEdition;
         state.currentDate = slot.dateKey;
         state.activeDetail = null;
@@ -1992,7 +2770,47 @@
         render();
       });
 
+      document.getElementById('powers-quick-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump-power]');
+        if (!btn) return;
+        const target = document.getElementById('power-card-' + btn.dataset.jumpPower);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      document.getElementById('ft-cat-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ft-cat]');
+        if (!btn) return;
+        state.ftCategory = btn.dataset.ftCat;
+        render();
+      });
+
+      document.getElementById('ft-region-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ft-region]');
+        if (!btn) return;
+        state.ftRegion = btn.dataset.ftRegion;
+        render();
+      });
+
+      const refreshFtBtn = document.getElementById('btn-refresh-ft');
+      if (refreshFtBtn) {
+        refreshFtBtn.addEventListener('click', () => {
+          try { localStorage.removeItem(FT_CACHE_KEY); } catch (e) {}
+          fetchLiveNews(true);
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const bmBtn = e.target.closest('[data-toggle-bookmark]');
+        if (!bmBtn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        toggleBookmarkByRef(getCurrentEdition(), bmBtn.dataset.toggleBookmark);
+      });
+
       document.getElementById('view-feed').addEventListener('click', (e) => {
+        if (e.target.closest('[data-toggle-bookmark]')) return;
         const card = e.target.closest('[data-open-detail]');
         if (!card) return;
         const parts = card.dataset.openDetail.split(':');
@@ -2013,7 +2831,7 @@
       });
 
       // Calendar controls
-      document.getElementById('btn-open-calendar').addEventListener('click', openCalModal);
+      document.getElementById('btn-open-calendar').addEventListener('click', () => { closeSettingsModal(); openCalModal(); });
       document.getElementById('btn-close-cal').addEventListener('click', closeCalModal);
       document.getElementById('calendar-modal').addEventListener('click', (e) => {
         if (e.target.id === 'calendar-modal') closeCalModal();
@@ -2062,15 +2880,14 @@
 
       function updateConnectButtonState() {
         const hasKey = !!getSavedApiKey().trim();
-        const btn = document.getElementById('btn-connect-gemini');
         const lbl = document.getElementById('connect-btn-label');
-        if (!btn || !lbl) return;
+        if (!lbl) return;
         if (hasKey) {
-          lbl.textContent = '已連結 Gemini';
-          btn.className = 'shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-[11px] font-bold text-emerald-700 transition active:scale-95 whitespace-nowrap';
+          lbl.textContent = '已連結';
+          lbl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#e05a47] text-white shrink-0';
         } else {
-          lbl.textContent = '連結 Gemini';
-          btn.className = 'shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-[11px] font-bold text-amber-800 transition active:scale-95 whitespace-nowrap';
+          lbl.textContent = '未連結';
+          lbl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#18181b] text-[#a1a1aa] shrink-0';
         }
       }
       updateConnectButtonState();
@@ -2087,7 +2904,25 @@
         modal.classList.remove('flex');
       }
 
-      document.getElementById('btn-connect-gemini').addEventListener('click', openConnectModal);
+      function openSettingsModal() {
+        const modal = document.getElementById('settings-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeSettingsModal() {
+        const modal = document.getElementById('settings-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+      document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+      document.getElementById('settings-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'settings-modal') closeSettingsModal();
+      });
+      document.getElementById('btn-connect-gemini').addEventListener('click', () => {
+        closeSettingsModal();
+        openConnectModal();
+      });
       document.getElementById('btn-close-connect').addEventListener('click', closeConnectModal);
       document.getElementById('connect-modal').addEventListener('click', (e) => {
         if (e.target.id === 'connect-modal') closeConnectModal();
