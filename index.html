@@ -1339,8 +1339,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v36';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v15';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v37';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v16';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -3167,14 +3167,16 @@
             return dom || '國際媒體';
           };
 
-          const [gData, gdeltEng, gdeltZh, spaceData, gFtData, gdeltTravelZh, gdeltFoodZh] = await Promise.all([
+          const [gData, gdeltEng, gdeltZh, spaceData, gFtData, gdeltTravelZh, gdeltFoodZh, gdeltTravelTwZh, gdeltTravelKrZh] = await Promise.all([
             fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
             new Promise(r => setTimeout(r, 250)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h')),
             fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6'),
             new Promise(r => setTimeout(r, 350)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText')),
             new Promise(r => setTimeout(r, 500)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(旅遊 OR 自由行 OR 景點 OR 溫泉 OR 賞楓 OR 飯店) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')),
-            new Promise(r => setTimeout(r, 750)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 燒肉) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d'))
+            new Promise(r => setTimeout(r, 750)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 燒肉) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')),
+            new Promise(r => setTimeout(r, 1000)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣旅遊 OR 國旅 OR 花蓮 OR 宜蘭 OR 墾丁 OR 阿里山 OR 日月潭 OR 台北景點) (旅遊 OR 景點 OR 秘境 OR 溫泉 OR 住宿) sourcelang:zho') + '&mode=artlist&maxrecords=25&format=json&timespan=14d')),
+            new Promise(r => setTimeout(r, 1250)).then(() => fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(韓國旅遊 OR 首爾 OR 釜山 OR 濟州島 OR 明洞 OR 弘大 OR 聖水洞) (旅遊 OR 景點 OR 自由行 OR 機票 OR 賞楓 OR 美食) sourcelang:zho') + '&mode=artlist&maxrecords=25&format=json&timespan=14d'))
           ]);
 
           if (gData && gData.response && Array.isArray(gData.response.results)) {
@@ -3288,6 +3290,38 @@
               });
             });
           }
+          if (gdeltTravelTwZh && Array.isArray(gdeltTravelTwZh.articles)) {
+            gdeltTravelTwZh.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const srcName = domainToSource(it.domain);
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.title || '',
+                _source: srcName,
+                _feedSource: '台灣旅遊',
+                _kind: 'travel_strict',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gdeltTravelKrZh && Array.isArray(gdeltTravelKrZh.articles)) {
+            gdeltTravelKrZh.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const srcName = domainToSource(it.domain);
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.title || '',
+                _source: srcName,
+                _feedSource: '韓國旅遊',
+                _kind: 'travel_strict',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
           return directItems.filter(x => x.title && x.link);
         };
 
@@ -3324,6 +3358,7 @@
           if (/韓國|首爾|釜山|濟州|大邱|仁川|慶州|聖水洞|明洞|弘大|韓式|韓國美食|韓國旅遊|Korea|Seoul|Busan|Jeju/i.test(s)) return { id: 'korea', label: '🇰🇷 韓國' };
           if (/泰國|曼谷|清邁|普吉|越南|河內|胡志明|富國島|新加坡|馬來西亞|吉隆坡|印尼|峇里島|歐洲|歐美|法國|巴黎|英國|倫敦|德國|瑞士|義大利|羅馬|米蘭|西班牙|北歐|冰島|挪威|美國|紐約|洛杉磯|澳洲|雪梨|墨爾本|世界美食|世界旅遊|Europe|Thailand|Bangkok|Paris|London|Vietnam|Singapore/i.test(s)) return { id: 'global', label: '🌍 歐美東南亞' };
           if (/台灣|台北|新北|桃園|台中|台南|高雄|花蓮|宜蘭|台東|屏東|南投|武嶺|合歡山|日月潭|清境|溪頭|杉林溪|基隆|新竹|苗栗|彰化|鹿港|雲林|嘉義|阿里山|墾丁|恆春|澎湖|金門|馬祖|小琉球|綠島|蘭嶼|九份|淡水|北投|陽明山|太魯閣|礁溪|羅東|台灣美食|台灣旅遊|Taiwan|Taipei/i.test(s)) return { id: 'taiwan', label: '🇹🇼 台灣' };
+          if (/ETtoday旅遊雲|聯合報旅遊|食力|台灣美食|台灣旅遊|中央社|自由時報|公視/.test(`${src || ''} ${feedSrc || ''}`)) return { id: 'taiwan', label: '🇹🇼 台灣' };
           return { id: 'global', label: '🌍 歐美東南亞' };
         };
         const foodTravel = [];
@@ -3625,7 +3660,7 @@
 
         // Stage 1: Instant First Paint (~1-2s via Direct CORS APIs + first 6 core RSS feeds)
         const ftPriorityFeeds = (!cachedFoodTravel || state.filter === 'food_travel')
-          ? coreFeeds.filter(f => f.kind === 'travel_strict' || f.kind === 'food_strict').slice(0, 4)
+          ? coreFeeds.filter(f => ['travel_tw', 'travel_kr', 'travel_jp', 'food_tw', 'food_kr', 'udn_travel'].includes(f.key)).slice(0, 4)
           : [];
         const firstCoreBatch = [...new Set([...ftPriorityFeeds, ...coreFeeds.slice(0, BATCH_SIZE)])].slice(0, 8);
         const [directRes, firstSettled] = await Promise.all([
@@ -3643,7 +3678,7 @@
 
         // Stage 2: Fast parallel enrichment (12 per batch, max 2 batches) so it finishes quickly
         const firstSet = new Set(firstCoreBatch); const remainingFeeds = [...coreFeeds.filter(f => !firstSet.has(f)), ...extraFeeds.slice(0, 24)];
-        const STAGE2_BATCH = 18;
+        const STAGE2_BATCH = 6;
         for (let i = 0; i < remainingFeeds.length; i += STAGE2_BATCH) {
           const batch = remainingFeeds.slice(i, i + STAGE2_BATCH);
           const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
@@ -3652,6 +3687,9 @@
               allItems.push(...r.value);
             }
           });
+          if (i + STAGE2_BATCH < remainingFeeds.length) {
+            await new Promise(r => setTimeout(r, 180));
+          }
         }
         if (allItems.length === 0) throw new Error('All feeds empty');
         if (!stage1Rendered || remainingFeeds.length > 0) {
