@@ -2019,9 +2019,9 @@
         loadingEl.classList.remove('hidden');
         contentEl.textContent = '正在整理回答...';
         const ctx = `${badgeText}｜${headerTitle}\n重點：${item.point || ''}\n前因後果：${item.cause || ''}`;
-        const prompt = `你是一位客觀中立且擅長新聞解析的助手。請用繁體中文回答使用者的問題，語氣自然清楚、不偏頗單一立場：\n\n【新聞內容】\n${ctx}\n\n【使用者提問】\n${q}`;
+        const prompt = `你是一位客觀中立的新聞解析助手。請用繁體中文精簡條列重點回答（約 150～250 字，語氣自然清楚、不囉唆）：\n\n【新聞內容】\n${ctx}\n\n【使用者提問】\n${q}`;
         try {
-          const reply = await callGeminiDirect(apiKey, prompt);
+          const reply = await callGeminiDirect(apiKey, prompt, (partial) => { contentEl.innerHTML = formatCleanRichHtml(partial); });
           loadingEl.classList.add('hidden');
           contentEl.innerHTML = formatCleanRichHtml(reply);
         } catch (err) {
@@ -2037,38 +2037,112 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function callGeminiDirect(apiKey, promptText) {
+    async function callGeminiDirect(apiKey, promptText, onChunk) {
       const cleanKey = String(apiKey || '').replace(/[^\x21-\x7E]/g, '').replace(/^["']|["']$/g, '');
       if (!cleanKey) throw new Error('未設定 API Key');
-      const WORKING_MODEL_KEY = 'daily_news_working_model_v1';
+      const WORKING_MODEL_KEY = 'daily_news_working_model_v3';
       let cachedModel = '';
       try { cachedModel = localStorage.getItem(WORKING_MODEL_KEY) || ''; } catch (e) {}
-      const baseModels = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-neon', 'gemini-4-carbon'];
+      const baseModels = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
       const models = cachedModel ? [cachedModel, ...baseModels.filter(m => m !== cachedModel)] : baseModels;
-      const fastPayload = JSON.stringify({
+      const makePayload = (model) => {
+        if (/gemini-4|gemini-3\.[68]/i.test(model)) {
+          return JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: { thinkingConfig: { thinkingLevel: 'low' }, maxOutputTokens: 700 }
+          });
+        }
+        if (/3\.5-flash-lite/i.test(model)) {
+          return JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: { thinkingConfig: { thinkingLevel: 'minimal' }, maxOutputTokens: 700 }
+          });
+        }
+        return JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { maxOutputTokens: 700 }
+        });
+      };
+      const plainPayload = JSON.stringify({
         contents: [{ parts: [{ text: promptText }] }],
-        generationConfig: { thinkingConfig: { thinkingLevel: 'low' } }
+        generationConfig: { maxOutputTokens: 700 }
       });
-      const plainPayload = JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] });
       const modelErrors = [];
 
       const saveWorkingModel = (m) => {
         try { localStorage.setItem(WORKING_MODEL_KEY, m); } catch (e) {}
       };
+      const extractText = (data) => {
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        return parts.filter(p => !p.thought).map(p => p.text || '').join('');
+      };
 
       for (const model of models) {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 16000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 14000) : null;
         try {
-          const useFast = /gemini-4|gemini-3\.[568]/i.test(model);
+          // 1. Try SSE streaming first when onChunk callback is provided for instant word-by-word display
+          if (typeof onChunk === 'function') {
+            try {
+              const sRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(cleanKey)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: makePayload(model),
+                ...(ctrl ? { signal: ctrl.signal } : {})
+              });
+              if (sRes.ok && sRes.body && typeof sRes.body.getReader === 'function') {
+                const reader = sRes.body.getReader();
+                const decoder = new TextDecoder();
+                let buf = '';
+                let fullText = '';
+                while (true) {
+                  const { done, value } = await reader.read();
+                  if (done) break;
+                  buf += decoder.decode(value, { stream: true });
+                  const lines = buf.split('\n');
+                  buf = lines.pop() || '';
+                  for (const line of lines) {
+                    const trimmed = line.trim();
+                    if (!trimmed.startsWith('data:')) continue;
+                    const jsonStr = trimmed.slice(5).trim();
+                    if (!jsonStr || jsonStr === '[DONE]') continue;
+                    try {
+                      const chunkObj = JSON.parse(jsonStr);
+                      const piece = extractText(chunkObj);
+                      if (piece) {
+                        fullText += piece;
+                        onChunk(fullText);
+                      }
+                    } catch (e) {}
+                  }
+                }
+                if (fullText.trim()) {
+                  saveWorkingModel(model);
+                  return fullText.trim();
+                }
+              } else if (!sRes.ok) {
+                const errData = await sRes.json().catch(() => ({}));
+                const msg = errData?.error?.message || `HTTP ${sRes.status}`;
+                if (/API[_\s]?KEY[_\s]?INVALID|API key not valid|PERMISSION_DENIED/i.test(msg)) {
+                  throw new Error(msg);
+                }
+              }
+            } catch (streamErr) {
+              if (/API[_\s]?KEY[_\s]?INVALID|API key not valid|PERMISSION_DENIED/i.test(streamErr?.message || '')) {
+                throw streamErr;
+              }
+            }
+          }
+
+          // 2. Standard generateContent (or fallback if streaming unavailable)
           let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: useFast ? fastPayload : plainPayload,
+            body: makePayload(model),
             ...(ctrl ? { signal: ctrl.signal } : {})
           });
           let data = await res.json().catch(() => ({}));
-          if (!res.ok && res.status === 400 && useFast && /thinking/i.test(data?.error?.message || '')) {
+          if (!res.ok && res.status === 400 && /thinking/i.test(data?.error?.message || '')) {
             res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -2087,8 +2161,7 @@
             data = await res.json().catch(() => ({}));
           }
           if (res.ok) {
-            const parts = data?.candidates?.[0]?.content?.parts || [];
-            const reply = parts.map(p => p.text || '').join('').trim();
+            const reply = extractText(data).trim();
             if (reply) {
               saveWorkingModel(model);
               return reply;
@@ -2148,8 +2221,7 @@
             });
             if (res.ok) {
               const data = await res.json().catch(() => ({}));
-              const parts = data?.candidates?.[0]?.content?.parts || [];
-              const reply = parts.map(p => p.text || '').join('').trim();
+              const reply = extractText(data).trim();
               if (reply) {
                 saveWorkingModel(model);
                 return reply;
@@ -2343,10 +2415,10 @@
       loadingEl.classList.remove('hidden');
       contentEl.textContent = '正在為你整理重點...';
 
-      const fullPrompt = `你是一位客觀中立且親切的新聞解析師。請秉持多方觀點平衡與事實查核原則，用繁體中文與淺顯易懂的白話文回答使用者的問題（不偏頗單一立場，並重點說明前因後果、對台灣的影響或對未來產業與職涯出路的啟示）：\n\n【新聞內容】\n${currentAskContext}\n\n【使用者提問】\n${q}`;
+      const fullPrompt = `你是一位客觀中立且親切的新聞解析師。請用繁體中文與白話文精簡條列重點回答（約 150～250 字，直接講關鍵與對台灣的影響，不寫長篇廢話）：\n\n【新聞內容】\n${currentAskContext}\n\n【使用者提問】\n${q}`;
 
       try {
-        const reply = await callGeminiDirect(apiKey, fullPrompt);
+        const reply = await callGeminiDirect(apiKey, fullPrompt, (partial) => { contentEl.innerHTML = formatCleanRichHtml(partial); });
         loadingEl.classList.add('hidden');
         contentEl.innerHTML = reply ? formatCleanRichHtml(reply.trim()) : '<p>目前沒有收到文字回覆，請換個問法再試一次。</p>';
       } catch (err) {
