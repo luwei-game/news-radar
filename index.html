@@ -339,6 +339,7 @@
       <div class="flex items-center gap-1 shrink-0 ml-auto">
         <button id="btn-prev-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">上一期</button>
         <button id="btn-next-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">下一期</button>
+        <button id="btn-sync-live" type="button" class="px-2 py-1 rounded-xl bg-[#27272a] hover:bg-[#3f3f46] text-xs font-semibold text-[#a1a1aa] transition" title="立即更新最新新聞">🔄 更新</button>
       </div>
     </section>
 
@@ -1998,7 +1999,7 @@
         return { ...it, title: cleanTitle, _source: realSource, _feedSource: feedObj.source, _kind: feedObj.kind, _ts: pt.ts, _pubLabel: pt.label };
       });
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 3000) : null;
       try {
         const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
         const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
@@ -2015,7 +2016,7 @@
       // Fallback: XML via allorigins when rss2json rate-limits (429) or returns empty
       if (typeof DOMParser !== 'undefined') {
         const ctrl2 = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer2 = ctrl2 ? setTimeout(() => ctrl2.abort(), 4500) : null;
+        const timer2 = ctrl2 ? setTimeout(() => ctrl2.abort(), 3000) : null;
         try {
           const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(feedObj.url)}`;
           const res2 = await fetch(proxyUrl, ctrl2 ? { signal: ctrl2.signal } : undefined);
@@ -2416,18 +2417,29 @@
           ? RSS_FEEDS.filter(f => f.kind !== 'food' && f.kind !== 'travel')
           : RSS_FEEDS;
         const allItems = [];
-        const BATCH_SIZE = 10;
-        for (let i = 0; i < feedsToFetch.length; i += BATCH_SIZE) {
-          const batch = feedsToFetch.slice(i, i + BATCH_SIZE);
+        const CORE_KEYS = new Set([
+          'cna_life', 'ettoday_travel', 'food_kr', 'travel_kr', 'food_jp', 'travel_jp',
+          'pts_news', 'cna_tw', 'bbc_trad', 'nyt_zh', 'reuters_zh', 'ap_zh', 'bloomberg_zh', 'nhk_zh', 'zaobao_zh', 'cna_intl'
+        ]);
+        const coreFeeds = feedsToFetch.filter(f => CORE_KEYS.has(f.key));
+        const extraFeeds = feedsToFetch.filter(f => !CORE_KEYS.has(f.key));
+
+        // Phase 1: Ultra-fast parallel burst of core feeds (~1.5-3s)
+        const coreSettled = await Promise.allSettled(coreFeeds.map(f => fetchRssFeed(f)));
+        coreSettled.forEach(r => {
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) allItems.push(...r.value);
+        });
+
+        // Phase 2: Remaining feeds in fast parallel chunks (15 per chunk, max 3s each)
+        const BATCH_SIZE = 15;
+        for (let i = 0; i < extraFeeds.length; i += BATCH_SIZE) {
+          const batch = extraFeeds.slice(i, i + BATCH_SIZE);
           const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
           settled.forEach(r => {
             if (r.status === 'fulfilled' && Array.isArray(r.value)) {
               allItems.push(...r.value);
             }
           });
-          if (i + BATCH_SIZE < feedsToFetch.length) {
-            await new Promise(r => setTimeout(r, 60));
-          }
         }
         if (allItems.length === 0) throw new Error('All feeds empty');
 
@@ -2792,6 +2804,13 @@
         state.ftRegion = btn.dataset.ftRegion;
         render();
       });
+
+      const syncLiveBtn = document.getElementById('btn-sync-live');
+      if (syncLiveBtn) {
+        syncLiveBtn.addEventListener('click', () => {
+          fetchLiveNews(true);
+        });
+      }
 
       const refreshFtBtn = document.getElementById('btn-refresh-ft');
       if (refreshFtBtn) {
