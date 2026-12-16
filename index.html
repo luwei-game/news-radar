@@ -2035,15 +2035,15 @@
     }
 
     async function callGeminiDirect(apiKey, promptText) {
-      const cleanKey = String(apiKey || '').replace(/[^\x21-\x7E]/g, '');
+      const cleanKey = String(apiKey || '').replace(/[^\x21-\x7E]/g, '').replace(/^["']|["']$/g, '');
       if (!cleanKey) throw new Error('未設定 API Key');
       const payload = JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] });
-      const models = ['gemini-3.8-flash', 'gemini-3.8-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
-      let lastErr = '';
+      const models = ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
+      const modelErrors = [];
 
       for (const model of models) {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 22000) : null;
         try {
           let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
             method: 'POST',
@@ -2065,23 +2065,43 @@
             const parts = data?.candidates?.[0]?.content?.parts || [];
             const reply = parts.map(p => p.text || '').join('').trim();
             if (reply) return reply;
-            lastErr = 'Gemini 回傳內容為空';
+            modelErrors.push(`${model}: 回傳空白`);
             continue;
           }
-          lastErr = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
-          if (/API[_\s]?KEY[_\s]?INVALID|API key not valid|PERMISSION_DENIED/i.test(lastErr)) {
-            throw new Error(lastErr);
+          const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
+          modelErrors.push(`${model}: ${msg}`);
+          if (/API[_\s]?KEY[_\s]?INVALID|API key not valid|PERMISSION_DENIED/i.test(msg)) {
+            throw new Error(msg);
           }
         } catch (err) {
-          lastErr = err?.name === 'AbortError' ? '連線逾時' : (err?.message || '網路異常');
-          if (/API[_\s]?KEY[_\s]?INVALID|API key not valid|PERMISSION_DENIED/i.test(lastErr)) {
-            throw new Error(lastErr);
+          const msg = err?.name === 'AbortError' ? '連線逾時' : (err?.message || '網路異常');
+          if (/API[_\s]?KEY[_\s]?INVALID|API key not valid|PERMISSION_DENIED/i.test(msg)) {
+            throw new Error(msg);
           }
+          modelErrors.push(`${model}: ${msg}`);
         } finally {
           if (timer) clearTimeout(timer);
         }
       }
-      // Dynamic model discovery fallback if preset models are retired
+
+      // Fallback 1: Google Interactions API (recommended for latest Gemini models)
+      for (const model of ['gemini-4-hydrogen', 'gemini-3.5-flash-lite']) {
+        try {
+          const iRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(cleanKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model, input: promptText })
+          });
+          if (iRes.ok) {
+            const iData = await iRes.json().catch(() => ({}));
+            const outText = iData.output_text
+              || (Array.isArray(iData.outputs) ? iData.outputs.map(o => o.text || (Array.isArray(o.parts) ? o.parts.map(p => p.text || '').join('') : '')).join('') : '');
+            if (outText && outText.trim()) return outText.trim();
+          }
+        } catch (e) {}
+      }
+
+      // Fallback 2: Dynamic model discovery from user's API key
       try {
         const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`);
         if (listRes.ok) {
@@ -2089,9 +2109,9 @@
           const discovered = (listData.models || [])
             .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
             .map(m => String(m.name || '').replace(/^models\//, ''))
-            .filter(name => name && !models.includes(name) && /gemini/i.test(name) && !/embedding|imagen|veo|tts|audio|robotics/i.test(name))
+            .filter(name => name && !models.includes(name) && /gemini/i.test(name) && !/embedding|imagen|veo|tts|audio|robotics|live|omni|decision|1\.0|1\.5|2\.0|2\.5/i.test(name))
             .sort((a, b) => (/flash/i.test(b) ? 1 : 0) - (/flash/i.test(a) ? 1 : 0) || b.localeCompare(a))
-            .slice(0, 2);
+            .slice(0, 4);
           for (const model of discovered) {
             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
               method: 'POST',
@@ -2107,7 +2127,8 @@
           }
         }
       } catch (e) {}
-      throw new Error(lastErr || '目前無法取得 Gemini 回覆，請稍後再試');
+
+      throw new Error(modelErrors[0] || '目前無法取得 Gemini 回覆，請稍後再試');
     }
 
     async function enrichDetailItemWithGemini(item, badgeText, headerTitle) {
