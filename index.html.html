@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="新聞雷達" />
+  <meta name="theme-color" content="#fffaf5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ff8fa3'/%3E%3Crect x='14' y='18' width='100' height='92' rx='20' fill='%23fffaf5'/%3E%3Crect x='26' y='32' width='42' height='28' rx='8' fill='%237dd3fc'/%3E%3Crect x='76' y='34' width='26' height='8' rx='4' fill='%23fbbf24'/%3E%3Crect x='76' y='48' width='22' height='8' rx='4' fill='%23fda4af'/%3E%3Crect x='26' y='70' width='76' height='8' rx='4' fill='%23334155'/%3E%3Crect x='26' y='86' width='58' height='8' rx='4' fill='%2364748b'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ff8fa3'/%3E%3Crect x='14' y='18' width='100' height='92' rx='20' fill='%23fffaf5'/%3E%3Crect x='26' y='32' width='42' height='28' rx='8' fill='%237dd3fc'/%3E%3Crect x='76' y='34' width='26' height='8' rx='4' fill='%23fbbf24'/%3E%3Crect x='76' y='48' width='22' height='8' rx='4' fill='%23fda4af'/%3E%3Crect x='26' y='70' width='76' height='8' rx='4' fill='%23334155'/%3E%3Crect x='26' y='86' width='58' height='8' rx='4' fill='%2364748b'/%3E%3C/svg%3E" />
+  <title>早安！新聞小報</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #fffaf5;
+      background-image:
+        radial-gradient(rgba(251, 113, 133, 0.14) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 10% 5%, rgba(254, 205, 211, 0.45), transparent 36%),
+        radial-gradient(circle at 92% 15%, rgba(186, 230, 253, 0.45), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(254, 240, 138, 0.35), transparent 45%);
+      background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
+      color: #33292a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .kawaii-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #f2e2dc;
+      box-shadow: 0 6px 0 rgba(235, 205, 196, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kawaii-card-interactive:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 rgba(235, 205, 196, 0.45);
+    }
+
+    .kawaii-header {
+      background: rgba(255, 250, 245, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid #f4e3dd;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .font-large .news-body {
+      font-size: 1.075rem;
+      line-height: 1.8;
+    }
+    .font-large .news-title {
+      font-size: 1.2rem;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: popIn 0.22s ease-out both;
+    }
+  </style>
+</head>
+<body class="selection:bg-rose-200 selection:text-rose-900 pb-20">
+  <!-- Sticky Top Bar -->
+  <header class="kawaii-header sticky top-0 z-30">
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-end gap-1.5">
+          <button id="btn-open-global-ask" type="button" class="flex items-center gap-1 px-2.5 py-2 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-sm transition active:scale-95">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>問 Gemini</span>
+          </button>
+          <button id="btn-open-calendar" type="button" class="flex items-center gap-1 px-3 py-2 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-xs font-bold text-[#33292a] transition active:scale-95">
+            <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-rose-500"></i>
+            <span id="btn-cal-label">12/16</span>
+          </button>
+        <button id="btn-font-toggle" type="button" class="px-2.5 py-2 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-xs font-bold text-[#4b3d3e] transition active:scale-95" title="切換字體大小">
+          <span id="font-label">字體 A</span>
+        </button>
+      </div>
+
+      <!-- Filter Pills (hidden on detail view) -->
+      <nav id="filter-nav" class="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-0.5" aria-label="新聞分區篩選">
+        <button type="button" data-filter="all" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-rose-400 text-white shadow-sm">全部</button>
+        <button type="button" data-filter="taiwan" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-sky-50">🇹🇼 台灣</button>
+        <button type="button" data-filter="powers" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-rose-50">🌏 美中俄日韓</button>
+        <button type="button" data-filter="others" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-amber-50">🌍 其他國家</button>
+        <button type="button" data-filter="radar" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-emerald-50">📡 影響雷達</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VIEW 1: Main Feed Page (Clean headlines + summaries, tap card for detail) -->
+  <main id="view-feed" class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+    <!-- Quick Date Strip -->
+    <section class="flex flex-wrap items-center justify-between gap-2 bg-white/85 border border-[#f2e2dc] rounded-2xl px-3.5 py-2.5">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-sm">🗓️</span>
+        <span id="strip-date-text" class="text-xs font-black text-[#33292a] whitespace-nowrap">2026年12月16日 週三</span>
+        <span id="strip-edition-pill" class="shrink-0 text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">☀️ 00:00 早報</span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0 ml-auto">
+        <button id="btn-prev-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">上一期</button>
+        <button id="btn-next-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">下一期</button>
+      </div>
+    </section>
+
+    <!-- Global Headline Card (整天頭條) -->
+    <section id="section-headline" class="animate-card">
+      <button id="btn-headline-card" type="button" data-open-detail="headline:main" class="w-full text-left rounded-3xl p-4 bg-gradient-to-br from-[#ffedd5] via-[#ffe4e6] to-[#fef2f2] border-2 border-rose-300 shadow-[0_6px_0_rgba(244,63,94,0.18)] kawaii-card-interactive block">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-full bg-rose-500 text-white shadow-sm">
+            <span>🔥 整天頭條・最轟動全世界的事</span>
+          </span>
+          <span class="text-[11px] font-bold text-rose-600 inline-flex items-center gap-0.5 shrink-0">
+            <span>看因果</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+        <h2 id="headline-title" class="news-title text-base sm:text-lg font-black text-[#33292a] leading-snug mb-1.5"></h2>
+        <p id="headline-summary" class="news-body text-xs text-[#4b3d3e] leading-relaxed font-medium"></p>
+      </button>
+    </section>
+
+    <!-- Takeaway Banner -->
+    <section id="section-takeaway" class="animate-card">
+      <div class="rounded-3xl p-4 bg-gradient-to-br from-[#fff3c4] via-[#ffe4e6] to-[#e0f2fe] border-2 border-white shadow-[0_6px_0_rgba(244,194,194,0.45)]">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-black px-3 py-1 rounded-full bg-white/90 text-rose-500 shadow-sm">
+            <span>✨ 今日一句看懂局勢</span>
+          </span>
+          <span class="text-[11px] font-bold text-[#6d595b]">點任意卡片看因果</span>
+        </div>
+        <p id="takeaway-text" class="news-body text-sm font-bold text-[#33292a] leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!-- Taiwan Domestic Section -->
+    <section id="section-taiwan" class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-black border border-sky-200">🇹🇼 台灣焦點</span>
+        </h2>
+        <span id="taiwan-count" class="text-xs font-bold text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200"></span>
+      </div>
+      <div id="taiwan-cards" class="space-y-3"></div>
+    </section>
+
+    <!-- Major Powers Section (US, CN, RU, JP) -->
+    <section id="section-powers" class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black border border-rose-200">🌏 美中俄日韓焦點（各 2 篇以上）</span>
+        </h2>
+        <span class="text-xs font-bold text-[#8a7678]">點卡片看因果與意圖</span>
+      </div>
+      <div id="powers-cards" class="space-y-3"></div>
+    </section>
+
+    <!-- Other Countries & Global Affairs Section -->
+    <section id="section-others" class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-black border border-amber-200">🌍 其他國家與國際大事</span>
+        </h2>
+        <span id="others-count" class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200"></span>
+      </div>
+      <div id="others-cards" class="space-y-3"></div>
+    </section>
+
+    <!-- Taiwan Impact Radar Section -->
+    <section id="section-radar" class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black border border-emerald-200">📡 對台灣與未來出路影響雷達</span>
+        </h2>
+      </div>
+      <div id="radar-card" class="kawaii-card rounded-3xl p-4 space-y-3.5 bg-gradient-to-b from-white to-[#f6fffb]"></div>
+    </section>
+
+    <!-- Utility Card -->
+    <section class="pt-1 pb-4">
+      <div class="kawaii-card rounded-3xl p-4 bg-gradient-to-br from-white to-[#fff5f7]">
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="text-base">📱</span>
+          <h3 class="text-sm font-black text-[#33292a]">加入主畫面＆隨時問 Gemini</h3>
+        </div>
+        <p class="text-xs text-[#665658] leading-relaxed mb-3">
+          把這頁下載後改名 <code class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 font-bold">index.html</code> 放上免費網頁空間並「加入主畫面」，就能像 App 一樣滑；看到任何不懂的新聞，點進卡片就能看完整前因後果，或一鍵帶問題去問 Gemini。
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-copy-prompt" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-600 transition active:scale-95 flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>複製半天更新提示詞</span>
+          </button>
+          <button id="btn-reset-default" type="button" class="px-3.5 py-2 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 transition active:scale-95">
+            回到最新日期
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: Detail Sub-Page (Cause, Effect, Future Impact, Ask Gemini) -->
+  <main id="view-detail" class="hidden max-w-2xl mx-auto px-4 pt-4 space-y-4">
+    <div class="flex items-center justify-between gap-2">
+      <button id="btn-back-feed" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-rose-50 border-2 border-[#f2e2dc] text-xs font-black text-[#33292a] transition active:scale-95">
+        <i data-lucide="arrow-left" class="w-4 h-4 text-rose-500"></i>
+        <span>返回新聞列表</span>
+      </button>
+      <span id="detail-date-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200"></span>
+    </div>
+
+    <article id="detail-article" class="kawaii-card rounded-3xl overflow-hidden animate-card"></article>
+  </main>
+
+  <!-- Calendar Modal -->
+  <div id="calendar-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+    <div class="w-full max-w-md bg-[#fffaf5] border-2 border-[#f2e2dc] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#f2e2dc] bg-white">
+        <div>
+          <h3 id="cal-modal-title" class="text-base font-black text-[#33292a]">📅 2026年 12月 新聞日曆</h3>
+          <p class="text-xs text-[#7c6a6c] mt-0.5">每半天（00:00 / 12:00）更新一期，點日期可切換該日最新一期</p>
+        </div>
+        <button id="btn-close-cal" type="button" class="p-2 rounded-2xl text-[#7c6a6c] hover:text-[#33292a] hover:bg-rose-50 transition" aria-label="關閉日曆">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5">
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#8a7678] mb-2">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-App Gemini Q&A Modal -->
+  <div id="ask-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
+    <div class="w-full max-w-xl bg-[#fffaf5] border-2 border-[#f2e2dc] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#f2e2dc] bg-white">
+        <div class="min-w-0">
+          <h3 id="ask-modal-title" class="text-base font-black text-[#33292a]">💬 站內直接問 Gemini</h3>
+          <p id="ask-topic-preview" class="text-xs text-rose-500 font-bold mt-0.5 truncate"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-toggle-apikey" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-700 transition">🔑 API Key</button>
+          <button id="btn-close-ask" type="button" class="p-2 rounded-2xl text-[#7c6a6c] hover:text-[#33292a] hover:bg-rose-50 transition" aria-label="關閉提問視窗">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible API Key Bar -->
+      <div id="apikey-bar" class="hidden px-4 sm:px-5 py-3 bg-amber-50/90 border-b border-amber-200 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black text-amber-800">輸入一次 Gemini API Key（只存在你的手機瀏覽器）</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-rose-600 underline shrink-0">免費取得 Key</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="input-apikey" type="password" class="flex-1 rounded-xl bg-white border border-amber-300 px-3 py-1.5 text-xs text-[#33292a] outline-none focus:border-rose-400" placeholder="貼上 AIza 開頭的 Gemini API Key..." />
+          <button id="btn-save-apikey" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-bold text-white transition shrink-0">儲存</button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-quick-q="請用白話文幫我解釋這件事的前因後果，我不太懂專有名詞。" class="quick-q-btn px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-[#f2e2dc] text-xs font-bold text-[#57494a] transition">🐣 白話文解釋</button>
+          <button type="button" data-quick-q="這件事對台灣一般人的生活、產業或我未來的出路會有什麼影響？" class="quick-q-btn px-3 py-1.5 rounded-full bg-white hover:bg-sky-50 border border-[#f2e2dc] text-xs font-bold text-[#57494a] transition">🇹🇼 對未來出路影響？</button>
+          <button type="button" data-quick-q="這件事接下來可能會怎麼發展？有哪些觀察重點？" class="quick-q-btn px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 border border-[#f2e2dc] text-xs font-bold text-[#57494a] transition">🔮 後續怎麼看？</button>
+        </div>
+
+        <div class="flex gap-2 items-end">
+          <textarea id="ask-textarea" rows="3" class="flex-1 rounded-2xl bg-white border-2 border-[#f2e2dc] focus:border-rose-400 outline-none p-3 text-sm text-[#33292a] placeholder:text-[#b4a3a5] leading-relaxed" placeholder="直接在這裡輸入你想問 Gemini 的問題（不會紀錄對話）..."></textarea>
+          <button id="btn-submit-ask" type="button" class="px-4 py-3 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-md shadow-rose-200 transition active:scale-95 shrink-0">
+            送出
+          </button>
+        </div>
+
+        <!-- In-App AI Answer Box -->
+        <div id="ask-answer-wrap" class="hidden rounded-2xl bg-white border-2 border-[#f2e2dc] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-rose-500">✨ Gemini 即時解答（不保留紀錄）</span>
+            <span id="ask-loading-badge" class="hidden text-[11px] font-bold text-amber-600 animate-pulse">思考中...</span>
+          </div>
+          <div id="ask-answer-content" class="text-sm text-[#33292a] leading-relaxed whitespace-pre-wrap"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-[#f2e2dc] bg-white flex items-center justify-between gap-2">
+        <span class="text-[11px] text-[#8a7678]">問答僅在當下顯示，關閉即清除不留紀錄</span>
+        <button id="btn-cancel-ask" type="button" class="px-4 py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600 transition">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#33292a] text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-300"></i>
+    <span id="toast-msg">已完成</span>
+  </div>
+
+  <script>
+    const FONT_KEY = 'daily_news_radar_font_v1';
+
+    const HALF_DAY_PROMPT = `請幫我整理過去 12 小時至今天的重大新聞專欄版，重點放在「台灣、美中俄日、其他國家與國際大事」：
+1. 客觀多源整合：每則新聞須交叉比對多篇不同媒體報導後再整合撰寫，保持中立客觀，有立場差異請並陳，不確定標註「待確認」。
+2. 台灣國內焦點（3～5 點）：每點都要包含「事件重點、前因後果、未來影響」。
+3. 美國、中國、俄羅斯、日本各自獨立成一小段，每國都要包含「最新動態、前因後果、未來影響與戰略意圖」。
+4. 其他國家與國際大事（固定至少 2～3 則，涵蓋歐盟、中東、英國、東南亞或全球軍事與科技政策）：每則都要包含「事件重點、前因後果、對全球走向或個人未來出路的影響」。
+5. 對台灣與未來出路影響雷達（固定 3 行：晶片與產業出路、兩岸與軍事外交訊號、能源與金融市場）。
+6. 最後附上「今日一句看懂局勢」作收尾。`;
+
+    const EDITIONS = {
+      '2026-12-16': {
+        dateKey: '2026-12-16',
+        shortDate: '12/16',
+        dateLabel: '2026年12月16日 週三',
+        edition: '☀️ 00:00 早報',
+        headline: {
+          id: 'main',
+          tag: '全球焦點・美中科技戰',
+          title: '邁阿密 G20「川習晚宴」登場 × 輝達傳暫停對中交付 4 款合規 AI 晶片',
+          summary: '台灣時間今晨川普與習近平舉行「無腳本」私人晚宴，同時外媒披露輝達通知中國客戶暫停交付多款合規 AI 晶片，全球科技與地緣政治神經緊繃。',
+          point: '邁阿密 G20 峰會落幕後，美國總統川普與中國國家主席習近平舉行今年第 4 度會晤（「無腳本」私人晚宴）；與此同時，外媒 15、16 日披露輝達已通知中國客戶暫停交付 L20、RTX Pro 5000 與 6000D 等合規 AI 晶片，並取消 RTX Pro 5500 小批量出貨，美國眾院也推進納入晶片管制的 2027 NDAA 法案。',
+          cause: '美國兩黨持續追查高性能 AI 晶片遭轉運至中國的爭議，加上 2027 年 1 月美中關稅休戰到期與美國新國會即將改組，迫使美方與晶片商同步收緊合規防線。',
+          impact: '代表美中關係進入「高層繼續談、科技繼續鎖」的雙軌常態，台灣半導體與 AI 伺服器供應鏈短期面臨更嚴格的流向審查，但美系高階算力訂單仍高度仰賴台灣。'
+        },
+        takeaway: '美中俄日趕在年底前同時「邊談判、邊設防線」，歐盟數位資安與空運新規、中東荷莫茲海峽衝突也同步牽動全球供應鏈與台灣未來產業出路。',
+        taiwan: [
+          {
+            id: 'tw-16-1',
+            tag: '兩岸交流',
+            title: '台北上海雙城論壇今日登場',
+            summary: '上海市副市長盧山率團抵台，昨晚出席歡迎晚宴，今日上午舉行主論壇並簽署合作備忘錄。',
+            point: '上海市副市長盧山於昨（15）日下午率團抵台，昨晚出席北市府歡迎晚宴，論壇主活動於今（16）日在台北正式登場。',
+            cause: '雙城論壇自 2010 年起由兩市輪流舉辦；今年上海市台辦主任與副主任未獲准入境，北市府表示雖可能影響細節溝通，但仍強調這是目前雙方唯一的官方交流平台。',
+            impact: '盧山抵台時機場外出現獨派團體抗議與統促黨歡迎的對峙場面，顯示城市交流雖得以延續，但兩岸互動在台灣的政治張力依然存在。'
+          },
+          {
+            id: 'tw-16-2',
+            tag: '台股財經',
+            title: '台股急殺 926 點，今日測 36,000 點防線',
+            summary: '台股昨日大跌 926 點、投信賣超 213.99 億元，今日迎來 12 月台指期結算與 00919 除息考驗。',
+            point: '台股 15 日大跌 926 點，投信單日賣超 213.99 億元、外資賣超 89 億元；今日迎來 12 月台指期結算與 00919 除息，資安股中華資安、安碁資訊等逆勢突圍。',
+            cause: '市場消化高利率環境與美股半導體波動，資金短線轉往電信與資安防禦族群；本週 18 日還有美光財報與富時羅素指數換股生效。',
+            impact: '短期需緊盯 36,000 點心理防線與台幣匯率變化，長期來看資安與防禦型科技產業的需求反而逆勢升溫。'
+          },
+          {
+            id: 'tw-16-3',
+            tag: '國防民生',
+            title: '明年教召改「1 年 1 次 14 天」引熱議',
+            summary: '卓榮泰要求國防部教召選員必須公平隨機、提前通知，顧立雄承諾全面檢討制度。',
+            point: '行政院長卓榮泰 15 日表示，已要求國防部執行教育召集時選員機制必須公平隨機、不偏頗，並在任務允許範圍內提前通知；國防部長顧立雄亦承諾將全面檢討。',
+            cause: '國防部宣布明年起後備軍人教召改為 1 年 1 訓、每次 14 天且連續 4 年固定編組，加上先前說明選員並非隨機抽籤，引發民眾對公平性與影響生計的反彈。',
+            impact: '後備軍人與企業雇主對明年排班及家庭安排面臨調整，後續須觀察國防部檢討後的新版預告與輪調辦法。'
+          },
+          {
+            id: 'tw-16-4',
+            tag: '防災修法',
+            title: '《災害防救法》修法排審與民團建言',
+            summary: '立法院內政委員會本週審查《災害防救法》修法，民團呼籲補齊災前災後配套並加強溝通。',
+            point: '立法院內政委員會排定本週審查《災害防救法》部分條文修正草案，多個民間團體於 15 日召開記者會呼籲加強與民間溝通，並補齊災前與災後配套。',
+            cause: '行政院會先前通過內政部所提修法草案，主打「專業導向、專人負責、專職防災」，盼精進各級政府災害防救組織與量能。',
+            impact: '修法結果將牽動中央與地方的防災權責分工，以及民間防災志願組織未來的登錄與協作機制。'
+          },
+          {
+            id: 'tw-16-5',
+            tag: '環保食安',
+            title: '2027 全面禁廚餘養豬進入倒數',
+            summary: '環境部召開廚餘去化與收費會議，已有 6 縣市公布事業廚餘處理費最低每公噸 1,500 元。',
+            point: '配合明年起全面禁止廚餘養豬，環境部 14 日召開清理費用及流向管控會議，目前已有 6 個縣市公布公有再利用設施的事業廚餘處理費標準，最低每公噸 1,500 元。',
+            cause: '為防堵非洲豬瘟，中央拍板 2026 年 12 月 31 日為全國廚餘養豬轉型最後期限，後續廚餘將轉往堆肥、能源化或黑水虻養殖等多元去化。',
+            impact: '養豬戶年底前須完成飼料轉型，餐飲與事業單位明年起也將面臨更明確的廚餘清運成本與流向申報規範。'
+          }
+        ],
+        powers: [
+          {
+            id: 'us', flag: '🇺🇸', name: '美國',
+            headerBg: 'bg-sky-50 border-b border-sky-100', badgeClass: 'bg-white text-sky-600 border-sky-200',
+            articles: [
+              {
+                id: 'us-16-1', tag: '川習晚宴',
+                title: '川普與習近平 G20 後舉行「無腳本」私人晚宴',
+                summary: '台灣時間今晨川普在邁阿密設宴款待習近平，盤點關稅休戰與分歧管控。',
+                point: '邁阿密 G20 峰會落幕後，川普於美東 15 日晚間（台灣 16 日清晨）與習近平在朵拉度假村舉行今年第 4 度會晤（「無腳本」私人晚宴），白宮提前降溫定調為盤點現有協議與管控分歧。',
+                cause: '2026 年美中元首高頻互動進入年底收尾，加上明年 1 月美中關稅休戰即將到期。',
+                impact: '美方試圖透過高層直接對話維持溝通底線，避免貿易與地緣摩擦失控。'
+              },
+              {
+                id: 'us-16-2', tag: '國防與晶片立法',
+                title: '眾院規則委員會推進含多項晶片管制的 2027 NDAA 法案',
+                summary: '眾院規則委員會以 8 比 3 通過新規則，將《AI 看守法案》與《晶片安全法案》推向全院表決。',
+                point: '美國眾院規則委員會 14 日以 8 比 3 通過新規則，將納入《AI 看守法案》、《晶片安全法案》與《MATCH 法案》的 2027 財年國防授權法案（NDAA）再次推進至全院表決門檻。',
+                cause: '輝達晶片流向爭議與黃仁勳赴國會作證引發兩黨審查壓力，加上明年 1 月新一屆國會將改組。',
+                impact: '美國正趕在會期變動前將 AI 與晶片出口管制法制化，台灣半導體供應鏈合規要求將更趨嚴格。'
+              }
+            ]
+          },
+          {
+            id: 'cn', flag: '🇨🇳', name: '中國',
+            headerBg: 'bg-rose-50 border-b border-rose-100', badgeClass: 'bg-white text-rose-600 border-rose-200',
+            articles: [
+              {
+                id: 'cn-16-1', tag: 'AI 算力受限',
+                title: '輝達傳通知中國客戶暫停交付 4 款合規 AI 晶片',
+                summary: '外媒披露輝達暫停交付 L20、RTX Pro 5000 與 6000D，並取消 RTX Pro 5500 小批量出貨。',
+                point: '外媒 15、16 日披露，輝達已通知中國客戶暫停交付 L20、RTX Pro 5000 與 6000D 等符合出口管制規定的 AI 晶片，並取消原定 12 月對 RTX Pro 5500 的小批量出貨。',
+                cause: '美國兩黨持續追查高性能 AI 晶片轉運中國爭議，迫使美商收緊原本「對中銷售最大化」策略。',
+                impact: '中國企業訓練與運行中小型 AI 模型的算力取得再度承壓，將加速本土替代方案與科技陣營分化。'
+              },
+              {
+                id: 'cn-16-2', tag: 'G20 元首外交',
+                title: '習近平 G20 演說「先批保護主義、後釋合作善意」',
+                summary: '習近平出席邁阿密 G20 全體會議與川普同台握手，呼籲大國並行不悖、互利共贏。',
+                point: '習近平親赴邁阿密出席 G20 峰會，在全體會議上採取「先批保護主義、後釋合作善意」的態度，強調中美兩國目標可以並行不悖。',
+                cause: '面對美國關稅與出口管制壓力，北京希望藉今年第 2 度訪美穩住外部經貿環境。',
+                impact: '短期有助為美中貿易休戰展延爭取談判空間，但結構性科技競爭仍難逆轉。'
+              }
+            ]
+          },
+          {
+            id: 'ru', flag: '🇷🇺', name: '俄羅斯',
+            headerBg: 'bg-amber-50 border-b border-amber-100', badgeClass: 'bg-white text-amber-700 border-amber-200',
+            articles: [
+              {
+                id: 'ru-16-1', tag: '大規模換俘',
+                title: '俄烏於白俄羅斯啟動戰爭以來最大規模換俘',
+                summary: '在美與阿聯酋斡旋下，俄烏 15 至 16 日首日各交換 500 人，預計總計各釋放 1,702 人。',
+                point: '俄烏在美國與阿聯酋斡旋下，於 15 至 16 日在白俄羅斯展開戰爭爆發以來最大規模換俘行動，首日已各自交換 500 名戰俘，預計總計各釋放 1,702 人。',
+                cause: '源自 11 月雙方在阿布達比等地的直接談判協議，以及普丁 11 日與川普通話提議聖誕前換俘。',
+                impact: '展現俄方在美國新局勢下對人道交換與局部降溫的配合度，為後續談判累積籌碼。'
+              },
+              {
+                id: 'ru-16-2', tag: '節日停火與 G20',
+                title: '俄烏確認聖誕新年三時段停火，普丁視訊出席 G20',
+                summary: '俄方宣布 12 月 24 日起分三階段實施節日停火；普丁視訊演說表態願談和平方案。',
+                point: '俄烏雙方確認將於聖誕節及新年期間的三個時段實施局部停火並停止打擊縱深地區；普丁未親赴邁阿密，改以視訊在 G20 表態願與烏美歐商討解決方案。',
+                cause: '在美歐多國施壓與戰場消耗下，莫斯科藉節慶檔期測試有限度降溫的談判條件。',
+                impact: '德英領袖仍直言節日停火不足夠，短期有助壓低能源避險情緒，但歐洲長期警戒不減。'
+              }
+            ]
+          },
+          {
+            id: 'jp', flag: '🇯🇵', name: '日本',
+            headerBg: 'bg-emerald-50 border-b border-emerald-100', badgeClass: 'bg-white text-emerald-700 border-emerald-200',
+            articles: [
+              {
+                id: 'jp-16-1', tag: '國防財源與民意',
+                title: '日本擬額外籌措 16 兆日圓支援國防，東京 6 千人集會抗議',
+                summary: '路透社揭露日本政府擬籌資約 990 億美元填補國防預算缺口，國內湧現反擴軍聲浪。',
+                point: '路透社 15 日揭露日本政府文件顯示，當局計劃透過預算改革與稅收為五年期國防建設額外籌措約 16 兆日圓（約 990 億美元）；東京近日則有約 6,000 名民眾集會抗議擴軍排擠民生。',
+                cause: '日本五年期國防預算總額將增至 66.3 兆日圓，面臨龐大資金缺口與潛在增稅壓力。',
+                impact: '日本防衛部署雖持續強化，但內政財政壓力與反戰民意將牽動政策推進速度。'
+              },
+              {
+                id: 'jp-16-2', tag: 'G20 外交表態',
+                title: '高市早苗 G20 不點名批武力改變現狀，會前慰問甘肅地震',
+                summary: '高市早苗在 G20 強調維護規則秩序與資安威脅，同時主動與習近平握手釋出外交緩衝。',
+                point: '日本首相高市早苗在 G20 演說不點名批評「企圖以武力或脅迫單方面改變現狀」及今年日本遭遇的惡意網路攻擊，但會前主動與習近平握手並致函慰問甘肅地震。',
+                cause: '高市政府涉台言論後中日關係緊繃，東京在強化印太安全嚇阻的同時仍須避免外交全面僵化。',
+                impact: '展現日本「安全強硬、外交留餘地」的雙軌策略，直接連動第一島鏈穩定。'
+              }
+            ]
+          },
+          {
+            id: 'kr', flag: '🇰🇷', name: '韓國',
+            headerBg: 'bg-violet-50 border-b border-violet-100', badgeClass: 'bg-white text-violet-700 border-violet-200',
+            articles: [
+              {
+                id: 'kr-16-1', tag: '韓美軍事指揮權',
+                title: '南韓評估設新「聯合作戰司令部」，韓美磋商戰時指揮權移交',
+                summary: '南韓國防部長赴五角大廈會談，總統李在明盼 2030 年前完成戰時作戰指揮權移交。',
+                point: '南韓國防部 15 日表示正考慮設立新的聯合作戰司令部，南韓國防部長姜信哲亦赴五角大廈與美方商討戰時作戰指揮權（OPCON）移交事宜；李在明目標在 2030 年任期屆滿前完成。',
+                cause: '韓美對指揮權移交條件與進度存在分歧，美方對美軍由南韓將領指揮仍有顧慮，雙方研議調整聯合指揮架構。',
+                impact: '攸關朝鮮半島戰時指揮統一性與美軍協防模式，也影響東北亞整體安全聯防架構。'
+              },
+              {
+                id: 'kr-16-2', tag: 'AI 民生與股市',
+                title: '南韓「全民 AI」免費服務上線；韓股受科技賣壓挫 2.36%',
+                summary: 'SKT、Kakao 與 KT 聯手推出日常 AI 應用；KOSPI 指數受美科技股拖累跌至 5,010 點。',
+                point: '南韓政府攜手 SKT、Kakao 及 KT 打造的「全民 AI」15 日正式上線，可協助訂車票與申請文件；同日首爾股市受美股 AI 半導體賣壓拖累，KOSPI 下挫 2.36% 收 5,010.04 點。',
+                cause: '南韓積極推動國產免費 AI 普及以追趕美中對手，但資本市場短線仍高度受美國科技股與晶片情緒連動。',
+                impact: '呈現南韓「本土 AI 應用加速落地、半導體股隨美股震盪」的格局，與台灣科技業處境高度相似。'
+              }
+            ]
+          }
+        ],
+        others: [
+          {
+            id: 'oth-16-1',
+            flag: '🇪🇺',
+            region: '歐盟',
+            tag: '資安法規・跨境貿易',
+            summary: '歐盟《網路韌性法案》倒數一年僅三成企業達標；取消低價包裹免稅重挫亞歐空運貨量。',
+            point: '歐盟《網路韌性法案》將於一年後強制執行，調查顯示僅約三成企業達標；同時歐盟取消低價值包裹免稅門檻，導致 12 月全球航空貨運年增率急凍至 1%，亞太飛歐貨量年減 19%。',
+            cause: '歐盟要求所有數位與連網產品從設計階段就必須具備資安防護，並透過關稅改革保護歐洲本土電商與製造業。',
+            impact: '對台灣網通廠、物聯網設備商與跨境電商而言，進軍歐洲的資安合規與物流成本將大幅提高，具備軟硬體資安能力的人才將更搶手。'
+          },
+          {
+            id: 'oth-16-2',
+            flag: '🌍',
+            region: '中東（荷莫茲海峽）',
+            tag: '軍事衝突・能源航運',
+            summary: '美以對伊戰事第 291 天，卡達 LNG 船與油輪在荷莫茲海峽遇襲，伊朗揚言禁停靠以色列船隻通行。',
+            point: '美以對伊朗衝突持續至第 291 天，卡達液化天然氣運輸船與多艘油輪在荷莫茲海峽遇襲或傳觸雷起火，伊朗並宣布 2027 年起禁止曾停靠以色列港口的船隻通過兩年；美軍中央司令部則稱已清除主要航道水雷並護航逾 4,500 艘船隻。',
+            cause: '2026 年 2 月底美以空襲伊朗後戰事延續至今，雙方雖於 6 月短暫停火但再度開火，近期談判仍卡在七項條件僵局。',
+            impact: '荷莫茲海峽是全球能源命脈，衝突未解將持續墊高海運保險費與國際油氣價格波動風險，台灣能源進口與物價壓力需長期警戒。'
+          },
+          {
+            id: 'oth-16-3',
+            flag: '🇪🇺',
+            region: '歐盟',
+            tag: '自駕法規・車電產業',
+            summary: '特斯拉 FSD（改名 TAD）正式通過歐盟 27 國技術委員會審查，預計 2027 年 1 月核准上路。',
+            point: '歐盟機動車輛技術委員會（TCMV）15 日表決通過特斯拉駕駛輔助系統審查，原本持保留態度的法國改投贊成票，加上德國支持順利跨過門檻，預計 2027 年 1 月由執委會公告後分批推送。',
+            cause: '歐洲車廠面臨智慧駕駛競爭壓力，各國在安全標準與產業升級之間取得折衷共識。',
+            impact: '歐洲自駕法規破冰將加速全球智慧車普及，對台灣車用晶片、感測器與電動車零組件供應鏈是中長線利多。'
+          },
+          {
+            id: 'oth-16-4',
+            flag: '🇬🇧',
+            region: '英國',
+            tag: 'AI 治理・對中外交',
+            summary: '英相預告 17 日發布 10 年可信賴 AI 計畫，並於 G20 首會習近平證實李強明年 1 月訪英。',
+            point: '英國首相柏南在 G20 峰會首度會晤習近平（首相府證實中國總理李強將於 2027 年 1 月訪英），同時預告 17 日將發布 10 年計畫推動可信賴 AI，並警告 AI 恐在數週內釀重大事故。',
+            cause: '英國尋求在維持國家安全前提下重啟對中經貿務實接觸，同時搶佔全球 AI 安全規範主導權。',
+            impact: '全球 AI 產業正從「純拚算力」走向「安全與可信賴治理」，未來跨國企業對 AI 稽核、風控與合規人才需求將快速成長。'
+          }
+        ],
+        radar: [
+          {
+            label: '晶片與產業出路',
+            emoji: '💾',
+            badgeBg: 'bg-sky-50 text-sky-700 border-sky-200',
+            text: '美國 NDAA 晶片管制與輝達停供部分對中晶片，加上歐盟《網路韌性法案》與英國可信賴 AI 計畫，代表「資安合規、AI 治理、車用電子」將是未來幾年台灣科技業與職涯最明確的成長賽道。'
+          },
+          {
+            label: '兩岸與軍事外交訊號',
+            emoji: '🕊️',
+            badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+            text: '「川習會」晚宴與台北「雙城論壇」同步登場，加上俄烏換俘停火與英中恢復高層互訪，大國短期有管控衝突的意願，但中東荷莫茲海峽與日本擴軍仍提醒區域軍事風險未除。'
+          },
+          {
+            label: '能源與金融市場',
+            emoji: '📈',
+            badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            text: '台股昨大跌 926 點後今日測 36,000 點防線；中東油輪遇襲恐支撐能源與海運運價，歐盟取消免稅則衝擊亞歐電商空運，投資與消費皆須留意運輸與能源成本波動。'
+          }
+        ]
+      },
+      '2026-12-15': {
+        dateKey: '2026-12-15',
+        shortDate: '12/15',
+        dateLabel: '2026年12月15日 週二',
+        edition: '🌤️ 12:00 午報',
+        headline: {
+          id: 'main',
+          tag: '全球焦點・俄烏戰事',
+          title: '俄烏確認聖誕及新年三階段「節日停火」共識 × 啟動最大規模換俘',
+          summary: '俄烏雙方確認將於 12 月 24 日起分三時段實施節日停火，並在美國與阿聯酋斡旋下於白俄羅斯展開總計逾三千人的大規模換俘。',
+          point: '俄羅斯與烏克蘭確認將於聖誕節及新年期間在交火線實行三階段「節日停火」並停止打擊縱深地區，同時在白俄羅斯啟動戰爭爆發以來最大規模換俘（預計各釋放 1,702 名戰俘）。',
+          cause: '源自 11 月雙方直接談判協議以及普丁與川普 11 日通話提議；俄方希望在年末釋出有限度降溫訊號，換取談判籌碼。',
+          impact: '短線有助緩和歐洲與全球能源避險情緒，但德英領袖仍直言節日停火不足以結束戰爭，歐洲長期軍備與安全戒心仍未鬆懈。'
+        },
+        takeaway: 'G20 邁阿密峰會與俄烏節日停火共識主導昨日國際視線，同時美印簽署臨時貿易安排、日本公布年度漢字「嵐」。',
+        taiwan: [
+          {
+            id: 'tw-15-1',
+            tag: '交通建設',
+            title: '交通部預計 2027 年投入 30 億改善行人安全',
+            summary: '公路局規劃投入新台幣 30 億元，推進路口行人安全設施改善等 6 大計畫。',
+            point: '交通部公路局宣布預計於民國 116 年（2027 年）投入新台幣 30 億元，持續推進路口行人安全設施改善等 6 大計畫。',
+            cause: '近年台灣持續推動「行人地獄」標籤洗刷與道路工程標準化改革。',
+            impact: '將帶動地方道路工程、智慧交通號誌與無障礙設施維護的長期預算投入。'
+          },
+          {
+            id: 'tw-15-2',
+            tag: '半導體動向',
+            title: '川普於 G20 公開談及台積電與美中貿易',
+            summary: 'G20 邁阿密峰會登場，美中針對關稅與全球化立場交鋒，川普點名談及台積電。',
+            point: '二十國集團（G20）領導人峰會在邁阿密舉行，美中針對全球化與關稅貿易展現不同立場，川普亦在會中公開談及台積電與美中貿易議題。',
+            cause: '美國積極推動半導體製造回流與供應鏈安全審查，台積電成為美中競合的核心指標企業。',
+            impact: '台積電海外設廠進度與關稅談判條件將持續牽動台灣半導體上下游的資本支出配置。'
+          }
+        ],
+        powers: [
+          {
+            id: 'us', flag: '🇺🇸', name: '美國',
+            headerBg: 'bg-sky-50 border-b border-sky-100', badgeClass: 'bg-white text-sky-600 border-sky-200',
+            articles: [
+              {
+                id: 'us-15-1', tag: '美印貿易協議',
+                title: '川普與莫迪簽署臨時貿易安排，手機與學名藥維持零關稅',
+                summary: '美印擴大半導體、AI 晶片與資料中心設備合作。',
+                point: '美國總統川普與印度總理莫迪於美東 14 日在佛州簽署臨時貿易安排，印度輸美智慧手機與學名藥維持零關稅。',
+                cause: '美國持續拉攏印度分散中國製造風險。',
+                impact: '將加速消費電子組裝與資料中心供應鏈向印度延伸。'
+              },
+              {
+                id: 'us-15-2', tag: '經濟預測下調',
+                title: '高盛下調 2027 美國經濟成長預測至 2%',
+                summary: '反映聯準會升息與市場對 AI 投資回報的審慎檢視。',
+                point: '高盛將 2027 年美國經濟成長預測下調 0.3 個百分點至 2%，未來 12 個月衰退機率微調至 20%。',
+                cause: '聯準會升息使金融環境收緊。',
+                impact: '市場對高估值科技股的檢視將更為嚴格。'
+              }
+            ]
+          },
+          {
+            id: 'cn', flag: '🇨🇳', name: '中國',
+            headerBg: 'bg-rose-50 border-b border-rose-100', badgeClass: 'bg-white text-rose-600 border-rose-200',
+            articles: [
+              {
+                id: 'cn-15-1', tag: 'G20 互動',
+                title: '習近平出席邁阿密 G20 峰會與美方同台互動',
+                summary: '強調中美目標可並行不悖，替貿易休戰談判鋪路。',
+                point: '習近平赴美出席 G20 峰會，在全體會議釋出互利共贏訊號。',
+                cause: '明年 1 月美中關稅休戰將到期。',
+                impact: '影響明年初亞太出口訂單信心。'
+              },
+              {
+                id: 'cn-15-2', tag: '軍工航展',
+                title: '第十六屆珠海航展落幕，累計簽約約 2,980 億人民幣',
+                summary: '展示多款航空航太裝備並吸引俄方等海外軍工參展。',
+                point: '珠海航展近日落幕，累計簽訂合作協議總值約 2,980 億元人民幣。',
+                cause: '中國持續推動國產軍工與民用航空商業化出口。',
+                impact: '顯示中俄在非西方軍工市場的合作仍緊密。'
+              }
+            ]
+          },
+          {
+            id: 'ru', flag: '🇷🇺', name: '俄羅斯',
+            headerBg: 'bg-amber-50 border-b border-amber-100', badgeClass: 'bg-white text-amber-700 border-amber-200',
+            articles: [
+              {
+                id: 'ru-15-1', tag: '節日停火共識',
+                title: '俄烏確認聖誕及新年期間三階段「節日停火」',
+                summary: '首波自 12 月 24 日起在交火線停火並停止打擊縱深。',
+                point: '俄方聯合部隊宣布節日停火，烏克蘭總統澤連斯基確認達成共識。',
+                cause: '美歐施壓與年底人道談判鋪墊。',
+                impact: '短線緩和避險情緒，但歐洲仍要求徹底停戰。'
+              },
+              {
+                id: 'ru-15-2', tag: '軍工合作',
+                title: '俄國家技術集團大舉參與珠海航展尋求海外訂單',
+                summary: '展出約 30 件實戰武裝直升機與防務裝備突破西方制裁。',
+                point: '面對西方長期制裁，俄羅斯國家技術集團本月派出龐大陣容赴珠海參展。',
+                cause: '俄方須維持軍工出口外匯與亞洲夥伴連結。',
+                impact: '加深西方對中俄軍工供應鏈互動的警戒。'
+              }
+            ]
+          },
+          {
+            id: 'jp', flag: '🇯🇵', name: '日本',
+            headerBg: 'bg-emerald-50 border-b border-emerald-100', badgeClass: 'bg-white text-emerald-700 border-emerald-200',
+            articles: [
+              {
+                id: 'jp-15-1', tag: '年度漢字',
+                title: '日本 2026 年度代表漢字公布為「嵐」',
+                summary: '以逾 4.5 萬票奪冠，反映天團嵐謝幕與冬奧滑冰旋風。',
+                point: '日本漢字能力檢定協會公布「嵐」字當選 2026 年度代表漢字。',
+                cause: '年末文化體育焦點與社會集體記憶共鳴。',
+                impact: '展現日本社會在物價壓力外仍重視文化凝聚。'
+              },
+              {
+                id: 'jp-15-2', tag: '市場波動',
+                title: '日經 225 指數受美科技股拖累收跌 485 點',
+                summary: '收盤報 58,198.21 點，AI 與半導體族群遭遇賣壓。',
+                point: '受美國科技股走弱影響，東京股市 15 日收跌 485.35 點或 0.83%。',
+                cause: '全球市場重新評估 AI 投資回報與高利率壓力。',
+                impact: '亞太科技股短線同步承壓。'
+              }
+            ]
+          },
+          {
+            id: 'kr', flag: '🇰🇷', name: '韓國',
+            headerBg: 'bg-violet-50 border-b border-violet-100', badgeClass: 'bg-white text-violet-700 border-violet-200',
+            articles: [
+              {
+                id: 'kr-15-1', tag: '國產 AI',
+                title: '南韓聯手三大電信與平台推出「全民 AI」服務',
+                summary: 'SKT、Kakao、KT 提供免費日常事務 AI 助理。',
+                point: '南韓推出全民免費國產 AI 服務，協助訂票與申請政府證明文件。',
+                cause: '力拚在生成式 AI 應用端追趕美中對手。',
+                impact: '帶動亞太電信與軟體服務業者加速 AI 民生化。'
+              },
+              {
+                id: 'kr-15-2', tag: '軍事與外交',
+                title: '李在明發文慰問甘肅地震；韓美磋商戰時指揮權',
+                summary: '南韓在對中釋出人道關懷的同時推進國防指揮自主。',
+                point: '李在明 15 日就甘肅地震表達哀悼，同時國防部推進聯合作戰司令部評估。',
+                cause: '南韓在周邊大國外交與半島防務自主間尋求平衡。',
+                impact: '影響東北亞外交氛圍與韓美同盟結構。'
+              }
+            ]
+          }
+        ],
+        others: [
+          {
+            id: 'oth-15-1',
+            flag: '🇮🇳',
+            region: '印度',
+            tag: '美印協議・半導體合作',
+            summary: '美印臨時貿易協議拍板，手機與學名藥輸美維持零關稅，並擴大 AI 與晶片合作。',
+            point: '印度商工部長表示，在美印臨時貿易安排下，印度出口至美國的智慧手機與學名藥維持零關稅，雙方將擴大半導體、AI 晶片與資料中心設備合作。',
+            cause: '全球科技供應鏈「China+1」趨勢持續發酵，印度成為美國在印太最重要的製造與市場夥伴之一。',
+            impact: '台灣電子代工廠在印度的產能佈局與工程師跨國管理需求將持續增加。'
+          },
+          {
+            id: 'oth-15-2',
+            flag: '🇵🇭',
+            region: '菲律賓',
+            tag: '政局動態・彈劾倒數',
+            summary: '菲律賓參議院彈劾法庭將於 12 月 17 日表決副總統莎拉彈劾案。',
+            point: '菲律賓副總統莎拉彈劾案進入倒數，參議院彈劾法庭預計於 12 月 17 日下午點名表決，達到 14 票門檻即可能定罪。',
+            cause: '菲律賓兩大政治家族聯盟裂解，牽動馬可仕政府後續施政穩定度。',
+            impact: '菲律賓政局走向將影響南海安全態勢與東南亞區域投資穩定度。'
+          }
+        ],
+        radar: [
+          {
+            label: '晶片與產業出路',
+            emoji: '💾',
+            badgeBg: 'bg-sky-50 text-sky-700 border-sky-200',
+            text: '美印擴大半導體與資料中心合作，加上川普在 G20 談及台積電，台灣科技業跨國設廠與海外營運管理人才持續搶手。'
+          },
+          {
+            label: '兩岸與軍事外交訊號',
+            emoji: '🕊️',
+            badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+            text: 'G20 邁阿密峰會登場與俄烏節日停火共識釋出短線緩和訊號，但各國對中俄防務戒心仍高。'
+          },
+          {
+            label: '能源與金融市場',
+            emoji: '📈',
+            badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            text: '高盛下調 2027 美國經濟成長預測至 2%，市場對高利率與 AI 投資回報的檢視轉趨嚴格。'
+          }
+        ]
+      }
+    };
+
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v4';
+    function getAvailableDates() {
+      return Object.keys(EDITIONS).sort();
+    }
+    const RSS_FEEDS = [
+      { key: 'pts', source: '公視新聞網', kind: 'tw', url: 'https://news.pts.org.tw/xml/newsfeed.xml' },
+      { key: 'cna_pol', source: '中央社', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/politics' },
+      { key: 'cna_fin', source: '中央社財經', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/finance' },
+      { key: 'bbc_trad', source: 'BBC 中文', kind: 'intl', url: 'https://feeds.bbci.co.uk/zhongwen/trad/rss.xml' },
+      { key: 'dw_zh', source: '德國之聲', kind: 'intl', url: 'https://rss.dw.com/xml/rss-chi-all' },
+      { key: 'nyt_zh', source: '紐約時報', kind: 'intl', url: 'https://cn.nytimes.com/rss/zh-hant.xml' },
+      { key: 'reuters_zh', source: '路透社', kind: 'intl', url: 'https://news.google.com/rss/search?q=路透社+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'ap_zh', source: '美聯社', kind: 'intl', url: 'https://news.google.com/rss/search?q=美聯社+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'afp_zh', source: '法新社', kind: 'intl', url: 'https://news.google.com/rss/search?q=法新社+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'ft_zh', source: '金融時報', kind: 'intl', url: 'https://news.google.com/rss/search?q=金融時報+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'wsj_zh', source: '華爾街日報', kind: 'intl', url: 'https://news.google.com/rss/search?q=華爾街日報+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'economist_zh', source: '經濟學人', kind: 'intl', url: 'https://news.google.com/rss/search?q=經濟學人+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'npr_zh', source: '美國 NPR', kind: 'intl', url: 'https://news.google.com/rss/search?q=NPR+美國+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'cnn_zh', source: 'CNN 國際', kind: 'intl', url: 'https://news.google.com/rss/search?q=CNN+國際+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'cna_intl', source: '中央社國際', kind: 'intl', url: 'https://feeds.feedburner.com/rsscna/intworld' }
+    ];
+
+    let state = {
+      currentDate: '2026-12-16',
+      filter: 'all',
+      largeFont: false,
+      activeDetail: null // { section: 'taiwan'|'powers'|'others', id: string }
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function getCurrentEdition() {
+      return EDITIONS[state.currentDate] || EDITIONS['2026-12-16'];
+    }
+
+    function loadFontPref() {
+      try {
+        if (localStorage.getItem(FONT_KEY) === 'large') {
+          state.largeFont = true;
+        }
+      } catch (e) {}
+    }
+
+    function saveFontPref() {
+      try {
+        localStorage.setItem(FONT_KEY, state.largeFont ? 'large' : 'normal');
+      } catch (e) {}
+    }
+
+    function render() {
+      const ed = getCurrentEdition();
+      document.getElementById('btn-cal-label').textContent = ed.shortDate;
+      document.getElementById('strip-date-text').textContent = ed.dateLabel;
+      document.getElementById('strip-edition-pill').textContent = ed.edition;
+
+      document.getElementById('headline-title').textContent = ed.headline ? ed.headline.title : '';
+      document.getElementById('headline-summary').textContent = ed.headline ? ed.headline.summary : '';
+      document.getElementById('takeaway-text').textContent = ed.takeaway;
+
+      if (state.largeFont) {
+        document.body.classList.add('font-large');
+        document.getElementById('font-label').textContent = '字體 A+';
+      } else {
+        document.body.classList.remove('font-large');
+        document.getElementById('font-label').textContent = '字體 A';
+      }
+
+      const dateIdx = getAvailableDates().indexOf(state.currentDate);
+      const prevBtn = document.getElementById('btn-prev-day');
+      const nextBtn = document.getElementById('btn-next-day');
+      prevBtn.disabled = dateIdx <= 0;
+      nextBtn.disabled = dateIdx >= getAvailableDates().length - 1;
+      prevBtn.classList.toggle('opacity-40', prevBtn.disabled);
+      nextBtn.classList.toggle('opacity-40', nextBtn.disabled);
+
+      // View switching: Feed vs Detail Sub-page
+      const viewFeed = document.getElementById('view-feed');
+      const viewDetail = document.getElementById('view-detail');
+      const filterNav = document.getElementById('filter-nav');
+
+      if (state.activeDetail) {
+        viewFeed.classList.add('hidden');
+        filterNav.classList.add('hidden');
+        viewDetail.classList.remove('hidden');
+        renderDetailView(ed);
+      } else {
+        viewDetail.classList.add('hidden');
+        viewFeed.classList.remove('hidden');
+        filterNav.classList.remove('hidden');
+        renderFeedView(ed);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderFeedView(ed) {
+      // Taiwan Cards (Concise headline + summary, tap for detail!)
+      const twWrap = document.getElementById('taiwan-cards');
+      document.getElementById('taiwan-count').textContent = `共 ${ed.taiwan.length} 則`;
+      twWrap.innerHTML = ed.taiwan.map((item, idx) => `
+        <button type="button" data-open-detail="taiwan:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-sky-400 text-white">${idx + 1}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(item.tag)}</span>
+            </div>
+            <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5 shrink-0">
+              <span>看因果與影響</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <h3 class="news-title text-base font-black text-[#33292a] leading-snug mb-1">${escapeHtml(item.title)}</h3>
+          <p class="news-body text-xs text-[#665658] leading-relaxed">${escapeHtml(item.summary)}</p>
+        </button>
+      `).join('');
+
+      // Major Powers Cards (US, CN, RU, JP, KR - 2+ articles each)
+      const pwWrap = document.getElementById('powers-cards');
+      pwWrap.innerHTML = ed.powers.map(p => {
+        const list = p.articles || [];
+        return `
+        <div class="kawaii-card rounded-3xl overflow-hidden animate-card">
+          <div class="px-4 py-2.5 ${p.headerBg} flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-lg leading-none">${p.flag}</span>
+              <span class="news-title text-sm font-black text-[#33292a]">${escapeHtml(p.name)}</span>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${p.badgeClass}">${list.length} 篇</span>
+          </div>
+          <div class="divide-y divide-[#f2e2dc]">
+            ${list.map((art, aIdx) => `
+              <button type="button" data-open-detail="powers:${escapeHtml(p.id)}:${escapeHtml(art.id)}" class="w-full text-left px-4 py-3 hover:bg-rose-50/40 transition block">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${aIdx + 1}</span>
+                    <span class="text-[11px] font-bold text-rose-500">${escapeHtml(art.tag)}</span>
+                  </div>
+                  <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5 shrink-0">
+                    <span>看因果</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+                <h4 class="news-title text-sm font-black text-[#33292a] leading-snug mb-1">${escapeHtml(art.title)}</h4>
+                <p class="news-body text-xs text-[#665658] leading-relaxed">${escapeHtml(art.summary)}</p>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      // Other Countries Cards
+      const othWrap = document.getElementById('others-cards');
+      document.getElementById('others-count').textContent = `共 ${ed.others.length} 則`;
+      othWrap.innerHTML = ed.others.map(item => `
+        <button type="button" data-open-detail="others:${escapeHtml(item.id)}" class="w-full text-left kawaii-card kawaii-card-interactive rounded-3xl p-4 block animate-card">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base leading-none">${item.flag}</span>
+              <span class="text-xs font-black text-[#33292a]">${escapeHtml(item.region)}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">${escapeHtml(item.tag)}</span>
+            </div>
+            <span class="text-[11px] font-bold text-rose-500 inline-flex items-center gap-0.5 shrink-0">
+              <span>看因果與出路</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <p class="news-body text-xs text-[#57494a] leading-relaxed font-medium">${escapeHtml(item.summary)}</p>
+        </button>
+      `).join('');
+
+      // Radar Card
+      const radarWrap = document.getElementById('radar-card');
+      radarWrap.innerHTML = ed.radar.map(r => `
+        <div class="border-b border-[#f2e2dc] last:border-b-0 pb-3 last:pb-0">
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="inline-flex items-center gap-1 text-xs font-black px-2.5 py-0.5 rounded-full border ${r.badgeBg}">
+              <span>${r.emoji}</span>
+              <span>${escapeHtml(r.label)}</span>
+            </span>
+          </div>
+          <p class="news-body text-xs text-[#33292a] leading-relaxed">${escapeHtml(r.text)}</p>
+        </div>
+      `).join('');
+
+      // Filter sections
+      document.getElementById('section-headline').classList.toggle('hidden', state.filter !== 'all');
+      document.getElementById('section-takeaway').classList.toggle('hidden', state.filter !== 'all');
+      document.getElementById('section-taiwan').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'taiwan'));
+      document.getElementById('section-powers').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'powers'));
+      document.getElementById('section-others').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'others'));
+      document.getElementById('section-radar').classList.toggle('hidden', !(state.filter === 'all' || state.filter === 'radar'));
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = active
+          ? 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-rose-400 text-white shadow-sm'
+          : 'filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-white text-[#57494a] border border-[#f2e2dc] hover:bg-rose-50';
+      });
+    }
+
+    function renderDetailView(ed) {
+      const { section, id } = state.activeDetail;
+      let item = null;
+      let badgeText = '';
+      let headerTitle = '';
+      let headerBg = 'bg-rose-50 border-b border-rose-100';
+
+      if (section === 'headline') {
+        item = ed.headline;
+        if (item) {
+          badgeText = `🔥 整天頭條・${item.tag}`;
+          headerTitle = item.title;
+          headerBg = 'bg-gradient-to-r from-rose-50 to-amber-50 border-b border-rose-200';
+        }
+      } else if (section === 'taiwan') {
+        item = ed.taiwan.find(x => x.id === id);
+        if (item) {
+          badgeText = `🇹🇼 台灣・${item.tag}`;
+          headerTitle = item.title;
+          headerBg = 'bg-sky-50 border-b border-sky-100';
+        }
+      } else if (section === 'powers') {
+        const country = ed.powers.find(x => x.id === id);
+        if (country) {
+          item = (country.articles || []).find(a => a.id === state.activeDetail.subId) || (country.articles || [])[0];
+          if (item) {
+            badgeText = `${country.flag} ${country.name}・${item.tag}`;
+            headerTitle = item.title;
+            headerBg = country.headerBg;
+          }
+        }
+      } else if (section === 'others') {
+        item = ed.others.find(x => x.id === id);
+        if (item) {
+          badgeText = `${item.flag} ${item.region}`;
+          headerTitle = item.tag;
+          headerBg = 'bg-amber-50 border-b border-amber-100';
+        }
+      }
+
+      if (!item) {
+        state.activeDetail = null;
+        render();
+        return;
+      }
+
+      document.getElementById('detail-date-pill').textContent = `${ed.dateLabel}｜${ed.edition}`;
+      const article = document.getElementById('detail-article');
+      article.innerHTML = `
+        <div class="px-5 py-4 ${headerBg}">
+          <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-white text-[#33292a] border border-[#f2e2dc] mb-2">${escapeHtml(badgeText)}</span>
+          <h2 class="news-title text-lg font-black text-[#33292a] leading-snug">${escapeHtml(headerTitle)}</h2>
+        </div>
+
+        <div class="p-5 space-y-4 text-sm">
+          <div class="bg-[#fffaf5] rounded-2xl p-3.5 border border-[#f2e2dc]">
+            <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600 mb-1.5">📌 事件完整重點</span>
+            <p class="news-body text-[#33292a] leading-relaxed font-medium">${escapeHtml(item.point)}</p>
+          </div>
+
+          <div class="bg-sky-50/50 rounded-2xl p-3.5 border border-sky-100">
+            <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 mb-1.5">🧩 前因後果（為什麼會發生）</span>
+            <p class="news-body text-[#4b3d3e] leading-relaxed">${escapeHtml(item.cause)}</p>
+          </div>
+
+          <div class="bg-amber-50/60 rounded-2xl p-3.5 border border-amber-100">
+            <span class="inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 mb-1.5">🔮 會產生什麼影響／未來走向</span>
+            <p class="news-body text-[#33292a] leading-relaxed">${escapeHtml(item.impact)}</p>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#f2e2dc]">
+            <div class="flex items-center gap-2">
+              ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 transition inline-flex items-center gap-1"><span>閱讀原文（${escapeHtml(item.source || '來源')}）</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : '<span class="text-xs text-[#8a7678]">對這則還有疑問？</span>'}
+            </div>
+            <button id="btn-detail-ask" type="button" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-md shadow-rose-200 transition active:scale-95 inline-flex items-center gap-1.5">
+              <span>💬 站內問 Gemini 因果</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-detail-ask').addEventListener('click', () => {
+        const ctx = `${badgeText}｜${headerTitle}：${item.point} 前因後果：${item.cause} 影響：${item.impact}`;
+        openAskModal(`${badgeText} - ${headerTitle}`, ctx);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      // Dec 2026: Dec 1 is Tuesday (index 2: Sun=0, Mon=1, Tue=2)
+      const cells = [];
+      for (let i = 0; i < 2; i++) {
+        cells.push('<div></div>');
+      }
+      for (let d = 1; d <= 31; d++) {
+        const key = `2026-12-${String(d).padStart(2, '0')}`;
+        const hasNews = !!EDITIONS[key];
+        const isSelected = state.currentDate === key;
+        if (hasNews) {
+          cells.push(`
+            <button type="button" data-cal-date="${key}" class="relative h-10 rounded-2xl text-xs font-black transition flex flex-col items-center justify-center ${
+              isSelected
+                ? 'bg-rose-400 text-white shadow-md shadow-rose-200'
+                : 'bg-white hover:bg-rose-50 text-[#33292a] border border-[#f2e2dc]'
+            }">
+              <span>${d}</span>
+              <span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-rose-400'} mt-0.5"></span>
+            </button>
+          `);
+        } else {
+          cells.push(`
+            <div class="h-10 rounded-2xl text-xs font-medium text-[#c5b5b7] flex items-center justify-center">${d}</div>
+          `);
+        }
+      }
+      grid.innerHTML = cells.join('');
+    }
+
+    const API_KEY_STORAGE = 'daily_news_gemini_api_key_v1';
+    let currentAskContext = '';
+
+    function getSavedApiKey() {
+      try {
+        return localStorage.getItem(API_KEY_STORAGE) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function openAskModal(title, contextText) {
+      currentAskContext = contextText || '今日全球與台灣重大新聞總覽';
+      document.getElementById('ask-topic-preview').textContent = `主題：${title}`;
+      document.getElementById('ask-textarea').value = contextText
+        ? '請用白話文幫我解釋這件事的前因後果，以及對台灣和未來出路的具體影響。'
+        : '';
+      document.getElementById('ask-answer-wrap').classList.add('hidden');
+      document.getElementById('ask-answer-content').textContent = '';
+
+      const savedKey = getSavedApiKey();
+      document.getElementById('input-apikey').value = savedKey;
+      document.getElementById('apikey-bar').classList.toggle('hidden', !!savedKey);
+
+      const modal = document.getElementById('ask-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAskModal() {
+      const modal = document.getElementById('ask-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function askGeminiInApp() {
+      const q = document.getElementById('ask-textarea').value.trim();
+      if (!q) {
+        showToast('請先輸入想問的問題');
+        return;
+      }
+      const apiKey = getSavedApiKey().trim();
+      const wrap = document.getElementById('ask-answer-wrap');
+      const contentEl = document.getElementById('ask-answer-content');
+      const loadingEl = document.getElementById('ask-loading-badge');
+
+      wrap.classList.remove('hidden');
+
+      if (!apiKey) {
+        document.getElementById('apikey-bar').classList.remove('hidden');
+        loadingEl.classList.add('hidden');
+        contentEl.textContent = '請先在上方「🔑 API Key」貼上你的 Gemini API Key（免費取得後只存在你的瀏覽器中），就能直接在這裡得到即時回答！';
+        return;
+      }
+
+      loadingEl.classList.remove('hidden');
+      contentEl.textContent = '正在為你整理重點...';
+
+      const fullPrompt = `你是一位客觀中立且親切的新聞解析師。請秉持多方觀點平衡與事實查核原則，用繁體中文與淺顯易懂的白話文回答使用者的問題（不偏頗單一立場，並重點說明前因後果、對台灣的影響或對未來產業與職涯出路的啟示）：\n\n【新聞內容】\n${currentAskContext}\n\n【使用者提問】\n${q}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: fullPrompt }] }]
+          })
+        });
+        const data = await res.json();
+        loadingEl.classList.add('hidden');
+        if (!res.ok) {
+          const errMsg = (data && data.error && data.error.message) ? data.error.message : '連線失敗';
+          contentEl.textContent = `無法取得回答（${errMsg}）。請確認你的 API Key 是否正確。`;
+          return;
+        }
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        contentEl.textContent = reply ? reply.trim() : '目前沒有收到文字回覆，請換個問法再試一次。';
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        contentEl.textContent = '網路連線發生錯誤，請稍後再試。';
+      }
+    }
+
+    function openCalModal() {
+      renderCalendar();
+      const modal = document.getElementById('calendar-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCalModal() {
+      const modal = document.getElementById('calendar-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('請手動選取文字複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function stripHtmlTags(str) {
+      const div = document.createElement('div');
+      div.innerHTML = str || '';
+      return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function getTodaySlotInfo() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      const isAfternoon = now.getHours() >= 12;
+      return {
+        dateKey: `${y}-${m}-${d}`,
+        shortDate: `${Number(m)}/${Number(d)}`,
+        dateLabel: `${y}年${Number(m)}月${Number(d)}日 ${weekdays[now.getDay()]}`,
+        edition: isAfternoon ? '🌤️ 12:00 午報' : '☀️ 00:00 早報',
+        slotTag: isAfternoon ? 'pm' : 'am'
+      };
+    }
+
+    async function fetchRssFeed(feedObj) {
+      const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
+      const res = await fetch(api);
+      if (!res.ok) throw new Error('RSS fetch failed');
+      const data = await res.json();
+      if (data.status !== 'ok' || !Array.isArray(data.items)) throw new Error('Invalid RSS payload');
+      return data.items.map(it => ({ ...it, _source: feedObj.source, _kind: feedObj.kind }));
+    }
+
+    function classifyPowerNews(items) {
+      const buckets = {
+        us: { id: 'us', flag: '🇺🇸', name: '美國', headerBg: 'bg-sky-50 border-b border-sky-100', badgeClass: 'bg-white text-sky-600 border-sky-200', items: [] },
+        cn: { id: 'cn', flag: '🇨🇳', name: '中國', headerBg: 'bg-rose-50 border-b border-rose-100', badgeClass: 'bg-white text-rose-600 border-rose-200', items: [] },
+        ru: { id: 'ru', flag: '🇷🇺', name: '俄羅斯', headerBg: 'bg-amber-50 border-b border-amber-100', badgeClass: 'bg-white text-amber-700 border-amber-200', items: [] },
+        jp: { id: 'jp', flag: '🇯🇵', name: '日本', headerBg: 'bg-emerald-50 border-b border-emerald-100', badgeClass: 'bg-white text-emerald-700 border-emerald-200', items: [] },
+        kr: { id: 'kr', flag: '🇰🇷', name: '韓國', headerBg: 'bg-violet-50 border-b border-violet-100', badgeClass: 'bg-white text-violet-700 border-violet-200', items: [] }
+      };
+      const others = [];
+
+      items.forEach((it, idx) => {
+        const title = stripHtmlTags(it.title);
+        const desc = stripHtmlTags(it.description).slice(0, 140) || title;
+        const srcName = it._source || '國際媒體';
+        const text = `${title} ${desc}`;
+        const entry = {
+          id: `live-art-${idx}`,
+          flag: '🌍',
+          region: '國際焦點',
+          tag: srcName,
+          source: srcName,
+          title,
+          summary: desc,
+          point: `${title}。${desc}`,
+          cause: `本則整合自 ${srcName} 即時報導。點擊下方「站內問 Gemini 因果」可進一步交叉比對多方觀點與完整前因後果。`,
+          impact: '點擊「閱讀原文」看完整報導，或用站內 Gemini 分析對台灣產業與未來出路的影響。',
+          link: it.link || ''
+        };
+
+        if (/美國|川普|白宮|華府|聯準會|美軍|輝達|蘋果|\bUS\b|\bU\.S\.\b|Trump|White House|Washington|Pentagon|Nvidia/i.test(text) && buckets.us.items.length < 3) {
+          buckets.us.items.push(entry);
+        } else if (/中國|北京|習近平|上海|大陸|港股|人民幣|China|Beijing|Xi Jinping|Chinese/i.test(text) && buckets.cn.items.length < 3) {
+          buckets.cn.items.push(entry);
+        } else if (/俄羅斯|俄烏|普丁|莫斯科|烏克蘭|克里姆林|Russia|Ukraine|Putin|Moscow|Kremlin/i.test(text) && buckets.ru.items.length < 3) {
+          buckets.ru.items.push(entry);
+        } else if (/日本|東京|日圓|高市|日銀|自衛隊|Japan|Tokyo|Yen|Takaichi/i.test(text) && buckets.jp.items.length < 3) {
+          buckets.jp.items.push(entry);
+        } else if (/韓國|南韓|首爾|北韓|平壤|三星|海力士|李在明|Korea|Seoul|Pyongyang|Samsung/i.test(text) && buckets.kr.items.length < 3) {
+          buckets.kr.items.push(entry);
+        } else {
+          if (/歐盟|歐洲|德國|法國|英國|EU\b|Europe|Germany|France|UK\b|Britain/i.test(text)) { entry.flag = '🇪🇺'; entry.region = '歐洲動態'; }
+          else if (/伊朗|以色列|中東|加薩|敘利亞|海峽|Iran|Israel|Gaza|Middle East|Syria|Hormuz/i.test(text)) { entry.flag = '🌍'; entry.region = '中東局勢'; }
+          else if (/菲律賓|印度|越南|東南亞|泰國|澳洲|India|Philippines|Vietnam|Australia/i.test(text)) { entry.flag = '🌏'; entry.region = '亞太鄰國'; }
+          others.push(entry);
+        }
+      });
+
+      const powers = Object.values(buckets).map(b => {
+        const fallbackList = b.items.length > 0 ? b.items : [
+          {
+            id: `${b.id}-fallback-1`,
+            tag: '多源追蹤',
+            source: '綜合即時',
+            title: `目前最新快訊尚無 ${b.name} 新增頭條`,
+            summary: `可點擊進入並使用「站內問 Gemini 因果」查詢 ${b.name} 今日多方綜合動態。`,
+            point: `最新一批即時快訊中暫無 ${b.name} 獨立頭條。`,
+            cause: '即時新聞依時間排序，可能暫由其他區域要聞居前。',
+            impact: '可直接點下方「站內問 Gemini 因果」查詢最新進展。',
+            link: ''
+          }
+        ];
+        return {
+          id: b.id,
+          flag: b.flag,
+          name: b.name,
+          headerBg: b.headerBg,
+          badgeClass: b.badgeClass,
+          articles: fallbackList
+        };
+      });
+
+      return { powers, others: others.slice(0, 5) };
+    }
+
+    const TR_CACHE_KEY = 'news_radar_tr_v2';
+    let trCache = {};
+    try { trCache = JSON.parse(localStorage.getItem(TR_CACHE_KEY) || '{}') || {}; } catch (e) { trCache = {}; }
+
+    function needsTranslation(str) {
+      if (!str) return false;
+      const s = String(str).trim();
+      if (!s) return false;
+      const cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+      const latin = (s.match(/[A-Za-z]/g) || []).length;
+      return latin > 6 && cjk < latin * 0.45;
+    }
+
+    async function translateBatchWithGemini(texts) {
+      const apiKey = typeof getSavedApiKey === 'function' ? getSavedApiKey() : '';
+      if (!apiKey || texts.length === 0) return;
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const prompt = `請將以下 JSON 陣列中的每一段英文新聞標題或摘要，翻譯成自然流暢的台灣繁體中文，維持原本順序並只回傳純 JSON 字串陣列（不要加 markdown 標記）：\n${JSON.stringify(texts)}`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const match = raw.match(/\[[\s\S]*\]/);
+        if (match) {
+          const arr = JSON.parse(match[0]);
+          if (Array.isArray(arr) && arr.length === texts.length) {
+            texts.forEach((orig, idx) => {
+              if (typeof arr[idx] === 'string' && arr[idx].trim() && !needsTranslation(arr[idx])) {
+                trCache[orig] = arr[idx].trim();
+              }
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function translateSingleToZhTW(text) {
+      if (!needsTranslation(text)) return text;
+      if (trCache[text]) return trCache[text];
+
+      // 1. Try Google Translate public endpoint
+      try {
+        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=' + encodeURIComponent(text);
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            const translated = data[0].map(seg => (seg && seg[0]) ? seg[0] : '').join('').trim();
+            if (translated && !needsTranslation(translated)) {
+              trCache[text] = translated;
+              return translated;
+            }
+          }
+        }
+      } catch (e) {}
+
+      // 2. Fallback to MyMemory public translation API
+      try {
+        const url2 = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=en|zh-TW';
+        const res2 = await fetch(url2);
+        if (res2.ok) {
+          const data2 = await res2.json();
+          const translated2 = (data2?.responseData?.translatedText || '').trim();
+          if (translated2 && !needsTranslation(translated2) && !/MYMEMORY WARNING/i.test(translated2)) {
+            trCache[text] = translated2;
+            return translated2;
+          }
+        }
+      } catch (e) {}
+
+      return text;
+    }
+
+    async function translateEditionEntries(ed) {
+      if (!ed) return ed;
+      const targets = [];
+      const collectEntry = (item) => {
+        if (!item) return;
+        if (needsTranslation(item.title)) targets.push({ obj: item, key: 'title' });
+        if (needsTranslation(item.summary)) targets.push({ obj: item, key: 'summary' });
+      };
+      if (ed.headline) collectEntry(ed.headline);
+      (ed.taiwan || []).forEach(collectEntry);
+      (ed.powers || []).forEach(p => (p.items || []).forEach(collectEntry));
+      (ed.others || []).forEach(collectEntry);
+
+      const uniqueTexts = [...new Set(targets.map(t => t.obj[t.key]))];
+      const uncached = uniqueTexts.filter(t => !trCache[t]);
+
+      // Try batch Gemini translation first if user has API key
+      if (uncached.length > 0) {
+        await translateBatchWithGemini(uncached);
+      }
+
+      // Translate any remaining uncached strings in polite batches of 3
+      const stillUncached = uncached.filter(t => !trCache[t]);
+      for (let i = 0; i < stillUncached.length; i += 3) {
+        const batch = stillUncached.slice(i, i + 3);
+        await Promise.allSettled(batch.map(t => translateSingleToZhTW(t)));
+      }
+
+      targets.forEach(t => {
+        const orig = t.obj[t.key];
+        if (trCache[orig]) {
+          t.obj[t.key] = trCache[orig];
+        }
+      });
+
+      // Zero-English safety guard: if any entry still failed all translation endpoints, replace with Chinese fallback from preloaded edition
+      const baseEd = EDITIONS['2026-12-16'];
+      if (ed.headline && needsTranslation(ed.headline.title) && baseEd?.headline) {
+        ed.headline = JSON.parse(JSON.stringify(baseEd.headline));
+      }
+      if (Array.isArray(ed.powers) && Array.isArray(baseEd?.powers)) {
+        ed.powers.forEach((p, pIdx) => {
+          const baseItems = baseEd.powers[pIdx]?.items || [];
+          p.items = (p.items || []).filter(it => !needsTranslation(it.title));
+          // Clean any untranslated summary to match translated title
+          p.items.forEach(it => {
+            if (needsTranslation(it.summary)) it.summary = it.title;
+          });
+          // Ensure at least 2 Chinese articles per country
+          let bi = 0;
+          while (p.items.length < 2 && bi < baseItems.length) {
+            p.items.push(JSON.parse(JSON.stringify(baseItems[bi++])));
+          }
+        });
+      }
+      if (Array.isArray(ed.others)) {
+        ed.others = ed.others.filter(it => !needsTranslation(it.title));
+        ed.others.forEach(it => {
+          if (needsTranslation(it.summary)) it.summary = it.title;
+        });
+        if (ed.others.length < 2 && Array.isArray(baseEd?.others)) {
+          ed.others.push(...JSON.parse(JSON.stringify(baseEd.others.slice(0, 3 - ed.others.length))));
+        }
+      }
+
+      const syncPoint = (item) => {
+        if (!item) return;
+        if (item.title && item.summary) {
+          item.point = `${item.title}。${item.summary}`;
+        }
+      };
+      if (ed.headline) syncPoint(ed.headline);
+      (ed.taiwan || []).forEach(syncPoint);
+      (ed.powers || []).forEach(p => (p.items || []).forEach(syncPoint));
+      (ed.others || []).forEach(syncPoint);
+
+      if (ed.radar && ed.radar[1] && ed.headline) {
+        ed.radar[1].text = `國際焦點：${ed.headline.title}`;
+      }
+
+      try {
+        const keys = Object.keys(trCache);
+        if (keys.length > 300) {
+          keys.slice(0, keys.length - 300).forEach(k => delete trCache[k]);
+        }
+        localStorage.setItem(TR_CACHE_KEY, JSON.stringify(trCache));
+      } catch (e) {}
+      return ed;
+    }
+
+    async function fetchLiveNews(manual = false) {
+      if (manual) showToast('正在連線抓取最新即時新聞...');
+
+      try {
+        const settled = await Promise.allSettled(RSS_FEEDS.map(f => fetchRssFeed(f)));
+        const allItems = [];
+        settled.forEach(r => {
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+            allItems.push(...r.value);
+          }
+        });
+        if (allItems.length === 0) throw new Error('All feeds empty');
+
+        const twItemsRaw = allItems.filter(it => it._kind === 'tw');
+        const intlItemsRaw = allItems.filter(it => it._kind === 'intl');
+
+        // Interleave PTS and CNA for Taiwan
+        const ptsList = twItemsRaw.filter(it => it._source === '公視新聞網').slice(0, 3);
+        const cnaTwList = twItemsRaw.filter(it => it._source !== '公視新聞網').slice(0, 3);
+        const twMixed = [];
+        for (let i = 0; i < 3; i++) {
+          if (ptsList[i]) twMixed.push(ptsList[i]);
+          if (cnaTwList[i]) twMixed.push(cnaTwList[i]);
+        }
+
+        const taiwan = twMixed.slice(0, 5).map((it, idx) => {
+          const title = stripHtmlTags(it.title);
+          const desc = stripHtmlTags(it.description).slice(0, 140) || title;
+          const srcName = it._source || '台灣媒體';
+          return {
+            id: `tw-live-${idx}`,
+            tag: srcName,
+            source: srcName,
+            title,
+            summary: desc,
+            point: `${title}。${desc}`,
+            cause: `本則摘自 ${srcName} 即時報導。點擊下方「站內問 Gemini 因果」可立即交叉比對各家觀點與完整背景。`,
+            impact: '點擊「閱讀原文」看報導全文，或用站內 Gemini 分析對個人生活與產業的影響。',
+            link: it.link || ''
+          };
+        });
+
+        // Round-robin interleave across all international media sources
+        const bySource = {};
+        intlItemsRaw.forEach(it => {
+          const s = it._source || '國際媒體';
+          if (!bySource[s]) bySource[s] = [];
+          bySource[s].push(it);
+        });
+        const sourceLists = Object.values(bySource);
+        const intlMixed = [];
+        const maxLen = sourceLists.reduce((m, l) => Math.max(m, l.length), 0);
+        for (let i = 0; i < maxLen; i++) {
+          sourceLists.forEach(list => {
+            if (list[i]) intlMixed.push(list[i]);
+          });
+        }
+
+        const { powers, others } = classifyPowerNews(intlMixed);
+        const topIntl = intlMixed[0] || twMixed[0];
+        const topTitle = stripHtmlTags(topIntl.title);
+        const topDesc = stripHtmlTags(topIntl.description).slice(0, 140) || topTitle;
+        const topSrc = topIntl._source || '國際媒體';
+        const slot = getTodaySlotInfo();
+
+        const liveEdition = {
+          dateKey: slot.dateKey,
+          shortDate: slot.shortDate,
+          dateLabel: slot.dateLabel,
+          edition: slot.edition,
+          isLive: true,
+          fetchedAt: Date.now(),
+          slotTag: slot.slotTag,
+          headline: {
+            id: 'main',
+            tag: topSrc,
+            source: topSrc,
+            title: topTitle,
+            summary: topDesc,
+            point: `${topTitle}。${topDesc}`,
+            cause: `本則為 ${topSrc} 即時國際頭條。點下方「站內問 Gemini 因果」可自動結合多方觀點進行深度解析。`,
+            impact: '點擊下方「站內問 Gemini 因果」即可深入解析這則頭條對台灣與全球局勢的連鎖效應。',
+            link: topIntl.link || ''
+          },
+          takeaway: `已綜合路透社、美聯社、法新社、BBC、NPR、德國之聲、金融時報、華爾街日報、經濟學人、紐約時報、CNN 與台灣公視／中央社等多方來源完成 ${slot.dateLabel} ${slot.edition}更新（台灣 ${taiwan.length} 則、國際 ${others.length} 則及美中俄日韓焦點），點任一卡片可看來源原文或站內問 Gemini！`,
+          taiwan,
+          powers,
+          others,
+          radar: [
+            {
+              label: '晶片與產業出路',
+              emoji: '💾',
+              badgeBg: 'bg-sky-50 text-sky-700 border-sky-200',
+              text: twMixed.find(x => /晶片|AI|台積|經濟|股/.test(x.title))
+                ? `產業焦點：${stripHtmlTags(twMixed.find(x => /晶片|AI|台積|經濟|股/.test(x.title)).title)}`
+                : '持續追蹤全球 AI、半導體與台灣產業出路動向。'
+            },
+            {
+              label: '兩岸與軍事外交訊號',
+              emoji: '🕊️',
+              badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+              text: intlMixed[0] ? `國際焦點：${stripHtmlTags(intlMixed[0].title)}` : '持續關注區域外交與國防安全消息。'
+            },
+            {
+              label: '能源與金融市場',
+              emoji: '📈',
+              badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+              text: cnaTwList[0] ? `財經動態：${stripHtmlTags(cnaTwList[0].title)}` : '持續關注國際匯率、股市與原物料波動。'
+            }
+          ]
+        };
+
+        await translateEditionEntries(liveEdition);
+        EDITIONS[slot.dateKey] = liveEdition;
+        state.currentDate = slot.dateKey;
+        state.activeDetail = null;
+        try {
+          const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
+          cached[slot.dateKey] = liveEdition;
+          localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(cached));
+        } catch (e) {}
+
+        render();
+        if (manual) showToast('已更新為最新多源即時新聞！');
+      } catch (err) {
+        if (manual) showToast('目前無法連線外部新聞源，先顯示既有版本');
+      }
+    }
+
+    function loadCachedLiveEditions() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
+        Object.keys(cached).forEach(k => {
+          if (cached[k] && cached[k].taiwan) {
+            EDITIONS[k] = cached[k];
+          }
+        });
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFontPref();
+      loadCachedLiveEditions();
+      const todaySlot = getTodaySlotInfo();
+      const existingToday = EDITIONS[todaySlot.dateKey];
+      if (existingToday && existingToday.isLive) {
+        state.currentDate = todaySlot.dateKey;
+      }
+      render();
+      // Always silently auto-fetch latest news in the background on open
+      fetchLiveNews(false);
+
+      document.getElementById('filter-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        render();
+      });
+
+      document.getElementById('view-feed').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-open-detail]');
+        if (!card) return;
+        const parts = card.dataset.openDetail.split(':');
+        state.activeDetail = { section: parts[0], id: parts[1], subId: parts[2] || null };
+        render();
+      });
+
+      document.getElementById('btn-back-feed').addEventListener('click', () => {
+        state.activeDetail = null;
+        render();
+      });
+
+      document.getElementById('btn-font-toggle').addEventListener('click', () => {
+        state.largeFont = !state.largeFont;
+        saveFontPref();
+        render();
+        showToast(state.largeFont ? '已切換為大字閱讀模式' : '已切換為標準字體');
+      });
+
+      // Calendar controls
+      document.getElementById('btn-open-calendar').addEventListener('click', openCalModal);
+      document.getElementById('btn-close-cal').addEventListener('click', closeCalModal);
+      document.getElementById('calendar-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'calendar-modal') closeCalModal();
+      });
+      document.getElementById('calendar-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cal-date]');
+        if (!btn) return;
+        state.currentDate = btn.dataset.calDate;
+        state.activeDetail = null;
+        render();
+        closeCalModal();
+        showToast(`已切換至 ${getCurrentEdition().dateLabel}`);
+      });
+
+      document.getElementById('btn-prev-day').addEventListener('click', () => {
+        const idx = getAvailableDates().indexOf(state.currentDate);
+        if (idx > 0) {
+          state.currentDate = getAvailableDates()[idx - 1];
+          state.activeDetail = null;
+          render();
+        }
+      });
+
+      document.getElementById('btn-next-day').addEventListener('click', () => {
+        const idx = getAvailableDates().indexOf(state.currentDate);
+        if (idx < getAvailableDates().length - 1) {
+          state.currentDate = getAvailableDates()[idx + 1];
+          state.activeDetail = null;
+          render();
+        }
+      });
+
+      // In-App Ask Gemini Modal
+      document.getElementById('btn-open-global-ask').addEventListener('click', () => {
+        const ed = getCurrentEdition();
+        const summaryCtx = `${ed.dateLabel} ${ed.edition}｜頭條：${ed.headline ? ed.headline.title : ''}｜總結：${ed.takeaway}`;
+        openAskModal('自由提問（今日新聞與未來趨勢）', summaryCtx);
+      });
+
+      document.getElementById('btn-toggle-apikey').addEventListener('click', () => {
+        document.getElementById('apikey-bar').classList.toggle('hidden');
+      });
+
+      document.getElementById('btn-save-apikey').addEventListener('click', () => {
+        const val = document.getElementById('input-apikey').value.trim();
+        try {
+          localStorage.setItem(API_KEY_STORAGE, val);
+        } catch (e) {}
+        if (val) {
+          document.getElementById('apikey-bar').classList.add('hidden');
+          showToast('已儲存 API Key，現在可以直接發問！');
+        } else {
+          showToast('已清除 API Key');
+        }
+      });
+
+      document.querySelectorAll('.quick-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('ask-textarea').value = btn.dataset.quickQ;
+        });
+      });
+
+      document.getElementById('btn-submit-ask').addEventListener('click', askGeminiInApp);
+      document.getElementById('btn-close-ask').addEventListener('click', closeAskModal);
+      document.getElementById('btn-cancel-ask').addEventListener('click', closeAskModal);
+      document.getElementById('ask-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'ask-modal') closeAskModal();
+      });
+
+      document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+        copyTextSafe(HALF_DAY_PROMPT, '已複製半天更新提示詞');
+      });
+
+      document.getElementById('btn-reset-default').addEventListener('click', () => {
+        state.currentDate = '2026-12-16';
+        state.filter = 'all';
+        state.activeDetail = null;
+        render();
+        showToast('已回到最新一期（12/16 00:00）');
+      });
+    });
+  </script>
+</body>
+</html>
