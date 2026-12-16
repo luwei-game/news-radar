@@ -1611,7 +1611,12 @@
       const ed = getCurrentEdition();
       document.getElementById('btn-cal-label').textContent = ed.shortDate;
       document.getElementById('strip-date-text').textContent = ed.dateLabel;
-      document.getElementById('strip-edition-pill').textContent = ed.edition;
+      let pillTxt = ed.edition;
+      if (ed.fetchedAt) {
+        const dt = new Date(ed.fetchedAt);
+        pillTxt += ` · 更新 ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+      }
+      document.getElementById('strip-edition-pill').textContent = pillTxt;
 
       document.getElementById('headline-title').textContent = ed.headline ? ed.headline.title : '';
       document.getElementById('headline-summary').textContent = ed.headline ? ed.headline.summary : '';
@@ -1663,7 +1668,7 @@
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <div class="flex items-center gap-1.5">
               <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-sky-400 text-white">${idx + 1}</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(item.tag)}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(item.tag)}${item.pubLabel ? ' · ' + escapeHtml(item.pubLabel) : ''}</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               ${renderBookmarkIconBtn(`taiwan:${item.id}`, item.title)}
@@ -1673,8 +1678,8 @@
               </span>
             </div>
           </div>
-          <h3 class="news-title text-base font-black text-[#33292a] leading-snug mb-1">${escapeHtml(item.title)}</h3>
-          <p class="news-body text-xs text-[#665658] leading-relaxed">${escapeHtml(item.summary)}</p>
+          <h3 class="news-title text-base font-black text-[#33292a] leading-snug ${item.summary && !isDuplicateText(item.title, item.summary) ? 'mb-1' : ''}">${escapeHtml(item.title)}</h3>
+          ${item.summary && !isDuplicateText(item.title, item.summary) ? `<p class="news-body text-xs text-[#665658] leading-relaxed">${escapeHtml(item.summary)}</p>` : ''}
         </div>
       `).join('');
 
@@ -1698,7 +1703,7 @@
                   <div class="flex items-center gap-1.5">
                     <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full ${aIdx < 2 ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-600'}">${aIdx + 1}</span>
                     ${aIdx < 2 ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 border border-rose-200">🔥 當地頭條</span>' : ''}
-                    <span class="text-[11px] font-bold text-rose-500">${escapeHtml(art.tag)}</span>
+                    <span class="text-[11px] font-bold text-rose-500">${escapeHtml(art.tag)}${art.pubLabel ? ' · ' + escapeHtml(art.pubLabel) : ''}</span>
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
                     ${renderBookmarkIconBtn(`powers:${p.id}:${art.id}`, art.title)}
@@ -1708,8 +1713,8 @@
                     </span>
                   </div>
                 </div>
-                <h4 class="news-title text-sm font-black text-[#33292a] leading-snug mb-1">${escapeHtml(art.title)}</h4>
-                <p class="news-body text-xs text-[#665658] leading-relaxed">${escapeHtml(art.summary)}</p>
+                <h4 class="news-title text-sm font-black text-[#33292a] leading-snug ${art.summary && !isDuplicateText(art.title, art.summary) ? 'mb-1' : ''}">${escapeHtml(art.title)}</h4>
+                ${art.summary && !isDuplicateText(art.title, art.summary) ? `<p class="news-body text-xs text-[#665658] leading-relaxed">${escapeHtml(art.summary)}</p>` : ''}
               </div>
             `).join('')}
           </div>
@@ -2819,6 +2824,7 @@
       (ed.taiwan || []).forEach(collectEntry);
       (ed.powers || []).forEach(p => (p.articles || p.items || []).forEach(collectEntry));
       (ed.others || []).forEach(collectEntry);
+      (ed.foodTravel || []).forEach(collectEntry);
 
       const uniqueTexts = [...new Set(targets.map(t => t.obj[t.key]))];
       const uncached = uniqueTexts.filter(t => !trCache[t]);
@@ -2982,6 +2988,19 @@
 
     async function fetchLiveNews(manual = false) {
       if (manual) showToast('正在連線抓取最新即時新聞...');
+      const setRefreshingUI = (busy) => {
+        const ftBtn = document.getElementById('btn-refresh-ft');
+        if (ftBtn) {
+          ftBtn.disabled = busy;
+          ftBtn.textContent = busy ? '⏳ 抓取中...' : '🔄 重新抓取';
+        }
+        const liveBtn = document.getElementById('btn-sync-live');
+        if (liveBtn) {
+          liveBtn.disabled = busy;
+          liveBtn.textContent = busy ? '⏳ 更新中...' : '🔄 更新';
+        }
+      };
+      setRefreshingUI(true);
 
       try {
         const slot = getTodaySlotInfo();
@@ -3048,11 +3067,15 @@
             return dom || '國際媒體';
           };
 
-          const [gData, gdeltEng, gdeltZh, spaceData] = await Promise.all([
+          const [gData, gdeltEng, gdeltZh, spaceData, gFoodData, gTravelData, gdeltFoodZh, gdeltTravelZh] = await Promise.all([
             fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(Trump OR China OR Russia OR Ukraine OR Japan OR Korea OR Europe OR Gaza OR semiconductor) sourcelang:eng') + '&mode=artlist&maxrecords=40&format=json&timespan=48h'),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台積電 OR 美國 OR 中國 OR 日本 OR 韓國) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=48h'),
-            fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6')
+            fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6'),
+            fetchJson('https://content.guardianapis.com/search?api-key=test&section=food&page-size=10&order-by=newest&show-fields=trailText'),
+            fetchJson('https://content.guardianapis.com/search?api-key=test&section=travel&page-size=10&order-by=newest&show-fields=trailText'),
+            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 台北 OR 台南 OR 日本 OR 東京 OR 大阪 OR 韓國 OR 首爾 OR 釜山) (美食 OR 餐廳 OR 拉麵 OR 烤肉 OR 小吃 OR 米其林) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d'),
+            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(台灣 OR 日本 OR 東京 OR 京都 OR 北海道 OR 韓國 OR 首爾 OR 釜山 OR 泰國 OR 歐洲) (旅遊 OR 景點 OR 飯店 OR 自由行 OR 溫泉 OR 賞楓) sourcelang:zho') + '&mode=artlist&maxrecords=30&format=json&timespan=14d')
           ]);
 
           if (gData && gData.response && Array.isArray(gData.response.results)) {
@@ -3113,6 +3136,68 @@
                 _source: it.news_site || 'Spaceflight News',
                 _feedSource: it.news_site || 'Spaceflight News',
                 _kind: 'intl',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gFoodData && gFoodData.response && Array.isArray(gFoodData.response.results)) {
+            gFoodData.response.results.forEach(it => {
+              const pt = parsePubTime(it.webPublicationDate || '');
+              directItems.push({
+                title: it.webTitle || '',
+                link: it.webUrl || '',
+                description: (it.fields && it.fields.trailText) || it.webTitle || '',
+                _source: '英國衛報美食',
+                _feedSource: '世界美食',
+                _kind: 'food_strict',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gTravelData && gTravelData.response && Array.isArray(gTravelData.response.results)) {
+            gTravelData.response.results.forEach(it => {
+              const pt = parsePubTime(it.webPublicationDate || '');
+              directItems.push({
+                title: it.webTitle || '',
+                link: it.webUrl || '',
+                description: (it.fields && it.fields.trailText) || it.webTitle || '',
+                _source: '英國衛報旅遊',
+                _feedSource: '世界旅遊',
+                _kind: 'travel_strict',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gdeltFoodZh && Array.isArray(gdeltFoodZh.articles)) {
+            gdeltFoodZh.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const src = domainToSource(it.domain);
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.title || '',
+                _source: src,
+                _feedSource: src,
+                _kind: 'food_strict',
+                _ts: pt.ts,
+                _pubLabel: pt.label
+              });
+            });
+          }
+          if (gdeltTravelZh && Array.isArray(gdeltTravelZh.articles)) {
+            gdeltTravelZh.articles.forEach(it => {
+              const pt = parsePubTime(it.seendate || '');
+              const src = domainToSource(it.domain);
+              directItems.push({
+                title: it.title || '',
+                link: it.url || '',
+                description: it.title || '',
+                _source: src,
+                _feedSource: src,
+                _kind: 'travel_strict',
                 _ts: pt.ts,
                 _pubLabel: pt.label
               });
@@ -3480,6 +3565,8 @@
         }
       } catch (err) {
         console.warn('fetchLiveNews error:', err); if (manual) showToast('目前無法連線外部新聞源（' + (err && err.message ? err.message : '網路受限') + '），先顯示既有版本');
+      } finally {
+        setRefreshingUI(false);
       }
     }
 
