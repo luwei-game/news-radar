@@ -573,7 +573,7 @@
 
   <!-- In-App Gemini Q&A Modal -->
   <div id="ask-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
-    <div class="w-full max-w-xl bg-[#fffaf5] border-2 border-[#f2e2dc] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="w-full max-w-xl bg-[#fffaf5] border-2 border-[#f2e2dc] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]" style="max-height: 88dvh; overscroll-behavior: contain;">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#f2e2dc] bg-white">
         <div class="min-w-0">
           <h3 id="ask-modal-title" class="text-base font-black text-[#33292a]">💬 站內直接問 Gemini</h3>
@@ -586,7 +586,7 @@
         </div>
       </div>
 
-      <div class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1">
+      <div id="ask-modal-scroll" class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1 min-h-0" style="overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;">
         <div class="flex gap-2 items-end">
           <textarea id="ask-textarea" rows="3" class="flex-1 rounded-2xl bg-white border-2 border-[#f2e2dc] focus:border-rose-400 outline-none p-3 text-sm text-[#33292a] placeholder:text-[#b4a3a5] leading-relaxed" placeholder="直接在這裡輸入你想問 Gemini 的問題（不會紀錄對話）..."></textarea>
           <button id="btn-submit-ask" type="button" class="px-4 py-3 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-xs font-bold text-white shadow-md shadow-rose-200 transition active:scale-95 shrink-0">
@@ -1967,7 +1967,7 @@
               linkList = [{ label: item.source || item.tag || 'Google 新聞', url: qUrl, isSearch: true }];
             }
             if (linkList.length === 0) return '';
-            return `<div class="pt-1 flex flex-wrap items-center gap-2">${linkList.map(lk => `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 transition inline-flex items-center gap-1"><span>${lk.isSearch ? '搜尋相關報導' : '閱讀原文'}（${escapeHtml(lk.label)}）</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`).join('')}</div>`;
+            return `<div class="pt-1 flex flex-wrap items-center gap-2">${linkList.map(lk => `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 transition inline-flex items-center gap-1"><span>${lk.isSearch ? '搜尋相關報導' : '閱讀原文'}（${escapeHtml(lk.label)}）</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`).join('')}<button id="btn-copy-detail-news" type="button" class="px-3.5 py-2 rounded-2xl bg-[#27272a] hover:bg-[#3f3f46] text-xs font-bold text-[#e4e4e7] transition inline-flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>複製</span></button></div>`;
           })()}
 
           <!-- Inline Ask Gemini directly inside detail page -->
@@ -1988,6 +1988,17 @@
         </div>
       `;
 
+      const copyDetailBtn = document.getElementById('btn-copy-detail-news');
+      if (copyDetailBtn) {
+        copyDetailBtn.addEventListener('click', async () => {
+          const primaryUrl = (Array.isArray(item.links) && item.links[0]?.url) || item.link || '';
+          const bodyText = (item.point || item.summary || '').trim();
+          const fullCopy = `【${badgeText}】${headerTitle}\n${bodyText}${primaryUrl ? `\n來源連結：${primaryUrl}` : ''}`;
+          await copyTextToClipboard(fullCopy);
+          showToast('已複製這則新聞！');
+        });
+      }
+
       document.getElementById('btn-inline-ask-submit').addEventListener('click', async () => {
         const q = document.getElementById('inline-ask-textarea').value.trim();
         if (!q) { showToast('請先輸入想問的問題'); return; }
@@ -1998,7 +2009,8 @@
         wrap.classList.remove('hidden');
         if (!apiKey) {
           loadingEl.classList.add('hidden');
-          contentEl.textContent = '請先點畫面上方的「🔑 連結 Gemini」貼上你的 API Key，就可以直接在這裡發問！';
+          const ctx = `${badgeText}｜${headerTitle}\n重點：${item.point || ''}\n前因後果：${item.cause || ''}`;
+          renderNoKeyGeminiHandoff(contentEl, ctx, q);
           return;
         }
         loadingEl.classList.remove('hidden');
@@ -2120,6 +2132,28 @@
       }
     }
 
+    let savedScrollYBeforeModal = 0;
+    function lockBackgroundScroll() {
+      savedScrollYBeforeModal = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${savedScrollYBeforeModal}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+    }
+    function unlockBackgroundScroll() {
+      document.documentElement.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      window.scrollTo(0, savedScrollYBeforeModal);
+    }
+
     function openAskModal(title, contextText) {
       currentAskContext = contextText || '今日全球與台灣重大新聞總覽';
       document.getElementById('ask-topic-preview').textContent = `主題：${title}`;
@@ -2127,17 +2161,60 @@
       document.getElementById('ask-answer-wrap').classList.add('hidden');
       document.getElementById('ask-answer-content').textContent = '';
 
-
-
+      lockBackgroundScroll();
       const modal = document.getElementById('ask-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      const scroller = document.getElementById('ask-modal-scroll');
+      if (scroller) scroller.scrollTop = 0;
     }
 
     function closeAskModal() {
       const modal = document.getElementById('ask-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      unlockBackgroundScroll();
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function renderNoKeyGeminiHandoff(contentEl, contextText, questionText) {
+      const copyPayload = `${contextText || '今日全球與台灣重點新聞'}${questionText ? `\n\n【提問】${questionText}` : ''}`;
+      contentEl.innerHTML = `
+        <div class="space-y-2.5">
+          <p class="text-xs text-[#a1a1aa] leading-relaxed">尚未設定 API Key，可點下方按鈕直接複製這則新聞內容，或到「設定」貼上金鑰啟用站內問答。</p>
+          <button type="button" class="btn-copy-open-gemini w-full py-2.5 px-3 rounded-xl bg-[#27272a] hover:bg-[#3f3f46] text-[#f4f4f5] text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>複製</span>
+          </button>
+        </div>
+      `;
+      const btn = contentEl.querySelector('.btn-copy-open-gemini');
+      if (btn) {
+        btn.addEventListener('click', async () => {
+          await copyTextToClipboard(copyPayload);
+          showToast('已複製這則新聞內容！');
+        });
+      }
     }
 
     async function askGeminiInApp() {
@@ -2155,7 +2232,7 @@
 
       if (!apiKey) {
         loadingEl.classList.add('hidden');
-        contentEl.textContent = '請先點畫面上方的「🔑 連結 Gemini」按鈕貼上你的 API Key，再回來送出問題即可！';
+        renderNoKeyGeminiHandoff(contentEl, currentAskContext, q);
         return;
       }
 
@@ -2306,7 +2383,7 @@
         return { ...it, title: cleanTitle, _source: realSource, _feedSource: feedObj.source, _kind: feedObj.kind, _ts: pt.ts, _pubLabel: pt.label };
       });
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 3800) : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 2800) : null;
       try {
         const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
         const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
@@ -2329,7 +2406,7 @@
         ];
         for (const proxyUrl of proxyUrls) {
           const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 4500) : null;
+          const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 2800) : null;
           try {
             const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
             if (!res2.ok) continue;
@@ -3205,21 +3282,27 @@
           }
           liveEdition.others = [...othDiv, ...othOverflow].slice(0, 10);
         }
-          EDITIONS[slot.dateKey] = liveEdition;
-          state.currentDate = slot.dateKey;
-          if (!isFinal && manual) state.activeDetail = null;
           try {
             const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
             cached[slot.dateKey] = liveEdition;
             localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(cached));
           } catch (e) {}
 
+          const userIsReading = isFinal && stage1Rendered && (Boolean(state.activeDetail) || (typeof window !== 'undefined' && (window.scrollY || 0) > 80));
+          if (userIsReading) {
+            // Do not jump or swap cards while the user is actively reading/scrolling!
+            return true;
+          }
+
+          EDITIONS[slot.dateKey] = liveEdition;
+          state.currentDate = slot.dateKey;
+          if (!isFinal && manual) state.activeDetail = null;
           render();
           if (isFinal) {
             maybeNotifyHeadline(liveEdition);
             if (manual) showToast('已更新為最新多源即時新聞！');
           } else if (manual) {
-            showToast('已先載入即時新聞，背景持續補齊更多全球媒體...');
+            showToast('已先載入最新即時新聞');
           }
           return true;
         };
@@ -3239,10 +3322,11 @@
           stage1Rendered = await buildAndPublishSnapshot(false);
         }
 
-        // Stage 2: Background enrichment across remaining core & global RSS feeds
-        const remainingFeeds = [...coreFeeds.slice(BATCH_SIZE), ...extraFeeds];
-        for (let i = 0; i < remainingFeeds.length; i += BATCH_SIZE) {
-          const batch = remainingFeeds.slice(i, i + BATCH_SIZE);
+        // Stage 2: Fast parallel enrichment (12 per batch, max 2 batches) so it finishes quickly
+        const remainingFeeds = [...coreFeeds.slice(BATCH_SIZE), ...extraFeeds].slice(0, 24);
+        const STAGE2_BATCH = 12;
+        for (let i = 0; i < remainingFeeds.length; i += STAGE2_BATCH) {
+          const batch = remainingFeeds.slice(i, i + STAGE2_BATCH);
           const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
           settled.forEach(r => {
             if (r.status === 'fulfilled' && Array.isArray(r.value)) {
