@@ -1336,24 +1336,24 @@
     };
 
     const LIVE_CACHE_KEY = 'daily_news_live_editions_v30';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v8';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v9';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
     }
     const RSS_FEEDS = [
-      // 美食與旅遊新聞（優先抓取、依地區與主題分類，30天內精選）
-      { key: 'cna_life', source: '中央社生活', kind: 'food', url: 'https://feeds.feedburner.com/rsscna/life' },
-      { key: 'ltn_life', source: '自由時報生活', kind: 'food', url: 'https://news.ltn.com.tw/rss/life.xml' },
-      { key: 'ettoday_travel', source: 'ETtoday旅遊雲', kind: 'travel', url: 'https://www.ettoday.net/rss/feed/24.xml' },
-      { key: 'food_tw', source: '台灣美食', kind: 'food', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣美食 OR 米其林 OR 必比登 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'food_jp', source: '日本美食', kind: 'food', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本美食 OR 東京美食 OR 大阪美食 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'food_kr', source: '韓國美食', kind: 'food', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國美食 OR 首爾美食 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'food_supertaste', source: '美食焦點', kind: 'food', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('排隊名店 OR 夜市小吃 OR 世界最佳餐廳 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'travel_tw', source: '台灣旅遊', kind: 'travel', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣旅遊 OR 武嶺 OR 秘境 OR 最美景點 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'travel_jp', source: '日本旅遊', kind: 'travel', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本旅遊 OR 東京旅遊 OR 京都旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'travel_kr', source: '韓國旅遊', kind: 'travel', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國旅遊 OR 首爾旅遊 OR 釜山旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'travel_global', source: '世界旅遊', kind: 'travel', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('被譽為 旅遊 OR 世界最美 OR 全球最佳旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      // 美食與旅遊新聞（嚴格分類、涵蓋台灣/日本/韓國/歐美東南亞）
+      { key: 'cna_life', source: '中央社生活', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/life' },
+      { key: 'ltn_life', source: '自由時報生活', kind: 'tw', url: 'https://news.ltn.com.tw/rss/life.xml' },
+      { key: 'ettoday_travel', source: 'ETtoday旅遊雲', kind: 'travel_strict', url: 'https://www.ettoday.net/rss/feed/24.xml' },
+      { key: 'food_tw', source: '台灣美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣美食 OR 米其林 OR 必比登 OR 夜市美食 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'food_jp', source: '日本美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本美食 OR 東京美食 OR 大阪美食 OR 京都美食 OR 日本拉麵 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'food_kr', source: '韓國美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國美食 OR 首爾美食 OR 釜山美食 OR 韓國烤肉 OR 韓式料理 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'food_global', source: '世界美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('曼谷美食 OR 泰國美食 OR 巴黎美食 OR 紐約美食 OR 世界最佳餐廳 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_tw', source: '台灣旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣旅遊 OR 武嶺 OR 秘境 OR 國旅景點 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_jp', source: '日本旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本旅遊 OR 東京旅遊 OR 京都旅遊 OR 北海道旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_kr', source: '韓國旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國旅遊 OR 首爾旅遊 OR 釜山旅遊 OR 濟州島旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_global', source: '世界旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('歐洲旅遊 OR 泰國旅遊 OR 曼谷旅遊 OR 瑞士旅遊 OR 世界最美景點 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       // 台灣與深度中文媒體
       { key: 'pts', source: '公視新聞網', kind: 'tw', url: 'https://news.pts.org.tw/xml/newsfeed.xml' },
       { key: 'cna_pol', source: '中央社', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/politics' },
@@ -2995,7 +2995,7 @@
         } catch (e) {}
 
         const feedsToFetch = cachedFoodTravel
-          ? RSS_FEEDS.filter(f => f.kind !== 'food' && f.kind !== 'travel')
+          ? RSS_FEEDS.filter(f => f.kind !== 'food_strict' && f.kind !== 'travel_strict')
           : RSS_FEEDS;
         const allItems = [];
 
@@ -3126,7 +3126,7 @@
           'bbc_trad', 'nyt_zh', 'rfi_zh', 'cnn_intl', 'nhk_zh', 'reuters_zh', 'ap_zh',
           'yonhap_kr', 'straitstimes_sg',
           'cna_life', 'ltn_life', 'ettoday_travel',
-          'food_tw', 'food_jp', 'food_kr', 'food_supertaste',
+          'food_tw', 'food_jp', 'food_kr', 'food_global',
           'travel_tw', 'travel_jp', 'travel_kr', 'travel_global'
         ]);
         const coreFeeds = feedsToFetch.filter(f => CORE_KEYS.has(f.key));
@@ -3145,18 +3145,15 @@
         };
         const twItemsRaw = filterFreshAndSort(allItems.filter(it => it._kind === 'tw'));
         const intlItemsRaw = filterFreshAndSort(allItems.filter(it => it._kind === 'intl'));
-        const foodItemsRaw = [...allItems.filter(it => it._kind === 'food')].sort((a, b) => (b._ts || 0) - (a._ts || 0));
-        const travelItemsRaw = [...allItems.filter(it => it._kind === 'travel')].sort((a, b) => (b._ts || 0) - (a._ts || 0));
+        const foodItemsRaw = [...allItems.filter(it => it._kind === 'food_strict')].sort((a, b) => (b._ts || 0) - (a._ts || 0));
+        const travelItemsRaw = [...allItems.filter(it => it._kind === 'travel_strict')].sort((a, b) => (b._ts || 0) - (a._ts || 0));
 
         const detectFtRegion = (txt, src, feedSrc) => {
           const s = `${txt} ${src || ''} ${feedSrc || ''}`;
-          if (/日本|東京|大阪|京都|北海道|沖繩|福岡|名古屋|富士山|橫濱|札幌|日圓|日本美食|日本旅遊/.test(s)) return { id: 'japan', label: '🇯🇵 日本' };
-          if (/韓國|首爾|釜山|濟州|大邱|仁川|韓式|韓國美食|韓國旅遊/.test(s)) return { id: 'korea', label: '🇰🇷 韓國' };
-          if (/台灣|台北|新北|桃園|台中|台南|高雄|花蓮|宜蘭|台東|屏東|南投|武嶺|合歡山|日月潭|清境|溪頭|杉林溪|基隆|新竹|苗栗|彰化|鹿港|雲林|嘉義|阿里山|墾丁|恆春|澎湖|金門|馬祖|小琉球|綠島|蘭嶼|九份|淡水|北投|陽明山|太魯閣|礁溪|羅東|玉山|雪霸|梨山|福壽山|太平山|大雪山|拉拉山|夜市|國旅|台灣美食|台灣旅遊|食尚玩家|中央社生活|自由時報生活|ETtoday旅遊雲/.test(s)) {
-            if (!/歐洲|法國|巴黎|英國|倫敦|美國|紐約|泰國|曼谷|清邁|越南|新加坡|瑞士|北歐|極光|澳洲/.test(txt)) {
-              return { id: 'taiwan', label: '🇹🇼 台灣' };
-            }
-          }
+          if (/日本|東京|大阪|京都|北海道|沖繩|福岡|名古屋|富士山|橫濱|札幌|神戶|奈良|廣島|輕井澤|箱根|日本美食|日本旅遊|Japan|Tokyo|Osaka|Kyoto|Hokkaido/i.test(s)) return { id: 'japan', label: '🇯🇵 日本' };
+          if (/韓國|首爾|釜山|濟州|大邱|仁川|慶州|聖水洞|明洞|弘大|韓式|韓國美食|韓國旅遊|Korea|Seoul|Busan|Jeju/i.test(s)) return { id: 'korea', label: '🇰🇷 韓國' };
+          if (/泰國|曼谷|清邁|普吉|越南|河內|胡志明|富國島|新加坡|馬來西亞|吉隆坡|印尼|峇里島|歐洲|歐美|法國|巴黎|英國|倫敦|德國|瑞士|義大利|羅馬|米蘭|西班牙|北歐|冰島|挪威|美國|紐約|洛杉磯|澳洲|雪梨|墨爾本|世界美食|世界旅遊|Europe|Thailand|Bangkok|Paris|London|Vietnam|Singapore/i.test(s)) return { id: 'global', label: '🌍 歐美東南亞' };
+          if (/台灣|台北|新北|桃園|台中|台南|高雄|花蓮|宜蘭|台東|屏東|南投|武嶺|合歡山|日月潭|清境|溪頭|杉林溪|基隆|新竹|苗栗|彰化|鹿港|雲林|嘉義|阿里山|墾丁|恆春|澎湖|金門|馬祖|小琉球|綠島|蘭嶼|九份|淡水|北投|陽明山|太魯閣|礁溪|羅東|台灣美食|台灣旅遊|Taiwan|Taipei/i.test(s)) return { id: 'taiwan', label: '🇹🇼 台灣' };
           return { id: 'global', label: '🌍 歐美東南亞' };
         };
         const foodTravel = [];
@@ -3204,24 +3201,29 @@
         if (cachedFoodTravel) {
           foodTravel.push(...cachedFoodTravel);
         } else {
-          // Classify general lifestyle RSS items into food vs travel cleanly
+          // Strictly classify ONLY genuine food & travel news (exclude politics/crime/weather/tech)
           const foodMatches = [];
           const travelMatches = [];
           [...foodItemsRaw, ...travelItemsRaw, ...allItems].forEach(it => {
             const txt = `${it.title || ''} ${it.description || ''}`;
-            const isTravelKw = /旅遊|景點|飯店|機票|自由行|出國|賞櫻|賞楓|溫泉|秘境|航空|觀光|渡假|度假|民宿|世界最美|被譽為/.test(txt);
-            const isFoodKw = /美食|餐廳|米其林|必比登|小吃|夜市|拉麵|咖啡|甜點|燒肉|火鍋|牛肉麵|名店|美味|料理|餐飲/.test(txt);
-            if (it._kind === 'food' && isTravelKw && !isFoodKw) {
-              travelMatches.push(it);
-            } else if (it._kind === 'food' || isFoodKw) {
-              foodMatches.push(it);
-            } else if (it._kind === 'travel' || isTravelKw) {
-              travelMatches.push(it);
+            if (/地震|颱風|豪雨|停班|車禍|命案|判決|羈押|起訴|選舉|罷免|立委|軍演|飛彈|關稅|台積電|央行|利率/.test(txt)) return;
+            const isFoodKw = /美食|餐廳|米其林|必比登|小吃|夜市|拉麵|咖啡|甜點|燒肉|烤肉|火鍋|牛肉麵|名店|美味|料理|餐飲|排隊|吃到飽|早午餐|居酒屋|壽司|醬蟹|烘焙|菜單|食記/.test(txt);
+            const isTravelKw = /旅遊|景點|飯店|旅宿|民宿|機票|自由行|出國|賞櫻|賞楓|雪景|溫泉|秘境|觀光|渡假|度假|國家公園|郵輪|步道|樂園|一日遊|世界最美|必訪/.test(txt);
+            if (it._kind === 'food_strict') {
+              if (isFoodKw || !isTravelKw) foodMatches.push(it);
+              else travelMatches.push(it);
+            } else if (it._kind === 'travel_strict') {
+              if (isTravelKw || !isFoodKw) travelMatches.push(it);
+              else foodMatches.push(it);
+            } else {
+              if (isFoodKw) foodMatches.push(it);
+              if (isTravelKw) travelMatches.push(it);
             }
           });
           pushFtList(foodMatches, 'food', '🍽️ 美食', 20);
           pushFtList(travelMatches, 'travel', '✈️ 旅遊', 20);
-          if (foodTravel.length > 0) {
+          const ftRegionsCount = new Set(foodTravel.map(x => x.region)).size;
+          if (foodTravel.length >= 4 && ftRegionsCount >= 2) {
             try {
               localStorage.setItem(FT_CACHE_KEY, JSON.stringify({ month: currentMonthKey, fetchedAt: Date.now(), items: foodTravel }));
             } catch (e) {}
