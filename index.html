@@ -1335,8 +1335,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v31';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v10';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v32';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v11';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -1346,6 +1346,9 @@
       { key: 'cna_life', source: '中央社生活', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/life' },
       { key: 'ltn_life', source: '自由時報生活', kind: 'tw', url: 'https://news.ltn.com.tw/rss/life.xml' },
       { key: 'ettoday_travel', source: 'ETtoday旅遊雲', kind: 'travel_strict', url: 'https://www.ettoday.net/rss/feed/24.xml' },
+      { key: 'udn_travel', source: '聯合報旅遊', kind: 'travel_strict', url: 'https://udn.com/rssfeed/news/2/6645?ch=news' },
+      { key: 'japan_guide', source: 'Japan Guide', kind: 'travel_strict', url: 'https://www.japan-guide.com/news/rss.xml' },
+      { key: 'nomadic_matt', source: 'Nomadic Matt', kind: 'travel_strict', url: 'https://www.nomadicmatt.com/travel-blog/feed/' },
       { key: 'foodnext_tw', source: '食力 foodNEXT', kind: 'food_strict', url: 'https://www.foodnext.net/rss' },
       { key: 'soranews_jp', source: 'SoraNews24', kind: 'food_strict', url: 'https://soranews24.com/feed/' },
       { key: 'eater_global', source: 'Eater', kind: 'food_strict', url: 'https://www.eater.com/rss/index.xml' },
@@ -2853,6 +2856,11 @@
           t.obj[t.key] = trCache[orig];
         }
       });
+      (ed.foodTravel || []).forEach(it => {
+        const prefix = it.category === 'food' ? '【美食亮點】' : '【旅遊重點】';
+        const body = (it.summary && !isDuplicateText(it.title, it.summary)) ? it.summary : it.title;
+        it.point = `${prefix}${body}`;
+      });
       try {
         const keys = Object.keys(trCache);
         if (keys.length > 300) {
@@ -3169,7 +3177,7 @@
           'yonhap_kr', 'straitstimes_sg',
           'cna_life', 'ltn_life', 'ettoday_travel',
           'foodnext_tw', 'soranews_jp', 'eater_global', 'food_tw', 'food_jp', 'food_kr', 'food_global',
-          'travel_tw', 'travel_jp', 'travel_kr', 'travel_global'
+          'udn_travel', 'japan_guide', 'nomadic_matt', 'travel_tw', 'travel_jp', 'travel_kr', 'travel_global'
         ]);
         const coreFeeds = feedsToFetch.filter(f => CORE_KEYS.has(f.key));
         const extraFeeds = feedsToFetch.filter(f => !CORE_KEYS.has(f.key));
@@ -3209,7 +3217,10 @@
             const key = normalizeForCompare(title);
             if (!title || seenFT.has(key)) continue;
             seenFT.add(key);
-            const rawSum = stripHtmlTags(it.description || '');
+            let rawSum = stripHtmlTags(it.description || '').replace(/^(撰文|記者|文)[＝=：:\s]+[^\s]{2,8}\s*/, '').trim();
+            if (rawSum.length > 130) {
+              rawSum = rawSum.slice(0, 128).replace(/[，、；：\s]+$/, '') + '…';
+            }
             const summary = (rawSum && !isDuplicateText(title, rawSum)) ? toTraditionalChinese(rawSum) : '';
             const reg = detectFtRegion(`${title} ${summary}`, it._source, it._feedSource);
             if ((byReg[reg.id] || []).length >= perRegionCap) continue;
@@ -3251,9 +3262,11 @@
             if (/地震|颱風|豪雨|停班|車禍|命案|判決|羈押|起訴|選舉|罷免|立委|軍演|飛彈|關稅|台積電|央行|利率/.test(txt)) return;
             const isFoodKw = /美食|餐廳|米其林|必比登|小吃|夜市|拉麵|咖啡|甜點|燒肉|烤肉|火鍋|牛肉麵|名店|美味|料理|餐飲|排隊|吃到飽|早午餐|居酒屋|壽司|醬蟹|烘焙|菜單|食記/.test(txt);
             const isTravelKw = /旅遊|景點|飯店|旅宿|民宿|機票|自由行|出國|賞櫻|賞楓|雪景|溫泉|秘境|觀光|渡假|度假|國家公園|郵輪|步道|樂園|一日遊|世界最美|必訪/.test(txt);
+            const isEnTravelKw = /\b(travel|tourist|tourism|visit|temple|shrine|station|hotel|resort|rail|train|flight|airport|slope|museum|park|island|beach|mountain|guide)\b/i.test(txt);
+            const isEnFoodKw = /\b(food|restaurant|ramen|sushi|cafe|coffee|bakery|dish|eat|dining|dessert|burger|noodle|meat|bbq|kitchen|chef|menu)\b/i.test(txt);
             if (it._kind === 'food_strict') {
-              if (isFoodKw || !isTravelKw) foodMatches.push(it);
-              else travelMatches.push(it);
+              if ((isTravelKw || isEnTravelKw) && !(isFoodKw || isEnFoodKw)) travelMatches.push(it);
+              else foodMatches.push(it);
             } else if (it._kind === 'travel_strict') {
               if (isTravelKw || !isFoodKw) travelMatches.push(it);
               else foodMatches.push(it);
