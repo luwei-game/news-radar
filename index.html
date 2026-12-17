@@ -3931,18 +3931,33 @@
         if (!res.ok) return false;
         const data = await res.json();
         if (!data || !data.editions || typeof data.editions !== 'object') return false;
-        let loadedCount = 0;
+        let updatedCount = 0;
         Object.keys(data.editions).forEach(k => {
           const ed = data.editions[k];
-          if (ed && Array.isArray(ed.taiwan)) {
-            EDITIONS[k] = ed;
-            loadedCount++;
+          if (!ed || !Array.isArray(ed.taiwan)) return;
+          const existing = EDITIONS[k];
+          const existingTs = (existing && Number(existing.fetchedAt)) || 0;
+          const cloudTs = Number(ed.fetchedAt) || 0;
+          // Never overwrite a newer local live edition with an older/same cloud snapshot
+          if (existing && existing.isLive && existingTs >= cloudTs && cloudTs > 0) {
+            return;
           }
+          if (existing && existing.isLive && existingTs > 0 && cloudTs === 0) {
+            return;
+          }
+          EDITIONS[k] = ed;
+          updatedCount++;
         });
-        if (loadedCount > 0) {
+        if (updatedCount > 0) {
           const slot = getTodaySlotInfo();
           if (data.latestKey && EDITIONS[data.latestKey]) {
-            state.currentDate = data.latestKey;
+            const curEd = EDITIONS[state.currentDate];
+            const cloudLatest = EDITIONS[data.latestKey];
+            const curTs = (curEd && Number(curEd.fetchedAt)) || 0;
+            const latestTs = (cloudLatest && Number(cloudLatest.fetchedAt)) || 0;
+            if (!curEd || !curEd.isLive || data.latestKey >= state.currentDate || latestTs > curTs) {
+              state.currentDate = data.latestKey;
+            }
           } else if (EDITIONS[slot.dateKey]) {
             state.currentDate = slot.dateKey;
           }
@@ -4083,21 +4098,16 @@
       });
 
       async function performManualRefresh() {
-        const prevKey = getAvailableDates().slice(-1)[0] || '';
-        const prevEd = EDITIONS[prevKey] || getCurrentEdition();
-        const prevFetchedAt = (prevEd && prevEd.fetchedAt) || 0;
+        const prevEd = getCurrentEdition();
         const prevTitleSet = getEditionTitleSet(prevEd);
 
-        // 1. Check cloud latest.json first
-        const ok = await loadCloudLatestJson();
-        const curKey = getAvailableDates().slice(-1)[0] || '';
-        const cloudEd = EDITIONS[curKey];
-        const cloudFetchedAt = (cloudEd && cloudEd.fetchedAt) || 0;
-        if (ok && cloudFetchedAt > prevFetchedAt && countNewTitles(prevTitleSet, cloudEd) > 0) {
+        // 1. Check if cloud latest.json has a strictly newer edition (won't overwrite newer local live data)
+        const cloudUpdated = await loadCloudLatestJson();
+        if (cloudUpdated && countNewTitles(prevTitleSet, getCurrentEdition()) > 0) {
           return 'updated';
         }
 
-        // 2. Otherwise fetch live breaking news since the last scheduled edition (e.g. 12:00 -> 15:00)
+        // 2. Otherwise check live RSS feeds for newer breaking news; if none, keep current screen untouched
         const liveRes = await fetchLiveNews(true, prevTitleSet);
         return liveRes === 'updated' ? 'updated' : 'latest';
       }
@@ -4186,8 +4196,8 @@
             setPtrState('ptr-done', '已更新為最新新聞！', '✓', 40);
             showToast('已更新為最新新聞！');
           } else {
-            setPtrState('ptr-done', '現在已經是最新版本', '✓', 40);
-            showToast('現在已經是最新版本');
+            setPtrState('ptr-done', '現在已經是最新的新聞', '✓', 40);
+            showToast('現在已經是最新的新聞');
           }
           resetTimer = setTimeout(() => {
             setPtrState('', '下拉更新最新新聞', '↓', 0);
