@@ -324,6 +324,51 @@
     .animate-card {
       animation: popIn 0.22s ease-out both;
     }
+
+    @keyframes ptrSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ptr-indicator {
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #a1a1aa;
+      transition: height 0.2s ease, opacity 0.2s ease;
+      pointer-events: none;
+      margin-top: 0 !important;
+    }
+    .ptr-indicator.ptr-dragging {
+      transition: none;
+    }
+    .ptr-indicator .ptr-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      font-size: 13px;
+      line-height: 1;
+      transition: transform 0.18s ease;
+    }
+    .ptr-indicator.ptr-ready {
+      color: #f4f4f5;
+    }
+    .ptr-indicator.ptr-ready .ptr-icon {
+      transform: rotate(180deg);
+    }
+    .ptr-indicator.ptr-loading .ptr-icon {
+      animation: ptrSpin 0.8s linear infinite;
+    }
+    .ptr-indicator.ptr-done {
+      color: #34d399;
+    }
   </style>
 </head>
 <body data-theme="dark" class="selection:bg-[#e05a47]/30 selection:text-white pb-20">
@@ -362,6 +407,10 @@
 
   <!-- VIEW 1: Main Feed Page (Clean headlines + summaries, tap card for detail) -->
   <main id="view-feed" class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+    <div id="ptr-indicator" class="ptr-indicator" aria-live="polite">
+      <span id="ptr-icon" class="ptr-icon">↓</span>
+      <span id="ptr-text">下拉更新最新新聞</span>
+    </div>
     <!-- Quick Date Strip -->
     <section class="flex flex-wrap items-center justify-between gap-2 bg-white/85 border border-[#f2e2dc] rounded-2xl px-3.5 py-2.5">
       <div class="flex flex-wrap items-center gap-1.5">
@@ -372,7 +421,6 @@
       <div class="flex items-center gap-1 shrink-0 ml-auto">
         <button id="btn-prev-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">上一期</button>
         <button id="btn-next-day" type="button" class="px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">下一期</button>
-        <button id="btn-sync-live" type="button" class="px-2 py-1 rounded-xl bg-[#27272a] hover:bg-[#3f3f46] text-xs font-semibold text-[#a1a1aa] transition" title="立即更新最新新聞">🔄 更新</button>
       </div>
     </section>
 
@@ -1360,7 +1408,7 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v42';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v44';
     const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v22';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
@@ -1703,18 +1751,6 @@
         pillTxt += ' · 已更新';
       }
       document.getElementById('strip-edition-pill').textContent = pillTxt;
-
-      const syncBtnEl = document.getElementById('btn-sync-live');
-      if (syncBtnEl) {
-        const _allDates = getAvailableDates();
-        const isLatestView = (ed.dateKey === curSlotNow.dateKey) || (_allDates.length > 0 && ed.dateKey === _allDates[_allDates.length - 1]);
-        syncBtnEl.classList.toggle('hidden', !isLatestView);
-        if (isLatestView && !syncBtnEl.dataset.busy) {
-          syncBtnEl.disabled = false;
-          syncBtnEl.textContent = '🔄 更新';
-          syncBtnEl.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
-      }
 
       document.getElementById('headline-title').textContent = ed.headline ? ed.headline.title : '';
       document.getElementById('headline-summary').textContent = ed.headline ? ed.headline.summary : '';
@@ -3200,16 +3236,38 @@
       } catch (e) {}
     }
 
-    async function fetchLiveNews(manual = false) {
-      if (manual) showToast('正在連線抓取最新即時新聞...');
+    function getEditionTitleSet(ed) {
+      const set = new Set();
+      if (!ed) return set;
+      const add = (t) => {
+        const n = (typeof normalizeForCompare === 'function') ? normalizeForCompare(t || '') : String(t || '').trim();
+        if (n) set.add(n);
+      };
+      if (ed.headline && ed.headline.title) add(ed.headline.title);
+      (ed.taiwan || []).forEach(x => add(x && x.title));
+      (ed.others || []).forEach(x => add(x && x.title));
+      (ed.powers || []).forEach(p => {
+        (p.articles || p.items || []).forEach(x => add(x && x.title));
+      });
+      return set;
+    }
+
+    function countNewTitles(prevSet, nextEd) {
+      if (!nextEd) return 0;
+      const nextSet = getEditionTitleSet(nextEd);
+      let diff = 0;
+      nextSet.forEach(t => {
+        if (!prevSet.has(t)) diff++;
+      });
+      return diff;
+    }
+
+    let isManualRefreshing = false;
+
+    async function fetchLiveNews(manual = false, prevTitleSet = null) {
+      const baselineTitles = prevTitleSet || getEditionTitleSet(getCurrentEdition());
       const setRefreshingUI = (busy) => {
-        const liveBtn = document.getElementById('btn-sync-live');
-        if (liveBtn) {
-          liveBtn.dataset.busy = busy ? '1' : '';
-          liveBtn.disabled = busy;
-          liveBtn.textContent = busy ? '⏳ 更新中...' : '🔄 更新';
-          if (busy) liveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
+        if (manual) isManualRefreshing = busy;
       };
       setRefreshingUI(true);
 
@@ -3756,7 +3814,7 @@
           return sc;
         };
         const fallbackPowers = EDITIONS['2026-12-16']?.powers || [];
-        const existingCloudPowers = EDITIONS[slot.dateKey]?.powers || [];
+        const existingCloudPowers = (EDITIONS[slot.dateKey]?.isLive && EDITIONS[slot.dateKey]?.powers) ? EDITIONS[slot.dateKey].powers : [];
         (liveEdition.powers || []).forEach((p, pIdx) => {
           const list = p.articles || p.items || [];
           const seenP = new Set(list.map(x => normalizeForCompare(x.title)));
@@ -3791,6 +3849,13 @@
             return copy;
           });
         }
+          if (manual && isFinal) {
+            const newCount = countNewTitles(baselineTitles, liveEdition);
+            if (newCount === 0) {
+              return 'latest';
+            }
+          }
+
           try {
             const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
             cached[slot.dateKey] = liveEdition;
@@ -3803,17 +3868,14 @@
           const userIsReading = !manual && isFinal && stage1Rendered && (Boolean(state.activeDetail) || (typeof window !== 'undefined' && (window.scrollY || 0) > 80 && state.filter !== 'food_travel'));
           if (userIsReading) {
             // Do not jump or swap cards while the user is actively reading/scrolling in background!
-            return true;
+            return 'updated';
           }
-          if (!isFinal && manual) state.activeDetail = null;
+          if (manual) state.activeDetail = null;
           render();
           if (isFinal) {
             maybeNotifyHeadline(liveEdition);
-            if (manual) showToast('已更新為最新多源即時新聞！');
-          } else if (manual) {
-            showToast('已先載入最新即時新聞');
           }
-          return true;
+          return 'updated';
         };
 
         // Stage 1: Instant First Paint (~1-2s via Direct CORS APIs + first 6 core RSS feeds)
@@ -3851,10 +3913,13 @@
         }
         if (allItems.length === 0) throw new Error('All feeds empty');
         if (!stage1Rendered || remainingFeeds.length > 0) {
-          await buildAndPublishSnapshot(true);
+          const pubRes = await buildAndPublishSnapshot(true);
+          return pubRes || 'latest';
         }
+        return 'latest';
       } catch (err) {
-        console.warn('fetchLiveNews error:', err); if (manual) showToast('已是最新版本');
+        console.warn('fetchLiveNews error:', err);
+        return 'latest';
       } finally {
         setRefreshingUI(false);
       }
@@ -3895,7 +3960,8 @@
         const oldKeys = [
           'daily_news_live_editions_v33', 'daily_news_live_editions_v34', 'daily_news_live_editions_v35',
           'daily_news_live_editions_v36', 'daily_news_live_editions_v37', 'daily_news_live_editions_v38',
-          'daily_news_live_editions_v39', 'daily_news_live_editions_v40', 'daily_news_live_editions_v41'
+          'daily_news_live_editions_v39', 'daily_news_live_editions_v40', 'daily_news_live_editions_v41',
+          'daily_news_live_editions_v42', 'daily_news_live_editions_v43'
         ];
         oldKeys.forEach(ok => {
           try {
@@ -3956,13 +4022,11 @@
       }
       loadCachedLiveEditions();
       const todaySlot = getTodaySlotInfo();
-      if (todaySlot.slotTag === 'pm' && !EDITIONS[todaySlot.dateKey] && EDITIONS['2026-12-16']) {
-        const pmClone = JSON.parse(JSON.stringify(EDITIONS['2026-12-16']));
-        pmClone.dateKey = todaySlot.dateKey;
-        pmClone.edition = '🌤️ 12:00 午報';
-        pmClone.slotTag = 'pm';
-        EDITIONS[todaySlot.dateKey] = pmClone;
-        state.currentDate = todaySlot.dateKey;
+      if (!EDITIONS[todaySlot.dateKey]) {
+        const sortedExisting = getAvailableDates();
+        if (sortedExisting.length > 0) {
+          state.currentDate = sortedExisting[sortedExisting.length - 1];
+        }
       }
       const existingToday = EDITIONS[todaySlot.dateKey];
       if (existingToday && existingToday.isLive) {
@@ -4018,20 +4082,127 @@
         render();
       });
 
-      const syncLiveBtn = document.getElementById('btn-sync-live');
-      if (syncLiveBtn) {
-        syncLiveBtn.addEventListener('click', async () => {
-          const prevFetchedAt = EDITIONS[getTodaySlotInfo().dateKey]?.fetchedAt || 0;
-          const ok = await loadCloudLatestJson();
-          const cloudFetchedAt = EDITIONS[getTodaySlotInfo().dateKey]?.fetchedAt || 0;
-          const newFtCount = (EDITIONS[getTodaySlotInfo().dateKey]?.foodTravel || []).length;
-          if (ok && cloudFetchedAt > prevFetchedAt && newFtCount >= 8) {
-            showToast(`已同步雲端最新新聞！`);
+      async function performManualRefresh() {
+        const prevKey = getAvailableDates().slice(-1)[0] || '';
+        const prevEd = EDITIONS[prevKey] || getCurrentEdition();
+        const prevFetchedAt = (prevEd && prevEd.fetchedAt) || 0;
+        const prevTitleSet = getEditionTitleSet(prevEd);
+
+        // 1. Check cloud latest.json first
+        const ok = await loadCloudLatestJson();
+        const curKey = getAvailableDates().slice(-1)[0] || '';
+        const cloudEd = EDITIONS[curKey];
+        const cloudFetchedAt = (cloudEd && cloudEd.fetchedAt) || 0;
+        if (ok && cloudFetchedAt > prevFetchedAt && countNewTitles(prevTitleSet, cloudEd) > 0) {
+          return 'updated';
+        }
+
+        // 2. Otherwise fetch live breaking news since the last scheduled edition (e.g. 12:00 -> 15:00)
+        const liveRes = await fetchLiveNews(true, prevTitleSet);
+        return liveRes === 'updated' ? 'updated' : 'latest';
+      }
+
+      (function initPullToRefresh() {
+        const ptrEl = document.getElementById('ptr-indicator');
+        const ptrIcon = document.getElementById('ptr-icon');
+        const ptrText = document.getElementById('ptr-text');
+        if (!ptrEl || !ptrIcon || !ptrText) return;
+
+        const THRESHOLD = 62;
+        const MAX_PULL = 96;
+        let startY = 0;
+        let pulling = false;
+        let currentPull = 0;
+        let busy = false;
+        let resetTimer = null;
+
+        const hasOpenModal = () => {
+          return ['settings-modal', 'calendar-modal', 'ask-modal', 'connect-modal'].some(id => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+          });
+        };
+
+        const setPtrState = (mode, text, icon, heightPx) => {
+          ptrEl.classList.remove('ptr-dragging', 'ptr-ready', 'ptr-loading', 'ptr-done');
+          if (mode) ptrEl.classList.add(mode);
+          ptrText.textContent = text;
+          ptrIcon.textContent = icon;
+          ptrEl.style.height = heightPx + 'px';
+          ptrEl.style.opacity = heightPx > 0 ? '1' : '0';
+        };
+
+        document.addEventListener('touchstart', (e) => {
+          if (busy || state.activeDetail || hasOpenModal()) return;
+          if ((window.scrollY || 0) > 2) return;
+          if (!e.touches || e.touches.length !== 1) return;
+          if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+          startY = e.touches[0].clientY;
+          pulling = true;
+          currentPull = 0;
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+          if (!pulling || busy) return;
+          if ((window.scrollY || 0) > 2) {
+            pulling = false;
+            setPtrState('', '下拉更新最新新聞', '↓', 0);
             return;
           }
-          fetchLiveNews(true);
-        });
-      }
+          const rawDy = e.touches[0].clientY - startY;
+          if (rawDy <= 0) {
+            currentPull = 0;
+            ptrEl.style.height = '0px';
+            ptrEl.style.opacity = '0';
+            return;
+          }
+          if (e.cancelable) e.preventDefault();
+          currentPull = Math.min(MAX_PULL, rawDy * 0.55);
+          if (currentPull >= THRESHOLD) {
+            setPtrState('ptr-dragging ptr-ready', '放開立即更新', '↓', currentPull);
+          } else {
+            setPtrState('ptr-dragging', '下拉更新最新新聞', '↓', currentPull);
+          }
+        }, { passive: false });
+
+        const finishPull = async () => {
+          if (!pulling) return;
+          pulling = false;
+          if (currentPull < THRESHOLD) {
+            setPtrState('', '下拉更新最新新聞', '↓', 0);
+            currentPull = 0;
+            return;
+          }
+          busy = true;
+          currentPull = 0;
+          setPtrState('ptr-loading', '正在抓取最新新聞...', '↻', 44);
+          let result = 'latest';
+          try {
+            result = await performManualRefresh();
+          } catch (err) {
+            result = 'latest';
+          }
+          if (result === 'updated') {
+            setPtrState('ptr-done', '已更新為最新新聞！', '✓', 40);
+            showToast('已更新為最新新聞！');
+          } else {
+            setPtrState('ptr-done', '現在已經是最新版本', '✓', 40);
+            showToast('現在已經是最新版本');
+          }
+          resetTimer = setTimeout(() => {
+            setPtrState('', '下拉更新最新新聞', '↓', 0);
+            busy = false;
+          }, 1200);
+        };
+
+        document.addEventListener('touchend', finishPull, { passive: true });
+        document.addEventListener('touchcancel', () => {
+          if (!pulling || busy) return;
+          pulling = false;
+          currentPull = 0;
+          setPtrState('', '下拉更新最新新聞', '↓', 0);
+        }, { passive: true });
+      })();
 
       document.addEventListener('click', (e) => {
         const moreBtn = e.target.closest('#btn-toggle-more-points');
