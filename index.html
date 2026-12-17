@@ -3661,6 +3661,9 @@
           }
         }
 
+        // Sort newest-to-oldest first so every refresh strictly picks the latest articles
+        twItemsRaw.sort((a, b) => (b._ts || 0) - (a._ts || 0));
+        intlItemsRaw.sort((a, b) => (b._ts || 0) - (a._ts || 0));
         // Round-robin interleave across all Taiwan & local tech/business media
         const twBySource = {};
         twItemsRaw.forEach(it => {
@@ -3706,11 +3709,14 @@
             if (!twSeen.has(k)) { twSeen.add(k); twDiverse.push(it); }
           }
         }
-        const taiwan = twDiverse.map((it, idx) => {
+        const taiwan = twDiverse
+          .slice()
+          .sort((a, b) => (b._ts || 0) - (a._ts || 0))
+          .map((it, idx) => {
           const title = toTraditionalChinese(stripHtmlTags(it.title));
           const rawFull = toTraditionalChinese(stripHtmlTags(it.content || it.description));
-        const desc = rawFull.slice(0, 1200) || title;
-        const shortSummary = toTraditionalChinese(stripHtmlTags(it.description).slice(0, 180)) || title;
+          const desc = rawFull.slice(0, 1200) || title;
+          const shortSummary = toTraditionalChinese(stripHtmlTags(it.description).slice(0, 180)) || title;
           const srcName = it._source || '台灣媒體';
           return attachRelatedSourceLinks({
             id: `tw-live-${idx}`,
@@ -3719,7 +3725,8 @@
             title,
             summary: shortSummary,
             point: buildCleanPoint(title, desc, srcName),
-          isRssBoilerplate: true,
+            isRssBoilerplate: true,
+            _ts: it._ts || 0,
             cause: `本則摘自 ${srcName} 即時報導。本則新聞已納入台灣焦點整理，可點「閱讀原文」查看完整內容。`,
             impact: '點擊「閱讀原文」看報導全文，或用站內 Gemini 分析對個人生活與產業的影響。',
             link: it.link || ''
@@ -3745,7 +3752,8 @@
         }
 
         const { powers, others } = classifyPowerNews(intlMixed);
-        const topIntl = intlMixed.find(it => !isTwWire(canonicalSourceName(it._source))) || intlMixed[0] || twMixed[0] || { title: EDITIONS['2026-12-16'].headline.title, description: EDITIONS['2026-12-16'].headline.summary, link: EDITIONS['2026-12-16'].headline.link, _source: '綜合外電' };
+        const intlByNewest = intlMixed.slice().sort((a, b) => (b._ts || 0) - (a._ts || 0));
+        const topIntl = intlByNewest.find(it => !isTwWire(canonicalSourceName(it._source))) || intlByNewest[0] || twItemsRaw.slice().sort((a, b) => (b._ts || 0) - (a._ts || 0))[0] || { title: EDITIONS['2026-12-16'].headline.title, description: EDITIONS['2026-12-16'].headline.summary, link: EDITIONS['2026-12-16'].headline.link, _source: '綜合外電' };
         const topTitle = toTraditionalChinese(stripHtmlTags(topIntl.title));
         const topRawFull = toTraditionalChinese(stripHtmlTags(topIntl.content || topIntl.description));
         const topDesc = topRawFull.slice(0, 1200) || topTitle;
@@ -3814,21 +3822,24 @@
           return sc;
         };
         const fallbackPowers = EDITIONS['2026-12-16']?.powers || [];
-        const existingCloudPowers = (EDITIONS[slot.dateKey]?.isLive && EDITIONS[slot.dateKey]?.powers) ? EDITIONS[slot.dateKey].powers : [];
+        const existingCloudPowers = (!manual && EDITIONS[slot.dateKey]?.isLive && EDITIONS[slot.dateKey]?.powers) ? EDITIONS[slot.dateKey].powers : [];
         (liveEdition.powers || []).forEach((p, pIdx) => {
           const list = p.articles || p.items || [];
           const seenP = new Set(list.map(x => normalizeForCompare(x.title)));
-          const cloudItems = existingCloudPowers[pIdx]?.articles || existingCloudPowers[pIdx]?.items || [];
-          cloudItems.forEach(ci => {
-            if (list.length >= 6 || !ci || ci._isFallback) return;
-            const k = normalizeForCompare(ci.title);
-            if (!seenP.has(k)) {
-              seenP.add(k);
-              list.push(JSON.parse(JSON.stringify(ci)));
-            }
-          });
+          if (!manual) {
+            const cloudItems = existingCloudPowers[pIdx]?.articles || existingCloudPowers[pIdx]?.items || [];
+            cloudItems.forEach(ci => {
+              if (list.length >= 6 || !ci || ci._isFallback) return;
+              const k = normalizeForCompare(ci.title);
+              if (!seenP.has(k)) {
+                seenP.add(k);
+                list.push(JSON.parse(JSON.stringify(ci)));
+              }
+            });
+          }
           list.forEach(it => attachRelatedSourceLinks(it, allItems));
-          list.sort((a, b) => scoreArticle(b) - scoreArticle(a));
+          // Strict newest-to-oldest ordering by publication timestamp
+          list.sort((a, b) => ((b._ts || 0) - (a._ts || 0)) || (scoreArticle(b) - scoreArticle(a)));
           if (list.length === 0) {
             const fbItems = fallbackPowers[pIdx]?.articles || [];
             fbItems.slice(0, 3).forEach(fb => {
@@ -3841,6 +3852,9 @@
           p.articles = list;
           p.items = list;
         });
+        if (Array.isArray(liveEdition.others)) {
+          liveEdition.others.sort((a, b) => (b._ts || 0) - (a._ts || 0));
+        }
         const fbOthers = EDITIONS['2026-12-16']?.others || [];
         if ((liveEdition.others || []).length === 0 && fbOthers.length > 0) {
           liveEdition.others = fbOthers.slice(0, 6).map(fb => {
