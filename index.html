@@ -1338,8 +1338,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v41';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v21';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v42';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v22';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -3539,6 +3539,22 @@
           });
           pushFtList(foodMatches, 'food', '🍽️ 美食', 20);
           pushFtList(travelMatches, 'travel', '✈️ 旅遊', 20);
+          // Preserve existing food/travel items from cloud latest.json or prior cache if this fetch missed a category
+          const prevFt = (EDITIONS[slot.dateKey] && Array.isArray(EDITIONS[slot.dateKey].foodTravel)) ? EDITIONS[slot.dateKey].foodTravel : [];
+          if (prevFt.length > 0) {
+            const newTravelCount = foodTravel.filter(x => x.category === 'travel').length;
+            const newFoodCount = foodTravel.filter(x => x.category === 'food').length;
+            if (newTravelCount === 0) {
+              prevFt.filter(x => x && x.category === 'travel').forEach(x => {
+                if (!foodTravel.some(y => y.title === x.title)) foodTravel.push(x);
+              });
+            }
+            if (newFoodCount === 0) {
+              prevFt.filter(x => x && x.category === 'food').forEach(x => {
+                if (!foodTravel.some(y => y.title === x.title)) foodTravel.push(x);
+              });
+            }
+          }
           const ftRegionsCount = new Set(foodTravel.map(x => x.region)).size;
           if (isFinal && foodTravel.length >= 8 && ftRegionsCount >= 3) {
             try {
@@ -3843,7 +3859,7 @@
         const oldKeys = [
           'daily_news_live_editions_v33', 'daily_news_live_editions_v34', 'daily_news_live_editions_v35',
           'daily_news_live_editions_v36', 'daily_news_live_editions_v37', 'daily_news_live_editions_v38',
-          'daily_news_live_editions_v39', 'daily_news_live_editions_v40'
+          'daily_news_live_editions_v39', 'daily_news_live_editions_v40', 'daily_news_live_editions_v41'
         ];
         oldKeys.forEach(ok => {
           try {
@@ -3968,7 +3984,14 @@
 
       const syncLiveBtn = document.getElementById('btn-sync-live');
       if (syncLiveBtn) {
-        syncLiveBtn.addEventListener('click', () => {
+        syncLiveBtn.addEventListener('click', async () => {
+          const prevFtCount = (EDITIONS[state.dateKey]?.foodTravel || []).length;
+          const ok = await loadCloudLatestJson();
+          const newFtCount = (EDITIONS[state.dateKey]?.foodTravel || []).length;
+          if (ok && newFtCount >= 8) {
+            showToast(`已同步雲端最新新聞（美食旅遊 ${newFtCount} 則）！`);
+            return;
+          }
           fetchLiveNews(true);
         });
       }
