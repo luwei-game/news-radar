@@ -178,12 +178,21 @@ def fetch_feed(feed: dict) -> list:
             if not title or not link.startswith("http"):
                 continue
 
+            src_el = n.find("source")
+            xml_src = (src_el.text or "").strip() if src_el is not None else ""
             real_src = feed["source"]
+            is_gnews_search = ("news.google.com/rss/search" in feed["url"])
+            is_site_pinned = ("site:" in feed["url"])
             m = re.match(r"^(.{6,}?)\s[-–|｜]\s([^\-–|｜]{2,24})$", title)
             if m:
                 title = m.group(1).strip()
-                if feed["source"] in GENERIC_SOURCES:
-                    real_src = m.group(2).strip()
+                extracted_src = m.group(2).strip()
+                if feed["source"] in GENERIC_SOURCES or (is_gnews_search and not is_site_pinned):
+                    real_src = xml_src or extracted_src
+            elif is_gnews_search and not is_site_pinned and xml_src:
+                real_src = xml_src
+            # Clean redundant suffix like ' - 中央社 CNA' -> '中央社'
+            real_src = re.sub(r"\s*(電子報|新聞雲|新聞網|財經網)$", "", real_src).strip() or feed["source"]
 
             if needs_translation(title):
                 continue
@@ -224,6 +233,7 @@ def build_entry(it: dict, entry_id: str, extra: dict = None) -> dict:
         "tag": it["source"],
         "source": it["source"],
         "pubLabel": it["pubLabel"],
+        "_ts": it["ts"],
         "title": it["title"],
         "summary": "" if short_sum == it["title"] else short_sum,
         "point": full_point,
@@ -236,17 +246,30 @@ def build_entry(it: dict, entry_id: str, extra: dict = None) -> dict:
         obj.update(extra)
     return obj
 
+def title_bigrams(text: str) -> set:
+    s = re.sub(r"[\W_]+", "", str(text or "").lower())
+    # Strip common media prefixes/boilerplate that cause false matches
+    s = re.sub(r"(快訊|即時|最新|獨家|報導|綜合報導|新聞|中央社|路透社|法新社|美聯社|彭博|金融時報|華爾街日報|經濟學人|bbc|cnn|nhk|reuters|afp|ap)", "", s)
+    if len(s) < 2:
+        return set()
+    return {s[i:i+2] for i in range(len(s) - 1)}
+
 def is_near_dup(key: str, seen: set) -> bool:
     if not key or key in seen:
         return True
+    bg_new = title_bigrams(key)
     short = key[:8]
     for k in seen:
-        if len(k) >= 8 and len(key) >= 8:
-            if k[:8] == short:
-                return True
-            shared = sum(1 for i in range(0, len(key) - 2, 2) if key[i : i + 3] in k)
-            if shared >= 4:
-                return True
+        if len(k) >= 8 and len(key) >= 8 and k[:8] == short:
+            return True
+        bg_old = title_bigrams(k)
+        if not bg_new or not bg_old:
+            continue
+        inter = len(bg_new & bg_old)
+        min_len = min(len(bg_new), len(bg_old))
+        # Same event rewritten by another outlet: >= 4 shared bigrams or >= 38% overlap
+        if inter >= 3 or (min_len >= 5 and (inter / min_len) >= 0.33):
+            return True
     return False
 
 def get_slot_info():
@@ -296,16 +319,20 @@ def main():
     intl_raw = [x for x in all_items if x["kind"] == "intl"]
     ft_raw = [x for x in all_items if x["kind"] in ("food", "travel") and not FT_NOISE_RE.search(f"{x['title']} {x['desc']}")]
 
-    def pick_diverse(candidates, limit, blocked_keys=None, max_per_source=1):
+    def pick_diverse(candidates, limit, blocked_keys=None, blocked_urls=None, max_per_source=1):
         # Pass 1: newest-first while capping each source to max_per_source
         # Pass 2: relax cap if still below limit so sections never look empty
         seen_k = set(blocked_keys or ())
+        seen_u = set(blocked_urls or ())
         src_counts = {}
         picked = []
         for cap in (max_per_source, max_per_source + 1, 999):
             for it in candidates:
                 if len(picked) >= limit:
                     break
+                link_u = (it.get("link") or "").split("?")[0].strip()
+                if link_u and link_u in seen_u:
+                    continue
                 k = normalize_key(it["title"])
                 if is_near_dup(k, seen_k):
                     continue
@@ -313,6 +340,8 @@ def main():
                 if src_counts.get(src_name, 0) >= cap:
                     continue
                 seen_k.add(k)
+                if link_u:
+                    seen_u.add(link_u)
                 src_counts[src_name] = src_counts.get(src_name, 0) + 1
                 picked.append(it)
             if len(picked) >= limit:
@@ -320,11 +349,30 @@ def main():
         picked.sort(key=lambda x: x["ts"], reverse=True)
         return picked
 
+    # Deduplicate raw items by URL first
+    dedup_urls = set()
+    unique_all = []
+    for it in all_items:
+        u = (it.get("link") or "").split("?")[0].strip()
+        if u and u in dedup_urls:
+            continue
+        if u:
+            dedup_urls.add(u)
+        unique_all.append(it)
+    tw_raw = [x for x in unique_all if x["kind"] == "tw"]
+    intl_raw = [x for x in unique_all if x["kind"] == "intl"]
+
+    used_global_keys = set()
+    used_global_urls = set()
+
     # Taiwan (diverse sources, then sorted strictly newest -> oldest)
-    taiwan_items = pick_diverse(tw_raw, 7, max_per_source=1)
+    taiwan_items = pick_diverse(tw_raw, 7, blocked_keys=used_global_keys, blocked_urls=used_global_urls, max_per_source=1)
+    for it in taiwan_items:
+        used_global_keys.add(normalize_key(it["title"]))
+        used_global_urls.add((it.get("link") or "").split("?")[0].strip())
     taiwan = [build_entry(it, f"tw-cloud-{idx+1}") for idx, it in enumerate(taiwan_items)]
 
-    # Major Powers (diverse sources per country, preferring authoritative intl outlets)
+    # Major Powers (strictly no duplicate event across US/CN/RU/JP/KR!)
     power_defs = [
         ("us", "美國", "🇺🇸", "bg-blue-50 border-b border-blue-100", r"美國|川普|白宮|華府|聯準會|美股|輝達|NVIDIA|矽谷"),
         ("cn", "中國", "🇨🇳", "bg-red-50 border-b border-red-100", r"中國|北京|習近平|中共|人民幣|香港|上海"),
@@ -333,18 +381,18 @@ def main():
         ("kr", "韓國", "🇰🇷", "bg-violet-50 border-b border-violet-100", r"韓國|南韓|首爾|三星|SK海力士|韓元|朝鮮|北韓"),
     ]
     powers = []
-    used_power = set()
     for pid, name, flag, header_bg, pat in power_defs:
         rx = re.compile(pat)
         matched = [it for it in intl_raw if rx.search(f"{it['title']} {it['desc']}")]
-        picked_p = pick_diverse(matched, 5, max_per_source=1)
+        picked_p = pick_diverse(matched, 5, blocked_keys=used_global_keys, blocked_urls=used_global_urls, max_per_source=1)
         for it in picked_p:
-            used_power.add(normalize_key(it["title"]))
+            used_global_keys.add(normalize_key(it["title"]))
+            used_global_urls.add((it.get("link") or "").split("?")[0].strip())
         arts = [build_entry(it, f"pw-{pid}-{idx+1}") for idx, it in enumerate(picked_p)]
         powers.append({"id": pid, "name": name, "flag": flag, "headerBg": header_bg, "articles": arts})
 
-    # Others (diverse international sources, newest -> oldest)
-    picked_oth = pick_diverse(intl_raw, 10, blocked_keys=used_power, max_per_source=1)
+    # Others (diverse international sources, never repeating Taiwan/Powers stories)
+    picked_oth = pick_diverse(intl_raw, 10, blocked_keys=used_global_keys, blocked_urls=used_global_urls, max_per_source=1)
     others = [build_entry(it, f"oth-cloud-{idx+1}", {"flag": "🌍", "region": "國際"}) for idx, it in enumerate(picked_oth)]
 
     # Food & Travel (all 4 regions guaranteed balanced)
