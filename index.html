@@ -1705,10 +1705,15 @@
       document.getElementById('strip-edition-pill').textContent = pillTxt;
 
       const syncBtnEl = document.getElementById('btn-sync-live');
-      if (syncBtnEl && !syncBtnEl.dataset.busy) {
-        syncBtnEl.disabled = false;
-        syncBtnEl.textContent = '🔄 更新';
-        syncBtnEl.classList.remove('opacity-50', 'cursor-not-allowed');
+      if (syncBtnEl) {
+        const _allDates = getAvailableDates();
+        const isLatestView = (ed.dateKey === curSlotNow.dateKey) || (_allDates.length > 0 && ed.dateKey === _allDates[_allDates.length - 1]);
+        syncBtnEl.classList.toggle('hidden', !isLatestView);
+        if (isLatestView && !syncBtnEl.dataset.busy) {
+          syncBtnEl.disabled = false;
+          syncBtnEl.textContent = '🔄 更新';
+          syncBtnEl.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
       }
 
       document.getElementById('headline-title').textContent = ed.headline ? ed.headline.title : '';
