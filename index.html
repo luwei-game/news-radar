@@ -2668,9 +2668,18 @@
         }
         return { ...it, title: cleanTitle, _source: realSource, _feedSource: feedObj.source, _kind: feedObj.kind, _ts: pt.ts, _pubLabel: pt.label };
       });
+      const ctrls = [];
+      const makeCtrl = () => {
+        const c = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        if (c) ctrls.push(c);
+        return c;
+      };
+      const abortAll = () => {
+        ctrls.forEach(c => { try { c.abort(); } catch (e) {} });
+      };
       const tryRss2Json = async () => {
-        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+        const ctrl = makeCtrl();
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
         try {
           const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
           const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
@@ -2688,20 +2697,16 @@
       if (typeof DOMParser !== 'undefined') {
         const proxyUrls = [
           `https://api.allorigins.win/raw?url=${encodeURIComponent(feedObj.url)}`,
-          `https://api.allorigins.win/get?url=${encodeURIComponent(feedObj.url)}`,
           `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedObj.url)}`
         ];
         proxyUrls.forEach(proxyUrl => {
           tasks.push((async () => {
-            const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 3500) : null;
+            const ctrlP = makeCtrl();
+            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 2500) : null;
             try {
               const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
               if (!res2.ok) throw new Error('proxy HTTP ' + res2.status);
-              let xmlText = await res2.text();
-              if (proxyUrl.includes('/get?url=')) {
-                try { xmlText = JSON.parse(xmlText).contents || ''; } catch (e) {}
-              }
+              const xmlText = await res2.text();
               const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
               const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 15);
               if (nodes.length > 0) {
@@ -2721,8 +2726,12 @@
         });
       }
       try {
-        return await Promise.any(tasks);
-      } catch (err) {}
+        const winner = await Promise.any(tasks);
+        abortAll();
+        return winner;
+      } catch (err) {
+        abortAll();
+      }
       throw new Error('RSS fetch failed');
     }
 
@@ -3529,7 +3538,7 @@
         };
 
         const CORE_KEYS = new Set([
-          'pts', 'technews', 'storm_tw', 'tnl_tw',
+          'pts', 'cna_pol', 'cna_fin', 'rfi_zh', 'technews', 'storm_tw', 'tnl_tw',
           'bbc_trad', 'nyt_zh', 'dw_zh', 'cnn_intl', 'nhk_zh', 'reuters_zh', 'ap_zh',
           'yonhap_kr',
           'cna_life', 'ltn_life', 'ettoday_travel',
@@ -3911,7 +3920,7 @@
         // Fast timestamp probe on manual pull-to-refresh (~1-2s)
         let probedFeedSet = new Set();
         if (manual) {
-          const probeKeys = ['cna_pol', 'cna_fin', 'pts', 'bbc_zh', 'rfi_zh', 'dw_zh'];
+          const probeKeys = ['cna_pol', 'cna_fin', 'pts', 'bbc_trad', 'rfi_zh', 'nhk_zh'];
           let probeFeeds = coreFeeds.filter(f => probeKeys.includes(f.key));
           if (probeFeeds.length < 4) probeFeeds = coreFeeds.slice(0, 6);
           const probeSettled = await Promise.allSettled(probeFeeds.map(f => fetchRssFeed(f)));
@@ -3967,7 +3976,7 @@
             }
           });
           if (i + STAGE2_BATCH < remainingFeeds.length) {
-            await new Promise(r => setTimeout(r, 60));
+            await new Promise(r => setTimeout(r, 0));
           }
         }
         if (allItems.length === 0) throw new Error('All feeds empty');
