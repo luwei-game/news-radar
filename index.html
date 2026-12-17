@@ -2670,7 +2670,7 @@
       });
       const tryRss2Json = async () => {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 6500) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
         try {
           const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedObj.url)}`;
           const res = await fetch(api, ctrl ? { signal: ctrl.signal } : undefined);
@@ -2694,7 +2694,7 @@
         proxyUrls.forEach(proxyUrl => {
           tasks.push((async () => {
             const ctrlP = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 6500) : null;
+            const timerP = ctrlP ? setTimeout(() => ctrlP.abort(), 3500) : null;
             try {
               const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
               if (!res2.ok) throw new Error('proxy HTTP ' + res2.status);
@@ -2922,7 +2922,7 @@
       if (!needsTranslation(text)) return text;
       if (trCache[text]) return trCache[text];
 
-      const fetchWithShortTimeout = async (u, ms = 4500) => {
+      const fetchWithShortTimeout = async (u, ms = 3000) => {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), ms);
         try { return await fetch(u, { signal: ctrl.signal }); }
@@ -3262,6 +3262,19 @@
       return diff;
     }
 
+    function getEditionLatestTs(ed) {
+      if (!ed) return 0;
+      let maxTs = 0;
+      const scan = (x) => {
+        if (x && x._ts && Number(x._ts) > maxTs) maxTs = Number(x._ts);
+      };
+      scan(ed.headline);
+      (ed.taiwan || []).forEach(scan);
+      (ed.others || []).forEach(scan);
+      (ed.powers || []).forEach(p => (p.articles || p.items || []).forEach(scan));
+      return maxTs || Number(ed.fetchedAt) || 0;
+    }
+
     let isManualRefreshing = false;
 
     async function fetchLiveNews(manual = false, prevTitleSet = null) {
@@ -3296,7 +3309,7 @@
         // Direct CORS-native APIs (no proxy needed, immune to proxy 429)
         const fetchDirectCorsNews = async () => {
           const directItems = [];
-          const fetchJson = async (url, ms = 5000) => {
+          const fetchJson = async (url, ms = 3500) => {
             const c = typeof AbortController !== 'undefined' ? new AbortController() : null;
             const t = c ? setTimeout(() => c.abort(), ms) : null;
             try {
@@ -3343,9 +3356,9 @@
           };
 
           const [gData, spaceData, gFtData, gdeltFtCombined] = await Promise.all([
-            fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText', 6500),
-            fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6', 6500),
-            new Promise(r => setTimeout(r, 250)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText', 6500)),
+            fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText', 3500),
+            fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6', 3500),
+            new Promise(r => setTimeout(r, 250)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText', 3500)),
             fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(旅遊 OR 美食) sourcelang:zho') + '&mode=artlist&maxrecords=60&format=json&timespan=7d', 9000)
           ]);
           const gdeltEng = null, gdeltZh = null, gdeltTravelZh = null, gdeltFoodZh = null, gdeltTravelTwZh = null, gdeltTravelKrZh = null;
@@ -3526,7 +3539,7 @@
         const coreFeeds = feedsToFetch.filter(f => CORE_KEYS.has(f.key));
         const extraFeeds = feedsToFetch.filter(f => !CORE_KEYS.has(f.key));
 
-        const BATCH_SIZE = 6;
+        const BATCH_SIZE = 10;
         const buildAndPublishSnapshot = async (isFinal) => {
           if (allItems.length === 0) return false;
 
@@ -3809,6 +3822,9 @@
           ]
         };
 
+        if (manual && isFinal && countNewTitles(baselineTitles, liveEdition) === 0) {
+          return 'latest';
+        }
         await translateEditionEntries(liveEdition);
         attachRelatedSourceLinks(liveEdition.headline, allItems);
         const scoreArticle = (it) => {
@@ -3892,11 +3908,40 @@
           return 'updated';
         };
 
-        // Stage 1: Instant First Paint (~1-2s via Direct CORS APIs + first 6 core RSS feeds)
+        // Fast timestamp probe on manual pull-to-refresh (~1-2s)
+        let probedFeedSet = new Set();
+        if (manual) {
+          const probeKeys = ['cna_pol', 'cna_fin', 'pts', 'bbc_zh', 'rfi_zh', 'dw_zh'];
+          let probeFeeds = coreFeeds.filter(f => probeKeys.includes(f.key));
+          if (probeFeeds.length < 4) probeFeeds = coreFeeds.slice(0, 6);
+          const probeSettled = await Promise.allSettled(probeFeeds.map(f => fetchRssFeed(f)));
+          const probedItems = [];
+          probeSettled.forEach(r => {
+            if (r.status === 'fulfilled' && Array.isArray(r.value)) probedItems.push(...r.value);
+          });
+          probeFeeds.forEach(f => probedFeedSet.add(f));
+          if (probedItems.length > 0) {
+            const baselineLatestTs = getEditionLatestTs(getCurrentEdition());
+            let probeMaxTs = 0;
+            let unseenCount = 0;
+            probedItems.forEach(it => {
+              if (it._ts && it._ts > probeMaxTs) probeMaxTs = it._ts;
+              const nt = (typeof normalizeForCompare === 'function') ? normalizeForCompare(it.title || '') : String(it.title || '').trim();
+              if (nt && !baselineTitles.has(nt)) unseenCount++;
+            });
+            // If nothing is newer AND no unseen titles exist, finish immediately
+            if (baselineLatestTs > 0 && probeMaxTs <= baselineLatestTs && unseenCount === 0) {
+              return 'latest';
+            }
+            allItems.push(...probedItems);
+          }
+        }
+
+        // Stage 1: Instant First Paint (~1-2s via Direct CORS APIs + core RSS feeds)
         const ftPriorityFeeds = (!cachedFoodTravel || state.filter === 'food_travel')
           ? coreFeeds.filter(f => ['travel_tw', 'travel_jp', 'travel_kr', 'travel_global'].includes(f.key))
           : [];
-        const firstCoreBatch = [...new Set([...ftPriorityFeeds, ...coreFeeds.slice(0, BATCH_SIZE)])].slice(0, 8);
+        const firstCoreBatch = [...new Set([...ftPriorityFeeds, ...coreFeeds.filter(f => !probedFeedSet.has(f)).slice(0, BATCH_SIZE)])].slice(0, BATCH_SIZE);
         const [directRes, firstSettled] = await Promise.all([
           fetchDirectCorsNews(),
           Promise.allSettled(firstCoreBatch.map(f => fetchRssFeed(f)))
@@ -3911,8 +3956,8 @@
         }
 
         // Stage 2: Fast parallel enrichment (12 per batch, max 2 batches) so it finishes quickly
-        const firstSet = new Set(firstCoreBatch); const remainingFeeds = coreFeeds.filter(f => !firstSet.has(f));
-        const STAGE2_BATCH = 6;
+        const firstSet = new Set([...firstCoreBatch, ...probedFeedSet]); const remainingFeeds = coreFeeds.filter(f => !firstSet.has(f));
+        const STAGE2_BATCH = 12;
         for (let i = 0; i < remainingFeeds.length; i += STAGE2_BATCH) {
           const batch = remainingFeeds.slice(i, i + STAGE2_BATCH);
           const settled = await Promise.allSettled(batch.map(f => fetchRssFeed(f)));
@@ -3922,7 +3967,7 @@
             }
           });
           if (i + STAGE2_BATCH < remainingFeeds.length) {
-            await new Promise(r => setTimeout(r, 180));
+            await new Promise(r => setTimeout(r, 60));
           }
         }
         if (allItems.length === 0) throw new Error('All feeds empty');
