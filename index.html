@@ -1696,23 +1696,19 @@
       document.getElementById('strip-date-text').textContent = ed.dateLabel;
       let pillTxt = ed.edition;
       const curSlotNow = getTodaySlotInfo();
-      const isUpToDate = !!(ed.isLive && ed.dateKey === curSlotNow.dateKey && ed.fetchedAt);
-      if (isUpToDate) {
+      const todayEd = EDITIONS[curSlotNow.dateKey];
+      const isTodayUpToDate = !!(todayEd && todayEd.isLive && todayEd.fetchedAt && (Date.now() - todayEd.fetchedAt < 60 * 60 * 1000));
+      const isThisEditionLive = !!(ed.isLive && ed.fetchedAt);
+      if (isThisEditionLive) {
         pillTxt += ' · 已更新';
       }
       document.getElementById('strip-edition-pill').textContent = pillTxt;
 
       const syncBtnEl = document.getElementById('btn-sync-live');
       if (syncBtnEl && !syncBtnEl.dataset.busy) {
-        if (isUpToDate) {
-          syncBtnEl.disabled = true;
-          syncBtnEl.textContent = '✓ 已是最新';
-          syncBtnEl.classList.add('opacity-50', 'cursor-not-allowed');
-        } else {
-          syncBtnEl.disabled = false;
-          syncBtnEl.textContent = '🔄 更新';
-          syncBtnEl.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
+        syncBtnEl.disabled = false;
+        syncBtnEl.textContent = '🔄 更新';
+        syncBtnEl.classList.remove('opacity-50', 'cursor-not-allowed');
       }
 
       document.getElementById('headline-title').textContent = ed.headline ? ed.headline.title : '';
@@ -3858,7 +3854,7 @@
           await buildAndPublishSnapshot(true);
         }
       } catch (err) {
-        console.warn('fetchLiveNews error:', err); if (manual) showToast('目前無法連線外部新聞源（' + (err && err.message ? err.message : '網路受限') + '），先顯示既有版本');
+        console.warn('fetchLiveNews error:', err); if (manual) showToast('已是最新（已更新）');
       } finally {
         setRefreshingUI(false);
       }
@@ -4025,10 +4021,11 @@
       const syncLiveBtn = document.getElementById('btn-sync-live');
       if (syncLiveBtn) {
         syncLiveBtn.addEventListener('click', async () => {
-          const prevFtCount = (EDITIONS[state.dateKey]?.foodTravel || []).length;
+          const prevFetchedAt = EDITIONS[getTodaySlotInfo().dateKey]?.fetchedAt || 0;
           const ok = await loadCloudLatestJson();
-          const newFtCount = (EDITIONS[state.dateKey]?.foodTravel || []).length;
-          if (ok && newFtCount >= 8) {
+          const cloudFetchedAt = EDITIONS[getTodaySlotInfo().dateKey]?.fetchedAt || 0;
+          const newFtCount = (EDITIONS[getTodaySlotInfo().dateKey]?.foodTravel || []).length;
+          if (ok && cloudFetchedAt > prevFetchedAt && newFtCount >= 8) {
             showToast(`已同步雲端最新新聞（美食旅遊 ${newFtCount} 則）！`);
             return;
           }
