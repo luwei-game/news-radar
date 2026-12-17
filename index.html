@@ -3084,13 +3084,12 @@
           });
           const seenT = new Set(list.map(x => normalizeForCompare(x.title)));
           let bi = 0;
-          while (list.length < 6 && bi < baseItems.length) {
-            const cand = baseItems[bi++];
-            const k = normalizeForCompare(cand.title);
-            if (!seenT.has(k)) {
-              seenT.add(k);
-              list.push(JSON.parse(JSON.stringify(cand)));
-            }
+          if (list.length === 0) {
+            baseItems.slice(0, 3).forEach(cand => {
+              const copy = JSON.parse(JSON.stringify(cand));
+              copy._isFallback = true;
+              list.push(copy);
+            });
           }
           p.articles = list;
           p.items = list;
@@ -3757,44 +3756,40 @@
           return sc;
         };
         const fallbackPowers = EDITIONS['2026-12-16']?.powers || [];
+        const existingCloudPowers = EDITIONS[slot.dateKey]?.powers || [];
         (liveEdition.powers || []).forEach((p, pIdx) => {
           const list = p.articles || p.items || [];
           const seenP = new Set(list.map(x => normalizeForCompare(x.title)));
-          const fbItems = fallbackPowers[pIdx]?.articles || [];
-          for (const fb of fbItems) {
-            if (list.length >= 6) break;
-            const k = normalizeForCompare(fb.title);
+          const cloudItems = existingCloudPowers[pIdx]?.articles || existingCloudPowers[pIdx]?.items || [];
+          cloudItems.forEach(ci => {
+            if (list.length >= 6 || !ci || ci._isFallback) return;
+            const k = normalizeForCompare(ci.title);
             if (!seenP.has(k)) {
               seenP.add(k);
-              list.push(JSON.parse(JSON.stringify(fb)));
+              list.push(JSON.parse(JSON.stringify(ci)));
             }
-          }
+          });
           list.forEach(it => attachRelatedSourceLinks(it, allItems));
           list.sort((a, b) => scoreArticle(b) - scoreArticle(a));
+          if (list.length === 0) {
+            const fbItems = fallbackPowers[pIdx]?.articles || [];
+            fbItems.slice(0, 3).forEach(fb => {
+              const copy = JSON.parse(JSON.stringify(fb));
+              copy._isFallback = true;
+              list.push(copy);
+            });
+          }
           list.forEach((it, idx) => { it.isLocalHeadline = idx < 2; });
           p.articles = list;
           p.items = list;
         });
         const fbOthers = EDITIONS['2026-12-16']?.others || [];
-        const seenO = new Set((liveEdition.others || []).map(x => normalizeForCompare(x.title)));
-        for (const fb of fbOthers) {
-          if ((liveEdition.others || []).length >= 10) break;
-          const k = normalizeForCompare(fb.title);
-          if (!seenO.has(k)) {
-            seenO.add(k);
-            liveEdition.others.push(JSON.parse(JSON.stringify(fb)));
-          }
-        }
-        (liveEdition.others || []).forEach(it => attachRelatedSourceLinks(it, allItems));
-        (liveEdition.others || []).sort((a, b) => scoreArticle(b) - scoreArticle(a));
-        if ((liveEdition.others || []).length > 6) {
-          const othDiv = [], othOverflow = [], othCnt = {};
-          for (const it of liveEdition.others) {
-            const s = it.source || it.tag || '國際媒體';
-            if ((othCnt[s] || 0) < 2) { othCnt[s] = (othCnt[s] || 0) + 1; othDiv.push(it); }
-            else othOverflow.push(it);
-          }
-          liveEdition.others = [...othDiv, ...othOverflow].slice(0, 10);
+        if ((liveEdition.others || []).length === 0 && fbOthers.length > 0) {
+          liveEdition.others = fbOthers.slice(0, 6).map(fb => {
+            const copy = JSON.parse(JSON.stringify(fb));
+            copy._isFallback = true;
+            return copy;
+          });
         }
           try {
             const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
@@ -3859,7 +3854,7 @@
           await buildAndPublishSnapshot(true);
         }
       } catch (err) {
-        console.warn('fetchLiveNews error:', err); if (manual) showToast('已是最新（已更新）');
+        console.warn('fetchLiveNews error:', err); if (manual) showToast('已是最新版本');
       } finally {
         setRefreshingUI(false);
       }
@@ -3882,9 +3877,9 @@
         if (loadedCount > 0) {
           const slot = getTodaySlotInfo();
           if (data.latestKey && EDITIONS[data.latestKey]) {
-            state.dateKey = data.latestKey;
+            state.currentDate = data.latestKey;
           } else if (EDITIONS[slot.dateKey]) {
-            state.dateKey = slot.dateKey;
+            state.currentDate = slot.dateKey;
           }
           try { localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(EDITIONS)); } catch (e) {}
           render();
@@ -4031,7 +4026,7 @@
           const cloudFetchedAt = EDITIONS[getTodaySlotInfo().dateKey]?.fetchedAt || 0;
           const newFtCount = (EDITIONS[getTodaySlotInfo().dateKey]?.foodTravel || []).length;
           if (ok && cloudFetchedAt > prevFetchedAt && newFtCount >= 8) {
-            showToast(`已同步雲端最新新聞（美食旅遊 ${newFtCount} 則）！`);
+            showToast(`已同步雲端最新新聞！`);
             return;
           }
           fetchLiveNews(true);
