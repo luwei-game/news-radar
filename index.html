@@ -435,7 +435,6 @@
         <h2 class="text-base font-black text-[#33292a] flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full bg-[#27272a] text-[#a1a1aa] text-xs font-black">🍽️ 美食旅遊</span>
         </h2>
-        <button id="btn-refresh-ft" type="button" class="px-2.5 py-1 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-[11px] font-semibold text-[#a1a1aa] transition active:scale-95">🔄 重新抓取</button>
       </div>
       <!-- Category Buttons: 美食 / 旅遊 -->
       <div id="ft-cat-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -1339,8 +1338,8 @@
       }
     };
 
-    const LIVE_CACHE_KEY = 'daily_news_live_editions_v39';
-    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v18';
+    const LIVE_CACHE_KEY = 'daily_news_live_editions_v41';
+    const FT_CACHE_KEY = 'daily_news_food_travel_monthly_v21';
     const BOOKMARKS_KEY = 'daily_news_bookmarks_v1';
     function getAvailableDates() {
       return Object.keys(EDITIONS).sort();
@@ -1360,10 +1359,10 @@
       { key: 'food_jp', source: '日本美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本美食 OR 東京美食 OR 大阪美食 OR 京都美食 OR 日本拉麵 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'food_kr', source: '韓國美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國美食 OR 首爾美食 OR 釜山美食 OR 韓國烤肉 OR 韓式料理 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       { key: 'food_global', source: '世界美食', kind: 'food_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('曼谷美食 OR 泰國美食 OR 巴黎美食 OR 紐約美食 OR 世界最佳餐廳 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'travel_tw', source: '台灣旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣旅遊 OR 武嶺 OR 秘境 OR 國旅景點 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'travel_jp', source: '日本旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本旅遊 OR 東京旅遊 OR 京都旅遊 OR 北海道旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'travel_kr', source: '韓國旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國旅遊 OR 首爾旅遊 OR 釜山旅遊 OR 濟州島旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
-      { key: 'travel_global', source: '世界旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('歐洲旅遊 OR 泰國旅遊 OR 曼谷旅遊 OR 瑞士旅遊 OR 世界最美景點 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_tw', source: '台灣旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('台灣旅遊 OR 國旅 OR 自由行 OR 溫泉 OR 住宿 OR 景點 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_jp', source: '日本旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('日本旅遊 OR 東京 OR 大阪 OR 京都 OR 北海道 OR 沖繩 旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_kr', source: '韓國旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('韓國旅遊 OR 首爾 OR 釜山 OR 濟州島 旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
+      { key: 'travel_global', source: '世界旅遊', kind: 'travel_strict', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('歐洲旅遊 OR 泰國旅遊 OR 曼谷 OR 越南 OR 新加坡 OR 瑞士 旅遊 when:30d') + '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant' },
       // 台灣與深度中文媒體
       { key: 'pts', source: '公視新聞網', kind: 'tw', url: 'https://news.pts.org.tw/xml/newsfeed.xml' },
       { key: 'cna_pol', source: '中央社', kind: 'tw', url: 'https://feeds.feedburner.com/rsscna/politics' },
@@ -1554,9 +1553,34 @@
         .replace(/'/g, '&#39;');
     }
 
+    function cleanTruncatedTail(text) {
+      let s = String(text || '').trim();
+      const wasTruncated = /(?:…+|\.{2,}|\[…\]|\[\.{3}\])$/.test(s);
+      if (wasTruncated) {
+        s = s.replace(/\s*(?:…+|\.{2,}|\[…\]|\[\.{3}\])$/, '').trim();
+        const lastEnd = Math.max(s.lastIndexOf('。'), s.lastIndexOf('！'), s.lastIndexOf('？'), s.lastIndexOf('；'));
+        if (lastEnd >= Math.floor(s.length * 0.45)) {
+          s = s.slice(0, lastEnd + 1);
+        } else {
+          const lastComma = s.lastIndexOf('，');
+          if (lastComma >= Math.floor(s.length * 0.6)) {
+            s = s.slice(0, lastComma) + '。';
+          }
+        }
+      }
+      return { text: s.trim(), wasTruncated };
+    }
+
+    function splitIntoReadableBullets(text) {
+      const s = String(text || '').trim();
+      if (!s) return [];
+      const sentences = s.match(/[^。！？；]+[。！？；]?/g) || [s];
+      return sentences.map(x => x.trim()).filter(x => x.length >= 4);
+    }
+
     function formatCleanRichHtml(rawText) {
-      const lines = String(rawText || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
-      if (lines.length === 0) return '';
+      const rawLines = String(rawText || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
+      if (rawLines.length === 0) return '';
       const badgeStyles = [
         'bg-teal-50 text-teal-800 border-teal-200',
         'bg-sky-50 text-sky-800 border-sky-200',
@@ -1565,23 +1589,48 @@
       ];
       let htmlParts = [];
       let cardIdx = 0;
-      lines.forEach(line => {
-        // Strip leading markdown bullet (* or - or •)
+      let anyTruncated = false;
+
+      rawLines.forEach(line => {
         let clean = line.replace(/^[\*\-•]\s*/, '');
-        // Check for 【Label】 or **Label：** pattern
         let labelMatch = clean.match(/^【([^】]+)】\s*(.*)$/) || clean.match(/^\*\*([^*：:]+)[：:]\*\*\s*(.*)$/);
         if (labelMatch) {
           const label = escapeHtml(labelMatch[1].trim());
-          let body = escapeHtml(labelMatch[2].trim()).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#0f172a]">$1</strong>');
+          const cleanedObj = cleanTruncatedTail(labelMatch[2].trim());
+          if (cleanedObj.wasTruncated) anyTruncated = true;
+          const bullets = splitIntoReadableBullets(cleanedObj.text);
           const styleCls = badgeStyles[cardIdx % badgeStyles.length];
           cardIdx++;
-          htmlParts.push(`<div class="rounded-2xl bg-[#faf8f4] border border-[#e6e1d6] p-3.5 space-y-1.5"><span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full border ${styleCls}">${label}</span><p class="news-body text-[15px] text-[#1e293b] leading-[1.75]">${body}</p></div>`);
+          const bodyHtml = bullets.length >= 2
+            ? `<ul class="space-y-2 list-none">${bullets.map(b => `<li class="news-body text-[15px] text-[#1e293b] leading-[1.7] flex gap-2"><span class="text-[#e05a47] shrink-0">•</span><span>${escapeHtml(b).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#0f172a]">$1</strong>')}</span></li>`).join('')}</ul>`
+            : `<p class="news-body text-[15px] text-[#1e293b] leading-[1.75]">${escapeHtml(cleanedObj.text).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#0f172a]">$1</strong>')}</p>`;
+          htmlParts.push(`<div class="rounded-2xl bg-[#faf8f4] border border-[#e6e1d6] p-3.5 space-y-2"><span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full border ${styleCls}">${label}</span>${bodyHtml}</div>`);
         } else {
-          let body = escapeHtml(clean).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#0f172a]">$1</strong>');
-          htmlParts.push(`<p class="news-body text-[15px] text-[#1e293b] leading-[1.75]">${body}</p>`);
+          const cleanedObj = cleanTruncatedTail(clean);
+          if (cleanedObj.wasTruncated) anyTruncated = true;
+          const bullets = splitIntoReadableBullets(cleanedObj.text);
+          if (bullets.length >= 2) {
+            bullets.forEach(b => {
+              const bHtml = escapeHtml(b).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#0f172a]">$1</strong>');
+              htmlParts.push(`<div class="news-body text-[15px] text-[#1e293b] leading-[1.7] flex gap-2"><span class="text-[#e05a47] shrink-0">•</span><span>${bHtml}</span></div>`);
+            });
+          } else {
+            const body = escapeHtml(cleanedObj.text).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#0f172a]">$1</strong>');
+            htmlParts.push(`<p class="news-body text-[15px] text-[#1e293b] leading-[1.75]">${body}</p>`);
+          }
         }
       });
-      return `<div class="space-y-2.5">${htmlParts.join('')}</div>`;
+
+      const COLLAPSE_THRESHOLD = 3;
+      const shouldCollapse = htmlParts.length > COLLAPSE_THRESHOLD;
+      const visibleHtml = shouldCollapse ? htmlParts.slice(0, COLLAPSE_THRESHOLD).join('') : htmlParts.join('');
+      const hiddenHtml = shouldCollapse
+        ? `<div id="detail-more-points" class="hidden space-y-2.5 pt-1">${htmlParts.slice(COLLAPSE_THRESHOLD).join('')}</div><button type="button" id="btn-toggle-more-points" class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#27272a] hover:bg-[#3f3f46] text-xs font-bold text-[#e4e4e7] transition active:scale-95">展開看完整重點（還有 ${htmlParts.length - COLLAPSE_THRESHOLD} 點）▾</button>`
+        : '';
+      const truncHint = anyTruncated
+        ? `<p class="text-[11px] text-[#71717a] pt-1">ℹ️ 以上為來源提供的重點摘要，完整報導請點下方「閱讀原文」。</p>`
+        : '';
+      return `<div class="space-y-2.5">${visibleHtml}${hiddenHtml}${truncHint}</div>`;
     }
 
     function showToast(msg) {
@@ -2564,8 +2613,8 @@
       if (typeof DOMParser !== 'undefined') {
         const proxyUrls = [
           `https://api.allorigins.win/raw?url=${encodeURIComponent(feedObj.url)}`,
-          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedObj.url)}`,
-          `https://corsproxy.io/?${encodeURIComponent(feedObj.url)}`
+          `https://api.allorigins.win/get?url=${encodeURIComponent(feedObj.url)}`,
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedObj.url)}`
         ];
         proxyUrls.forEach(proxyUrl => {
           tasks.push((async () => {
@@ -2574,7 +2623,10 @@
             try {
               const res2 = await fetch(proxyUrl, ctrlP ? { signal: ctrlP.signal } : undefined);
               if (!res2.ok) throw new Error('proxy HTTP ' + res2.status);
-              const xmlText = await res2.text();
+              let xmlText = await res2.text();
+              if (proxyUrl.includes('/get?url=')) {
+                try { xmlText = JSON.parse(xmlText).contents || ''; } catch (e) {}
+              }
               const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
               const nodes = Array.from(doc.querySelectorAll('item, entry')).slice(0, 15);
               if (nodes.length > 0) {
@@ -2836,6 +2888,36 @@
       return text;
     }
 
+    async function translateBatchViaGoogle(texts) {
+      if (!Array.isArray(texts) || texts.length === 0) return;
+      const CHUNK = 10;
+      for (let i = 0; i < texts.length; i += CHUNK) {
+        const slice = texts.slice(i, i + CHUNK).map(s => String(s || '').replace(/\n+/g, ' ').trim());
+        const joined = slice.join('\n');
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const tid = ctrl ? setTimeout(() => ctrl.abort(), 5500) : null;
+          const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-TW&dt=t&q=' + encodeURIComponent(joined);
+          const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+          if (tid) clearTimeout(tid);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && Array.isArray(data[0])) {
+              const full = data[0].map(seg => (seg && seg[0]) ? seg[0] : '').join('');
+              const lines = full.trim().split('\n');
+              if (lines.length === slice.length) {
+                slice.forEach((orig, idx) => {
+                  const tr = (lines[idx] || '').trim();
+                  if (tr && !needsTranslation(tr)) trCache[orig] = tr;
+                });
+              }
+            }
+          }
+        } catch (e) {}
+        if (i + CHUNK < texts.length) await new Promise(r => setTimeout(r, 150));
+      }
+    }
+
     async function translateEditionEntries(ed) {
       if (!ed) return ed;
       const targets = [];
@@ -2843,44 +2925,38 @@
         if (!item) return;
         if (needsTranslation(item.title)) targets.push({ obj: item, key: 'title' });
         if (needsTranslation(item.summary)) targets.push({ obj: item, key: 'summary' });
-        if (needsTranslation(item.point)) targets.push({ obj: item, key: 'point' });
-        if (needsTranslation(item.cause)) targets.push({ obj: item, key: 'cause' });
-        if (needsTranslation(item.impact)) targets.push({ obj: item, key: 'impact' });
-        if (Array.isArray(item.points)) {
-          item.points.forEach((p, idx) => {
-            if (needsTranslation(p)) targets.push({ obj: item.points, key: idx });
-          });
-        }
       };
+      // Prioritize foodTravel & headline & taiwan first so they never hit translation rate limits
+      (ed.foodTravel || []).forEach(collectEntry);
       if (ed.headline) collectEntry(ed.headline);
       (ed.taiwan || []).forEach(collectEntry);
       (ed.powers || []).forEach(p => (p.articles || p.items || []).forEach(collectEntry));
       (ed.others || []).forEach(collectEntry);
-      (ed.foodTravel || []).forEach(collectEntry);
-      (ed.radar || []).forEach(r => {
-        if (r && needsTranslation(r.text)) targets.push({ obj: r, key: 'text' });
-      });
 
       const uniqueTexts = [...new Set(targets.map(t => t.obj[t.key]))];
       const uncached = uniqueTexts.filter(t => !trCache[t]);
 
-      // Try batch Gemini translation first if user has API key
       if (uncached.length > 0) {
         await translateBatchWithGemini(uncached);
       }
 
-      // Translate any remaining uncached strings in fast batches of 8
-      const stillUncached = uncached.filter(t => !trCache[t]);
-      for (let i = 0; i < stillUncached.length; i += 8) {
-        const batch = stillUncached.slice(i, i + 8);
+      const afterGemini = uncached.filter(t => !trCache[t]);
+      if (afterGemini.length > 0) {
+        await translateBatchViaGoogle(afterGemini);
+      }
+
+      const stillUncached = afterGemini.filter(t => !trCache[t]);
+      for (let i = 0; i < stillUncached.length; i += 5) {
+        const batch = stillUncached.slice(i, i + 5);
         await Promise.allSettled(batch.map(t => translateSingleToZhTW(t)));
+        if (i + 5 < stillUncached.length) await new Promise(r => setTimeout(r, 200));
       }
 
       targets.forEach(t => {
         const orig = t.obj[t.key];
-        if (trCache[orig]) {
-          t.obj[t.key] = trCache[orig];
-        }
+        const cleanOrig = String(orig || '').replace(/\n+/g, ' ').trim();
+        if (trCache[orig]) t.obj[t.key] = trCache[orig];
+        else if (trCache[cleanOrig]) t.obj[t.key] = trCache[cleanOrig];
       });
 
       const sanitizeEntry = (it, isFt = false) => {
@@ -3089,11 +3165,6 @@
     async function fetchLiveNews(manual = false) {
       if (manual) showToast('正在連線抓取最新即時新聞...');
       const setRefreshingUI = (busy) => {
-        const ftBtn = document.getElementById('btn-refresh-ft');
-        if (ftBtn) {
-          ftBtn.disabled = busy;
-          ftBtn.textContent = busy ? '⏳ 抓取中...' : '🔄 重新抓取';
-        }
         const liveBtn = document.getElementById('btn-sync-live');
         if (liveBtn) {
           liveBtn.disabled = busy;
@@ -3111,8 +3182,10 @@
             const ftRaw = JSON.parse(localStorage.getItem(FT_CACHE_KEY) || 'null');
             if (ftRaw && ftRaw.month === currentMonthKey && Array.isArray(ftRaw.items) && ftRaw.items.length >= 16) {
               const hasTwTravel = ftRaw.items.some(x => x.category === 'travel' && x.region === 'taiwan');
+              const hasJpTravel = ftRaw.items.some(x => x.category === 'travel' && x.region === 'japan');
               const hasKrTravel = ftRaw.items.some(x => x.category === 'travel' && x.region === 'korea');
-              if (hasTwTravel && hasKrTravel) cachedFoodTravel = ftRaw.items;
+              const hasGlTravel = ftRaw.items.some(x => x.category === 'travel' && x.region === 'global');
+              if (hasTwTravel && hasJpTravel && hasKrTravel && hasGlTravel) cachedFoodTravel = ftRaw.items;
             }
           } catch (e) {}
         }
@@ -3175,7 +3248,7 @@
             fetchJson('https://content.guardianapis.com/search?api-key=test&page-size=20&order-by=newest&show-fields=trailText', 6500),
             fetchJson('https://api.spaceflightnewsapi.net/v4/articles/?limit=6', 6500),
             new Promise(r => setTimeout(r, 250)).then(() => fetchJson('https://content.guardianapis.com/search?api-key=test&section=food|travel&page-size=20&order-by=newest&show-fields=trailText', 6500)),
-            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(美食 OR 餐廳 OR 米其林 OR 拉麵 OR 小吃 OR 旅遊 OR 自由行 OR 景點 OR 溫泉 OR 台灣旅遊 OR 韓國旅遊 OR 日本旅遊) sourcelang:zho') + '&mode=artlist&maxrecords=60&format=json&timespan=14d', 6500)
+            fetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('(旅遊 OR 美食) sourcelang:zho') + '&mode=artlist&maxrecords=60&format=json&timespan=7d', 9000)
           ]);
           const gdeltEng = null, gdeltZh = null, gdeltTravelZh = null, gdeltFoodZh = null, gdeltTravelTwZh = null, gdeltTravelKrZh = null;
           if (gdeltFtCombined && Array.isArray(gdeltFtCombined.articles)) {
@@ -3390,12 +3463,26 @@
             const title = toTraditionalChinese(stripHtmlTags(it.title));
             const key = normalizeForCompare(title);
             if (!title || seenFT.has(key)) continue;
+            const shortKey = key.slice(0, 8);
+            const isNearDup = Array.from(seenFT).some(k => {
+              if (!k || k.length < 8 || key.length < 8) return false;
+              if (k.slice(0, 8) === shortKey) return true;
+              let shared = 0;
+              for (let i = 0; i < key.length - 2; i += 2) {
+                if (k.includes(key.slice(i, i + 3))) shared++;
+              }
+              return shared >= 4;
+            });
+            if (isNearDup) continue;
             seenFT.add(key);
-            let rawSum = stripHtmlTags(it.description || '').replace(/^(撰文|記者|文)[＝=：:\s]+[^\s]{2,8}\s*/, '').trim();
+            let rawFullSum = stripHtmlTags(it.description || '').replace(/^(撰文|記者|文)[＝=：:\s]+[^\s]{2,8}\s*/, '').trim();
+            let rawSum = rawFullSum;
             if (rawSum.length > 130) {
               rawSum = rawSum.slice(0, 128).replace(/[，、；：\s]+$/, '') + '…';
             }
+            const fullDetailSum = rawFullSum.length > 380 ? rawFullSum.slice(0, 380) + '…' : rawFullSum;
             const summary = (rawSum && !isDuplicateText(title, rawSum)) ? toTraditionalChinese(rawSum) : '';
+            const detailSum = (fullDetailSum && !isDuplicateText(title, fullDetailSum)) ? toTraditionalChinese(fullDetailSum) : summary;
             const reg = detectFtRegion(`${title} ${summary}`, it._source, it._feedSource);
             if ((byReg[reg.id] || []).length >= perRegionCap) continue;
             byReg[reg.id].push({
@@ -3408,7 +3495,7 @@
               pubLabel: it._pubLabel || '',
               title,
               summary,
-              point: summary ? `【${cat === 'food' ? '美食亮點' : '旅遊重點'}】${summary}` : `【${cat === 'food' ? '美食亮點' : '旅遊重點'}】${title}`,
+              point: detailSum ? `【${cat === 'food' ? '美食亮點' : '旅遊重點'}】${detailSum}` : `【${cat === 'food' ? '美食亮點' : '旅遊重點'}】${title}`,
               link: it.link,
               links: [{ label: toTraditionalChinese(it._source || '來源'), url: it.link }]
             });
@@ -3431,7 +3518,7 @@
           // Strictly classify ONLY genuine food & travel news (exclude politics/crime/weather/tech)
           const foodMatches = [];
           const travelMatches = [];
-          const FT_NOISE_RE = /火警|火災|車禍|墜落|逮捕|起訴|判決|通緝|命案|凶殺|搶劫|詐騙|酒駕|股價|財報|營收|法說會|選舉|政黨|總統|軍演|戰爭|關稅|制裁|核武|停火|逝世|病逝|食物中毒/;
+          const FT_NOISE_RE = /火警|火災|車禍|墜落|逮捕|起訴|判決|通緝|命案|凶殺|搶劫|詐騙|酒駕|股價|財報|營收|法說會|選舉|政黨|總統|軍演|戰爭|關稅|制裁|核武|停火|逝世|病逝|食物中毒|秘境之眼|央視網|停車費|停車場/;
         [...foodItemsRaw, ...travelItemsRaw].filter(it => !FT_NOISE_RE.test(`${it.title || ''} ${it.description || ''}`)).forEach(it => {
             const txt = `${it.title || ''} ${it.description || ''}`;
             if (/地震|颱風|豪雨|停班|車禍|命案|判決|羈押|起訴|選舉|罷免|立委|軍演|飛彈|關稅|台積電|央行|利率/.test(txt)) return;
@@ -3679,7 +3766,7 @@
 
         // Stage 1: Instant First Paint (~1-2s via Direct CORS APIs + first 6 core RSS feeds)
         const ftPriorityFeeds = (!cachedFoodTravel || state.filter === 'food_travel')
-          ? coreFeeds.filter(f => ['travel_tw', 'travel_kr', 'travel_jp', 'food_tw', 'food_kr', 'udn_travel'].includes(f.key)).slice(0, 4)
+          ? coreFeeds.filter(f => ['travel_tw', 'travel_jp', 'travel_kr', 'travel_global'].includes(f.key))
           : [];
         const firstCoreBatch = [...new Set([...ftPriorityFeeds, ...coreFeeds.slice(0, BATCH_SIZE)])].slice(0, 8);
         const [directRes, firstSettled] = await Promise.all([
@@ -3721,8 +3808,53 @@
       }
     }
 
+    async function loadCloudLatestJson() {
+      try {
+        const res = await fetch('./latest.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (!data || !data.editions || typeof data.editions !== 'object') return false;
+        let loadedCount = 0;
+        Object.keys(data.editions).forEach(k => {
+          const ed = data.editions[k];
+          if (ed && Array.isArray(ed.taiwan)) {
+            EDITIONS[k] = ed;
+            loadedCount++;
+          }
+        });
+        if (loadedCount > 0) {
+          const slot = getTodaySlotInfo();
+          if (data.latestKey && EDITIONS[data.latestKey]) {
+            state.dateKey = data.latestKey;
+          } else if (EDITIONS[slot.dateKey]) {
+            state.dateKey = slot.dateKey;
+          }
+          try { localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(EDITIONS)); } catch (e) {}
+          render();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
     function loadCachedLiveEditions() {
       try {
+        const todayKey = (typeof getTodaySlotInfo === 'function') ? getTodaySlotInfo().dateKey : '';
+        const oldKeys = [
+          'daily_news_live_editions_v33', 'daily_news_live_editions_v34', 'daily_news_live_editions_v35',
+          'daily_news_live_editions_v36', 'daily_news_live_editions_v37', 'daily_news_live_editions_v38',
+          'daily_news_live_editions_v39', 'daily_news_live_editions_v40'
+        ];
+        oldKeys.forEach(ok => {
+          try {
+            const oldData = JSON.parse(localStorage.getItem(ok) || '{}');
+            Object.keys(oldData).forEach(k => {
+              if (k !== todayKey && oldData[k] && oldData[k].taiwan && !EDITIONS[k]) {
+                EDITIONS[k] = oldData[k];
+              }
+            });
+          } catch (e) {}
+        });
         const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || '{}');
         Object.keys(cached).forEach(k => {
           if (cached[k] && cached[k].taiwan) {
@@ -3787,9 +3919,22 @@
       render();
       // Auto-fetch latest news in background if cache is missing or older than 15 mins
       const isCacheFresh = existingToday && existingToday.isLive && existingToday.fetchedAt && (Date.now() - existingToday.fetchedAt < 15 * 60 * 1000);
-      if (!isCacheFresh) {
-        fetchLiveNews(false);
-      }
+      (async () => {
+        const hasCloud = await loadCloudLatestJson();
+        if (!hasCloud && !isCacheFresh) {
+          fetchLiveNews(false);
+        }
+      })();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        const curSlot = getTodaySlotInfo();
+        const curEd = EDITIONS[curSlot.dateKey];
+        const stale = !curEd || !curEd.fetchedAt || (Date.now() - curEd.fetchedAt >= 15 * 60 * 1000);
+        if (stale) {
+          loadCloudLatestJson().then(ok => { if (!ok) fetchLiveNews(false); });
+        }
+      });
 
       document.getElementById('filter-nav').addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-pill');
@@ -3828,15 +3973,17 @@
         });
       }
 
-      const refreshFtBtn = document.getElementById('btn-refresh-ft');
-      if (refreshFtBtn) {
-        refreshFtBtn.addEventListener('click', () => {
-          try { localStorage.removeItem(FT_CACHE_KEY); } catch (e) {}
-          fetchLiveNews(true);
-        });
-      }
-
       document.addEventListener('click', (e) => {
+        const moreBtn = e.target.closest('#btn-toggle-more-points');
+        if (moreBtn) {
+          const moreEl = document.getElementById('detail-more-points');
+          if (moreEl) {
+            const isHidden = moreEl.classList.contains('hidden');
+            moreEl.classList.toggle('hidden', !isHidden);
+            moreBtn.textContent = isHidden ? '收合重點 ▴' : '展開看完整重點 ▾';
+          }
+          return;
+        }
         const bmBtn = e.target.closest('[data-toggle-bookmark]');
         if (!bmBtn) return;
         e.preventDefault();
