@@ -9,6 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="每日新聞" />
   <meta name="application-name" content="每日新聞" />
   <meta name="theme-color" content="#0b0b0c" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <link rel="preconnect" href="https://api.gdeltproject.org" crossorigin />
   <link rel="preconnect" href="https://content.guardianapis.com" crossorigin />
   <link rel="preconnect" href="https://api.rss2json.com" crossorigin />
@@ -512,6 +515,25 @@
           </div>
           <span id="connect-btn-label" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#18181b] text-[#a1a1aa] shrink-0">未連結</span>
         </button>
+
+        <!-- Collapsible 3-step Gemini API Key guide -->
+        <details class="rounded-2xl bg-[#1f1f23] border border-white/10 overflow-hidden group">
+          <summary class="px-4 py-2.5 text-xs font-bold text-[#a1a1aa] hover:text-[#f4f4f5] cursor-pointer flex items-center justify-between select-none list-none">
+            <span>📖 第一次用？點我看 3 步免費連結 Gemini</span>
+            <span class="text-[#71717a] transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 space-y-2 text-xs text-[#d4d4d8] leading-relaxed border-t border-white/5">
+            <ol class="list-decimal pl-4 space-y-1.5">
+              <li>點下方按鈕開啟 <strong>Google AI Studio</strong>，用 Google 帳號登入（個人看新聞用免費額度就非常夠）。</li>
+              <li>點選 <strong>「Create API key」</strong>（建立金鑰），把產生出來那串 <code>AIza...</code> 開頭的文字複製起來。</li>
+              <li>回到這裡點上面的 <strong>「🔑 連結 Gemini」</strong>，把金鑰貼進去儲存就完成了！</li>
+            </ol>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#e05a47] hover:bg-[#d14d3a] text-white text-xs font-bold transition active:scale-95">
+              前往 Google AI Studio 免費取得金鑰 ↗
+            </a>
+            <p class="text-[11px] text-[#71717a]">🔒 你的金鑰只會保存在自己手機瀏覽器裡，不會上傳給任何人，也不會被其他人看到。</p>
+          </div>
+        </details>
 
         <!-- Calendar / Date -->
         <button id="btn-open-calendar" type="button" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-[#27272a] hover:bg-[#323236] transition text-left">
@@ -1565,6 +1587,8 @@
           const lastComma = s.lastIndexOf('，');
           if (lastComma >= Math.floor(s.length * 0.6)) {
             s = s.slice(0, lastComma) + '。';
+          } else {
+            s = s.replace(/[，、；：\s]+$/, '') + '…';
           }
         }
       }
@@ -1671,11 +1695,25 @@
       document.getElementById('btn-cal-label').textContent = ed.shortDate;
       document.getElementById('strip-date-text').textContent = ed.dateLabel;
       let pillTxt = ed.edition;
-      if (ed.fetchedAt) {
-        const dt = new Date(ed.fetchedAt);
-        pillTxt += ` · 更新 ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+      const curSlotNow = getTodaySlotInfo();
+      const isUpToDate = !!(ed.isLive && ed.dateKey === curSlotNow.dateKey && ed.fetchedAt);
+      if (isUpToDate) {
+        pillTxt += ' · 已更新';
       }
       document.getElementById('strip-edition-pill').textContent = pillTxt;
+
+      const syncBtnEl = document.getElementById('btn-sync-live');
+      if (syncBtnEl && !syncBtnEl.dataset.busy) {
+        if (isUpToDate) {
+          syncBtnEl.disabled = true;
+          syncBtnEl.textContent = '✓ 已是最新';
+          syncBtnEl.classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          syncBtnEl.disabled = false;
+          syncBtnEl.textContent = '🔄 更新';
+          syncBtnEl.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+      }
 
       document.getElementById('headline-title').textContent = ed.headline ? ed.headline.title : '';
       document.getElementById('headline-summary').textContent = ed.headline ? ed.headline.summary : '';
@@ -3167,8 +3205,10 @@
       const setRefreshingUI = (busy) => {
         const liveBtn = document.getElementById('btn-sync-live');
         if (liveBtn) {
+          liveBtn.dataset.busy = busy ? '1' : '';
           liveBtn.disabled = busy;
           liveBtn.textContent = busy ? '⏳ 更新中...' : '🔄 更新';
+          if (busy) liveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         }
       };
       setRefreshingUI(true);

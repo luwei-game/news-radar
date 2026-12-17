@@ -27,16 +27,13 @@ FEEDS = [
     {"key": "pts", "source": "公視新聞網", "kind": "tw", "url": "https://news.pts.org.tw/xml/newsfeed.xml"},
     {"key": "cna_pol", "source": "中央社", "kind": "tw", "url": "https://feeds.feedburner.com/rsscna/politics"},
     {"key": "cna_fin", "source": "中央社財經", "kind": "tw", "url": "https://feeds.feedburner.com/rsscna/finance"},
-    {"key": "cna_life", "source": "中央社生活", "kind": "tw", "url": "https://feeds.feedburner.com/rsscna/life"},
     {"key": "technews", "source": "科技新報", "kind": "tw", "url": "https://technews.tw/feed/"},
-    {"key": "storm_tw", "source": "風傳媒", "kind": "tw", "url": "https://www.storm.mg/feeds"},
     {"key": "tnl_tw", "source": "關鍵評論網", "kind": "tw", "url": "https://feeds.feedburner.com/TheNewsLens"},
     # 國際中文權威媒體
     {"key": "bbc_trad", "source": "BBC 中文", "kind": "intl", "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml"},
     {"key": "nyt_zh", "source": "紐約時報", "kind": "intl", "url": "https://cn.nytimes.com/rss/zh-hant.xml"},
     {"key": "rfi_zh", "source": "法廣 RFI 中文", "kind": "intl", "url": "https://www.rfi.fr/tw/rss"},
     {"key": "dw_zh", "source": "德國之聲", "kind": "intl", "url": "https://news.google.com/rss/search?q=site:dw.com+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
-    {"key": "udn_global", "source": "轉角國際", "kind": "intl", "url": "https://global.udn.com/rss/news/1020/8662"},
     {"key": "cna_intl", "source": "中央社國際", "kind": "intl", "url": "https://feeds.feedburner.com/rsscna/intworld"},
     {"key": "zaobao_zh", "source": "聯合早報", "kind": "intl", "url": "https://news.google.com/rss/search?q=site:zaobao.com.sg+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
     # 美食（台灣 / 日本 / 韓國 / 歐美東南亞）
@@ -47,7 +44,6 @@ FEEDS = [
     {"key": "food_global", "source": "世界美食", "kind": "food", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("曼谷美食 OR 泰國美食 OR 巴黎美食 OR 紐約美食 OR 世界最佳餐廳 when:30d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
     # 旅遊（台灣 / 日本 / 韓國 / 歐美東南亞）
     {"key": "udn_travel", "source": "聯合報旅遊", "kind": "travel", "url": "https://udn.com/rssfeed/news/2/6645?ch=news"},
-    {"key": "ettoday_travel", "source": "ETtoday旅遊雲", "kind": "travel", "url": "https://www.ettoday.net/rss/feed/24.xml"},
     {"key": "travel_tw", "source": "台灣旅遊", "kind": "travel", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("台灣旅遊 OR 國旅 OR 自由行 OR 溫泉 OR 住宿 OR 景點 when:30d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
     {"key": "travel_jp", "source": "日本旅遊", "kind": "travel", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("日本旅遊 OR 東京 OR 大阪 OR 京都 OR 北海道 OR 沖繩 旅遊 when:30d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
     {"key": "travel_kr", "source": "韓國旅遊", "kind": "travel", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("韓國旅遊 OR 首爾 OR 釜山 OR 濟州島 旅遊 when:30d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
