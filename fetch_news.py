@@ -16,6 +16,7 @@ import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Asia/Taipei")
@@ -36,6 +37,46 @@ FEEDS = [
     {"key": "dw_zh", "source": "德國之聲", "kind": "intl", "url": "https://news.google.com/rss/search?q=site:dw.com+when:72h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
     {"key": "cna_intl", "source": "中央社國際", "kind": "intl", "url": "https://feeds.feedburner.com/rsscna/intworld"},
     {"key": "zaobao_zh", "source": "聯合早報", "kind": "intl", "url": "https://news.google.com/rss/search?q=site:zaobao.com.sg+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "nhk_zh", "source": "NHK", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("NHK OR site:nhk.or.jp/nhkworld/zt when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    # 台灣與深度中文媒體（補齊全部指定來源）
+    {"key": "focustw", "source": "Focus Taiwan", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:focustaiwan.tw when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "taiwanplus", "source": "TaiwanPlus", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:taiwanplus.com OR TaiwanPlus when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "taipeitimes", "source": "Taipei Times", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:taipeitimes.com when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "reporter", "source": "報導者", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:twreporter.org when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "cw", "source": "天下雜誌", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:cw.com.tw when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "bw", "source": "商業周刊", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:businessweekly.com.tw when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "bnext", "source": "數位時代", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:bnext.com.tw when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "udn_global", "source": "轉角國際", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:global.udn.com when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "initium", "source": "端傳媒", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:theinitium.com when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "aseanplus_zh", "source": "南洋誌", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:aseanplus.tw OR 南洋誌 when:14d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "dq_zh", "source": "地球圖輯隊", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:dq.yam.com when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "mindi_zh", "source": "敏迪選讀", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:mindiworldnews.com OR 敏迪選讀 when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    # 國際與財經科技權威（繁體中文索引查詢）
+    {"key": "reuters_zh", "source": "路透社 Reuters", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("路透社 OR Reuters when:48h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "afp_zh", "source": "法新社 AFP", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("法新社 OR AFP when:48h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "ap_zh", "source": "美聯社 AP", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("美聯社 OR AP News when:48h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "bloomberg_zh", "source": "彭博 Bloomberg", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("彭博 OR Bloomberg when:48h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "ft_zh", "source": "金融時報 FT", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("金融時報 OR Financial Times when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "wsj_zh", "source": "華爾街日報 WSJ", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("華爾街日報 OR WSJ when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "economist_zh", "source": "經濟學人", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("經濟學人 OR The Economist when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "cnbc_zh", "source": "CNBC", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("CNBC when:48h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "mit_zh", "source": "MIT Technology Review", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("MIT Technology Review OR 麻省理工科技評論 when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "wired_zh", "source": "Wired", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("Wired 科技 when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "scinews_zh", "source": "Science News", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("Science News 科學 when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "guardian_zh", "source": "英國衛報", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("英國衛報 OR 衛報 The Guardian when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "aljazeera_zh", "source": "半島電視台", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("半島電視台 OR Al Jazeera when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "nikkei_zh", "source": "日經亞洲", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("日經亞洲 OR 日經新聞 when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "asahi_zh", "source": "朝日新聞", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("朝日新聞 when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "yomiuri_zh", "source": "讀賣新聞", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("讀賣新聞 when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "npr_zh", "source": "NPR", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("NPR 美國公共廣播 when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "conv_zh", "source": "The Conversation", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("The Conversation 報導 when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "france24_zh", "source": "France 24", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("法蘭西24 OR France 24 when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "euronews_zh", "source": "Euronews", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("歐洲新聞台 OR Euronews when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "channelnewsasia_zh", "source": "CNA 亞洲新聞台", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("亞洲新聞台 OR CNA 新加坡 when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "scmp_zh", "source": "南華早報 SCMP", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("南華早報 OR SCMP when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "foreignaffairs_zh", "source": "外交事務", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("外交事務 OR Foreign Affairs when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "diplomat_zh", "source": "外交家", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("外交家雜誌 OR The Diplomat when:7d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    {"key": "cnn_intl", "source": "CNN", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("CNN 報導 when:48h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
     # 美食（台灣 / 日本 / 韓國 / 歐美東南亞）
     {"key": "foodnext_tw", "source": "食力 foodNEXT", "kind": "food", "url": "https://www.foodnext.net/rss"},
     {"key": "food_tw", "source": "台灣美食", "kind": "food", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("台灣美食 OR 米其林 OR 必比登 OR 夜市美食 when:30d") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
@@ -104,7 +145,7 @@ def parse_pub_time(pub_str: str):
 def fetch_feed(feed: dict) -> list:
     req = urllib.request.Request(feed["url"], headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with urllib.request.urlopen(req, timeout=6) as resp:
             xml_bytes = resp.read()
     except Exception as e:
         print(f"[WARN] Failed {feed['key']}: {e}")
@@ -240,8 +281,13 @@ def send_ntfy(topic: str, title: str, message: str):
 
 def main():
     all_items = []
-    for f in FEEDS:
-        all_items.extend(fetch_feed(f))
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        futures = [pool.submit(fetch_feed, f) for f in FEEDS]
+        for fut in as_completed(futures):
+            try:
+                all_items.extend(fut.result())
+            except Exception:
+                pass
     all_items.sort(key=lambda x: x["ts"], reverse=True)
     print(f"[INFO] Total fetched Chinese items: {len(all_items)}")
 
@@ -250,19 +296,35 @@ def main():
     intl_raw = [x for x in all_items if x["kind"] == "intl"]
     ft_raw = [x for x in all_items if x["kind"] in ("food", "travel") and not FT_NOISE_RE.search(f"{x['title']} {x['desc']}")]
 
-    # Taiwan
-    seen_tw = set()
-    taiwan = []
-    for it in tw_raw:
-        k = normalize_key(it["title"])
-        if is_near_dup(k, seen_tw):
-            continue
-        seen_tw.add(k)
-        taiwan.append(build_entry(it, f"tw-cloud-{len(taiwan)+1}"))
-        if len(taiwan) >= 7:
-            break
+    def pick_diverse(candidates, limit, blocked_keys=None, max_per_source=1):
+        # Pass 1: newest-first while capping each source to max_per_source
+        # Pass 2: relax cap if still below limit so sections never look empty
+        seen_k = set(blocked_keys or ())
+        src_counts = {}
+        picked = []
+        for cap in (max_per_source, max_per_source + 1, 999):
+            for it in candidates:
+                if len(picked) >= limit:
+                    break
+                k = normalize_key(it["title"])
+                if is_near_dup(k, seen_k):
+                    continue
+                src_name = re.sub(r"(財經|國際)$", "", (it.get("source") or "").strip())
+                if src_counts.get(src_name, 0) >= cap:
+                    continue
+                seen_k.add(k)
+                src_counts[src_name] = src_counts.get(src_name, 0) + 1
+                picked.append(it)
+            if len(picked) >= limit:
+                break
+        picked.sort(key=lambda x: x["ts"], reverse=True)
+        return picked
 
-    # Major Powers
+    # Taiwan (diverse sources, then sorted strictly newest -> oldest)
+    taiwan_items = pick_diverse(tw_raw, 7, max_per_source=1)
+    taiwan = [build_entry(it, f"tw-cloud-{idx+1}") for idx, it in enumerate(taiwan_items)]
+
+    # Major Powers (diverse sources per country, preferring authoritative intl outlets)
     power_defs = [
         ("us", "美國", "🇺🇸", "bg-blue-50 border-b border-blue-100", r"美國|川普|白宮|華府|聯準會|美股|輝達|NVIDIA|矽谷"),
         ("cn", "中國", "🇨🇳", "bg-red-50 border-b border-red-100", r"中國|北京|習近平|中共|人民幣|香港|上海"),
@@ -274,32 +336,16 @@ def main():
     used_power = set()
     for pid, name, flag, header_bg, pat in power_defs:
         rx = re.compile(pat)
-        seen_p = set()
-        arts = []
-        for it in intl_raw:
-            if not rx.search(f"{it['title']} {it['desc']}"):
-                continue
-            k = normalize_key(it["title"])
-            if is_near_dup(k, seen_p):
-                continue
-            seen_p.add(k)
-            used_power.add(k)
-            arts.append(build_entry(it, f"pw-{pid}-{len(arts)+1}"))
-            if len(arts) >= 5:
-                break
+        matched = [it for it in intl_raw if rx.search(f"{it['title']} {it['desc']}")]
+        picked_p = pick_diverse(matched, 5, max_per_source=1)
+        for it in picked_p:
+            used_power.add(normalize_key(it["title"]))
+        arts = [build_entry(it, f"pw-{pid}-{idx+1}") for idx, it in enumerate(picked_p)]
         powers.append({"id": pid, "name": name, "flag": flag, "headerBg": header_bg, "articles": arts})
 
-    # Others
-    seen_oth = set(used_power)
-    others = []
-    for it in intl_raw:
-        k = normalize_key(it["title"])
-        if is_near_dup(k, seen_oth):
-            continue
-        seen_oth.add(k)
-        others.append(build_entry(it, f"oth-cloud-{len(others)+1}", {"flag": "🌍", "region": "國際"}))
-        if len(others) >= 10:
-            break
+    # Others (diverse international sources, newest -> oldest)
+    picked_oth = pick_diverse(intl_raw, 10, blocked_keys=used_power, max_per_source=1)
+    others = [build_entry(it, f"oth-cloud-{idx+1}", {"flag": "🌍", "region": "國際"}) for idx, it in enumerate(picked_oth)]
 
     # Food & Travel (all 4 regions guaranteed balanced)
     seen_ft = set()
