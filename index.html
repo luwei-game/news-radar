@@ -3835,7 +3835,7 @@
           if (r.status === 'fulfilled' && Array.isArray(r.value)) allItems.push(...r.value);
         });
         let stage1Rendered = false;
-        if (allItems.length > 0) {
+        if (!manual && allItems.length > 0) {
           stage1Rendered = await buildAndPublishSnapshot(false);
         }
 
