@@ -38,6 +38,16 @@ FEEDS = [
     {"key": "cna_intl", "source": "中央社國際", "kind": "intl", "url": "https://feeds.feedburner.com/rsscna/intworld"},
     {"key": "zaobao_zh", "source": "聯合早報", "kind": "intl", "url": "https://news.google.com/rss/search?q=site:zaobao.com.sg+when:48h&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
     {"key": "nhk_zh", "source": "NHK", "kind": "intl", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("NHK OR site:nhk.or.jp/nhkworld/zt when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+    # 國際權威媒體官方直連 RSS（抓回英文／日文後於雲端自動翻成繁體中文）
+    {"key": "bbc_world", "source": "BBC News", "kind": "intl", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
+    {"key": "guardian_world", "source": "英國衛報", "kind": "intl", "url": "https://www.theguardian.com/world/rss"},
+    {"key": "aljazeera_rss", "source": "半島電視台", "kind": "intl", "url": "https://www.aljazeera.com/xml/rss/all.xml"},
+    {"key": "npr_world", "source": "NPR", "kind": "intl", "url": "https://feeds.npr.org/1004/rss.xml"},
+    {"key": "france24_rss", "source": "France 24", "kind": "intl", "url": "https://www.france24.com/en/rss"},
+    {"key": "cnbc_world", "source": "CNBC", "kind": "intl", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"},
+    {"key": "cna_asia_rss", "source": "CNA 亞洲新聞台", "kind": "intl", "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"},
+    {"key": "scmp_world", "source": "南華早報 SCMP", "kind": "intl", "url": "https://www.scmp.com/rss/91/feed"},
+    {"key": "nhk_rss", "source": "NHK", "kind": "intl", "url": "https://www3.nhk.or.jp/rss/news/cat0.xml"},
     # 台灣與深度中文媒體（補齊全部指定來源）
     {"key": "focustw", "source": "Focus Taiwan", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:focustaiwan.tw when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
     {"key": "taiwanplus", "source": "TaiwanPlus", "kind": "tw", "url": "https://news.google.com/rss/search?q=" + urllib.parse.quote("site:taiwanplus.com OR TaiwanPlus when:72h") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
@@ -194,8 +204,7 @@ def fetch_feed(feed: dict) -> list:
             # Clean redundant suffix like ' - 中央社 CNA' -> '中央社'
             real_src = re.sub(r"\s*(電子報|新聞雲|新聞網|財經網)$", "", real_src).strip() or feed["source"]
 
-            if needs_translation(title):
-                continue
+            # Keep English/Japanese global articles — translated in cloud after selection
 
             ts, pub_label = parse_pub_time(pub_raw)
             items.append({
@@ -225,7 +234,7 @@ def detect_ft_region(txt: str, src: str, feed_src: str):
     return "global", "🌍 歐美東南亞"
 
 def build_entry(it: dict, entry_id: str, extra: dict = None) -> dict:
-    raw_desc = "" if needs_translation(it["desc"]) else it["desc"]
+    raw_desc = it["desc"] or ""
     short_sum = raw_desc[:128].rstrip("，、；： ") + "…" if len(raw_desc) > 130 else raw_desc
     full_point = clean_truncated(raw_desc[:420]) if raw_desc and raw_desc != it["title"] else f"此則為「{it['source']}」即時報導，可點「閱讀原文」看完整內容。"
     obj = {
@@ -302,6 +311,45 @@ def send_ntfy(topic: str, title: str, message: str):
     except Exception as e:
         print(f"[WARN] ntfy push failed: {e}")
 
+def _google_translate_batch(texts: list) -> list:
+    if not texts:
+        return texts
+    joined = "\n".join(t.replace("\n", " ").strip() for t in texts)
+    url = (
+        "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-TW&dt=t&q="
+        + urllib.parse.quote(joined)
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        translated = "".join(seg[0] for seg in (data[0] or []) if seg and seg[0])
+        parts = translated.split("\n")
+        if len(parts) == len(texts):
+            return [p.strip() or orig for p, orig in zip(parts, texts)]
+    except Exception as e:
+        print(f"[WARN] Translation batch skipped: {e}")
+    return texts
+
+def translate_entries_to_zh_tw(entries: list):
+    targets = []
+    for entry in entries:
+        if not entry:
+            continue
+        for field in ("title", "summary", "point"):
+            val = str(entry.get(field) or "").strip()
+            if val and needs_translation(val):
+                targets.append((entry, field, val))
+    if not targets:
+        return
+    print(f"[INFO] Translating {len(targets)} foreign fields to zh-TW...")
+    batch_size = 10
+    for i in range(0, len(targets), batch_size):
+        chunk = targets[i : i + batch_size]
+        translated = _google_translate_batch([x[2] for x in chunk])
+        for (entry, field, _), zh in zip(chunk, translated):
+            entry[field] = zh
+
 def main():
     all_items = []
     with ThreadPoolExecutor(max_workers=16) as pool:
@@ -312,7 +360,7 @@ def main():
             except Exception:
                 pass
     all_items.sort(key=lambda x: x["ts"], reverse=True)
-    print(f"[INFO] Total fetched Chinese items: {len(all_items)}")
+    print(f"[INFO] Total fetched items (ZH + Global official RSS): {len(all_items)}")
 
     slot = get_slot_info()
     tw_raw = [x for x in all_items if x["kind"] == "tw"]
@@ -374,15 +422,15 @@ def main():
 
     # Major Powers (strictly no duplicate event across US/CN/RU/JP/KR!)
     power_defs = [
-        ("us", "美國", "🇺🇸", "bg-blue-50 border-b border-blue-100", r"美國|川普|白宮|華府|聯準會|美股|輝達|NVIDIA|矽谷"),
-        ("cn", "中國", "🇨🇳", "bg-red-50 border-b border-red-100", r"中國|北京|習近平|中共|人民幣|香港|上海"),
-        ("ru", "俄羅斯", "🇷🇺", "bg-indigo-50 border-b border-indigo-100", r"俄羅斯|俄國|普京|莫斯科|烏克蘭|俄烏"),
-        ("jp", "日本", "🇯🇵", "bg-pink-50 border-b border-pink-100", r"日本|東京|日圓|日銀|首相|石破|高市"),
-        ("kr", "韓國", "🇰🇷", "bg-violet-50 border-b border-violet-100", r"韓國|南韓|首爾|三星|SK海力士|韓元|朝鮮|北韓"),
+        ("us", "美國", "🇺🇸", "bg-blue-50 border-b border-blue-100", r"美國|川普|白宮|華府|聯準會|美股|輝達|NVIDIA|矽谷|\b(U\.?S\.?|United States|Trump|White House|Washington|Fed|Wall Street|Pentagon)\b"),
+        ("cn", "中國", "🇨🇳", "bg-red-50 border-b border-red-100", r"中國|北京|習近平|中共|人民幣|香港|上海|\b(China|Chinese|Beijing|Xi Jinping|Hong Kong|Shanghai)\b"),
+        ("ru", "俄羅斯", "🇷🇺", "bg-indigo-50 border-b border-indigo-100", r"俄羅斯|俄國|普京|普丁|莫斯科|烏克蘭|俄烏|\b(Russia|Russian|Putin|Moscow|Kremlin|Ukraine|Ukrainian)\b"),
+        ("jp", "日本", "🇯🇵", "bg-pink-50 border-b border-pink-100", r"日本|東京|日圓|日銀|首相|石破|高市|日經|朝日|讀賣|\b(Japan|Japanese|Tokyo|Yen|BOJ|NHK)\b"),
+        ("kr", "韓國", "🇰🇷", "bg-violet-50 border-b border-violet-100", r"韓國|南韓|首爾|三星|SK海力士|韓元|朝鮮|北韓|\b(Korea|Korean|Seoul|Samsung|Pyongyang)\b"),
     ]
     powers = []
     for pid, name, flag, header_bg, pat in power_defs:
-        rx = re.compile(pat)
+        rx = re.compile(pat, re.I)
         matched = [it for it in intl_raw if rx.search(f"{it['title']} {it['desc']}")]
         picked_p = pick_diverse(matched, 5, blocked_keys=used_global_keys, blocked_urls=used_global_urls, max_per_source=1)
         for it in picked_p:
@@ -422,6 +470,12 @@ def main():
             for rid in ("taiwan", "japan", "korea", "global"):
                 if i < len(by_reg[rid]):
                     food_travel.append(by_reg[rid][i])
+
+    # Translate selected foreign global articles to Traditional Chinese in the cloud
+    selected_for_tr = taiwan + others + food_travel
+    for p in powers:
+        selected_for_tr.extend(p.get("articles", []))
+    translate_entries_to_zh_tw(selected_for_tr)
 
     headline = dict(others[0] if others else (taiwan[0] if taiwan else {}), id="main")
     edition_obj = {
