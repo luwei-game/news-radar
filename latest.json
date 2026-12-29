@@ -1,7 +1,1779 @@
 {
-  "updatedAt": 1798475794921,
-  "latestKey": "2026-12-29",
+  "updatedAt": 1798522820117,
+  "latestKey": "2026-12-29-pm",
   "editions": {
+    "2026-12-29-pm": {
+      "dateKey": "2026-12-29-pm",
+      "shortDate": "12/29",
+      "dateLabel": "2026年12月29日 週二",
+      "edition": "12:00 午報",
+      "slotTag": "PM",
+      "fetchedAt": 1798522820117,
+      "isLive": true,
+      "headline": {
+        "id": "main",
+        "tag": "自由時報",
+        "source": "自由時報",
+        "pubLabel": "12/29 13:37",
+        "_ts": 1798522624000,
+        "title": "韓股經歷前所未見起伏 彭博：成AI警世故事",
+        "summary": "韓股經歷前所未見起伏 彭博：成AI警世故事 自由時報",
+        "point": "韓股經歷前所未見起伏 彭博：成AI警世故事 自由時報",
+        "cause": "本則為 自由時報 即時報導，可點下方「閱讀原文」查看完整背景。",
+        "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBwZVhsdThKQW03RFNpWVlST0xicFZkY0RsR195QUlHV2VUNEl1eUtKWkFDRzFKTzBiRVc4SWYzSWMxczVxLVFETDVfcXdmZXZuckE3RFZEYXg?oc=5",
+        "links": [
+          {
+            "label": "自由時報",
+            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBwZVhsdThKQW03RFNpWVlST0xicFZkY0RsR195QUlHV2VUNEl1eUtKWkFDRzFKTzBiRVc4SWYzSWMxczVxLVFETDVfcXdmZXZuckE3RFZEYXg?oc=5"
+          }
+        ],
+        "flag": "🌍",
+        "region": "國際"
+      },
+      "takeaway": "由雲端自動更新 2026年12月29日 週二 12:00 午報（台灣 7 則、國際 10 則、美食旅遊 38 則），點任一卡片可看重點與原文。",
+      "taiwan": [
+        {
+          "id": "tw-cloud-1",
+          "tag": "科技新報",
+          "source": "科技新報",
+          "pubLabel": "12/29 13:13",
+          "_ts": 1798521202000,
+          "title": "重力可能「推」而非「拉」，新思想理論：量子疊加態或讓重力展現意外行為",
+          "summary": "人類對重力最根深蒂固的直覺，就是物體之間隔空互相拉扯的無形拉力，物體質量愈大，拉力愈強，但最近一項新思想理論提 […]",
+          "point": "人類對重力最根深蒂固的直覺，就是物體之間隔空互相拉扯的無形拉力，物體質量愈大，拉力愈強。",
+          "cause": "本則為 科技新報 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://technews.tw/2026/12/29/quantum-gravity-quantum-superposition/",
+          "links": [
+            {
+              "label": "科技新報",
+              "url": "https://technews.tw/2026/12/29/quantum-gravity-quantum-superposition/"
+            }
+          ]
+        },
+        {
+          "id": "tw-cloud-2",
+          "tag": "天下雜誌",
+          "source": "天下雜誌",
+          "pubLabel": "12/29 12:56",
+          "_ts": 1798520179000,
+          "title": "2027新制有哪些？普發一萬、最低工資、勞保費率、產假、住院自付上限調整與影響一次看",
+          "summary": "2027新制有哪些？普發一萬、最低工資、勞保費率、產假、住院自付上限調整與影響一次看 天下雜誌",
+          "point": "2027新制有哪些？普發一萬、最低工資、勞保費率、產假、住院自付上限調整與影響一次看 天下雜誌",
+          "cause": "本則為 天下雜誌 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9kYzJIbmJfbENsNm9FVHpDRE1sUG5INmY2QjU0U1VVZkdyeWlZLUhpUGF5ajJGeVd4Q0RjTUNCNEJ0MExfcUFuUHRRWWNZdw?oc=5",
+          "links": [
+            {
+              "label": "天下雜誌",
+              "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9kYzJIbmJfbENsNm9FVHpDRE1sUG5INmY2QjU0U1VVZkdyeWlZLUhpUGF5ajJGeVd4Q0RjTUNCNEJ0MExfcUFuUHRRWWNZdw?oc=5"
+            }
+          ]
+        },
+        {
+          "id": "tw-cloud-3",
+          "tag": "中央社財經",
+          "source": "中央社財經",
+          "pubLabel": "12/29 12:32",
+          "_ts": 1798518773000,
+          "title": "綠界推行動POS機助商家轉型 擴大實體金流布局",
+          "summary": "（中央社記者吳家豪台北29日電）看準實體零售與餐飲市場數位轉型趨勢，第三方支付業者綠界科技*今天宣布推出「All in+ 行動POS刷卡機」，將線上金流服務延伸至實體門市，整合多元收款、電子發票與自動對帳功能，搶攻2027年實體支付商機。",
+          "point": "（中央社記者吳家豪台北29日電）看準實體零售與餐飲市場數位轉型趨勢，第三方支付業者綠界科技*今天宣布推出「All in+ 行動POS刷卡機」，將線上金流服務延伸至實體門市，整合多元收款、電子發票與自動對帳功能，搶攻2027年實體支付商機。",
+          "cause": "本則為 中央社財經 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://www.cna.com.tw/news/afe/202612290096.aspx",
+          "links": [
+            {
+              "label": "中央社財經",
+              "url": "https://www.cna.com.tw/news/afe/202612290096.aspx"
+            }
+          ]
+        },
+        {
+          "id": "tw-cloud-4",
+          "tag": "報導者The Reporter",
+          "source": "報導者The Reporter",
+          "pubLabel": "12/29 12:23",
+          "_ts": 1798518229000,
+          "title": "【Podcast】為何與矮靈有約？一場攸關族群存滅、延續文化命脈的重要祭儀，走進賽夏族十年大祭現場",
+          "summary": "【Podcast】為何與矮靈有約？一場攸關族群存滅、延續文化命脈的重要祭儀，走進賽夏族十年大祭現場 報導者The Reporter",
+          "point": "【Podcast】為何與矮靈有約？一場攸關族群存滅、延續文化命脈的重要祭儀，走進賽夏族十年大祭現場 報導者The Reporter",
+          "cause": "本則為 報導者The Reporter 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBrQTloMDY1NXRqaDFJc0JUUVc4TU1hLVgzZE5QOVZWbW0yb1Q1d3A3OWc1TDQ0NkdFQy0xMjQ3WmtaMTg0S3dEU245MXlqUGRuakxXRExjWnhaQUk?oc=5",
+          "links": [
+            {
+              "label": "報導者The Reporter",
+              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBrQTloMDY1NXRqaDFJc0JUUVc4TU1hLVgzZE5QOVZWbW0yb1Q1d3A3OWc1TDQ0NkdFQy0xMjQ3WmtaMTg0S3dEU245MXlqUGRuakxXRExjWnhaQUk?oc=5"
+            }
+          ]
+        },
+        {
+          "id": "tw-cloud-5",
+          "tag": "數位時代",
+          "source": "數位時代",
+          "pubLabel": "12/29 11:31",
+          "_ts": 1798515060000,
+          "title": "八方雲集德州賣鍋貼「一顆28元」不夠賺？美國前三季賠掉近億，為何還敢加速展店？",
+          "summary": "八方雲集德州賣鍋貼「一顆28元」不夠賺？美國前三季賠掉近億，為何還敢加速展店？ 數位時代",
+          "point": "八方雲集德州賣鍋貼「一顆28元」不夠賺？美國前三季賠掉近億，為何還敢加速展店？ 數位時代",
+          "cause": "本則為 數位時代 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSmJXSm5JUDI2VWJuYjZ0WDNfdENFSXUyT19nWEU0c1AyN01GVFAtcFFVekZXdzFvamNndFMwWTJCUXZxYVN2NmduWEs1bHVHeXJZQ2tVZ2FhalRNa1FaczcyLVNHbUR0ZlVtbmJxX3JSRkt5bjdibUVxclUtRkxPY1g3VEYtNzNo?oc=5",
+          "links": [
+            {
+              "label": "數位時代",
+              "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSmJXSm5JUDI2VWJuYjZ0WDNfdENFSXUyT19nWEU0c1AyN01GVFAtcFFVekZXdzFvamNndFMwWTJCUXZxYVN2NmduWEs1bHVHeXJZQ2tVZ2FhalRNa1FaczcyLVNHbUR0ZlVtbmJxX3JSRkt5bjdibUVxclUtRkxPY1g3VEYtNzNo?oc=5"
+            }
+          ]
+        },
+        {
+          "id": "tw-cloud-6",
+          "tag": "商周財富網",
+          "source": "商周財富網",
+          "pubLabel": "12/29 11:14",
+          "_ts": 1798514048000,
+          "title": "自住客搶進中和萬坪綠海、環球購物中心一把抓「兆璞之森」大熱門-房地產",
+          "summary": "自住客搶進中和萬坪綠海、環球購物中心一把抓「兆璞之森」大熱門-房地產 商周財富網",
+          "point": "自住客搶進中和萬坪綠海、環球購物中心一把抓「兆璞之森」大熱門-房地產 商周財富網",
+          "cause": "本則為 商周財富網 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9PTnlnemRwNDB5Z2YzbEllSGFzMkdxVVV6TVZ6VnBERzJQRE9lMjVLa0Rzbm9LbURsbXRSUlhKd1VjdlV0bmVELWdMTmJrSWhpRTdPNmRhSHQycU9NV3I5empRMjJQLTI3RS1BUUtveEFZR0tsR2c?oc=5",
+          "links": [
+            {
+              "label": "商周財富網",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9PTnlnemRwNDB5Z2YzbEllSGFzMkdxVVV6TVZ6VnBERzJQRE9lMjVLa0Rzbm9LbURsbXRSUlhKd1VjdlV0bmVELWdMTmJrSWhpRTdPNmRhSHQycU9NV3I5empRMjJQLTI3RS1BUUtveEFZR0tsR2c?oc=5"
+            }
+          ]
+        },
+        {
+          "id": "tw-cloud-7",
+          "tag": "關鍵評論網",
+          "source": "關鍵評論網",
+          "pubLabel": "12/29 11:00",
+          "_ts": 1798513200000,
+          "title": "優先路權不等於絕對路權：從三重警車事故，談緊急勤務的「四層安全防線」",
+          "summary": "本文檢討緊急勤務交通風險，主張應超越個人責任，建立系統性安全治理。建議整合智慧號誌、勤務分級與防禦駕駛，讓科技與制度分擔風險，重新定義勤務效率為「安全抵達」，而非僅是速度。",
+          "point": "本文檢討緊急勤務交通風險，主張應超越個人責任，建立系統性安全治理。建議整合智慧號誌、勤務分級與防禦駕駛，讓科技與制度分擔風險，重新定義勤務效率為「安全抵達」，而非僅是速度。",
+          "cause": "本則為 關鍵評論網 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://www.thenewslens.com/article/271991",
+          "links": [
+            {
+              "label": "關鍵評論網",
+              "url": "https://www.thenewslens.com/article/271991"
+            }
+          ]
+        }
+      ],
+      "powers": [
+        {
+          "id": "us",
+          "name": "美國",
+          "flag": "🇺🇸",
+          "headerBg": "bg-blue-50 border-b border-blue-100",
+          "articles": [
+            {
+              "id": "pw-us-1",
+              "tag": "英國衛報",
+              "source": "英國衛報",
+              "pubLabel": "12/29 13:34",
+              "_ts": 1798522455000,
+              "title": "Cuba’s leader says country will not surrender as Trump issues threats after US strike",
+              "summary": "China and EU among those condemning strikes as a violation of international law as Trump leaves door open to further attacks Cub…",
+              "point": "China and EU among those condemning strikes as a violation of international law as Trump leaves door open to further attacks Cuba’s communist leader vowed never to surrender despite the prospect of more US attacks after president Donald Trump threatened to “go all the way” after his initial strike to topple the Havana government. The UN security council was to hold an emergency meeting at the request of Russia and Ch",
+              "cause": "本則為 英國衛報 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://www.theguardian.com/world/2026/dec/29/cuba-leader-no-surrender-us-trump-threatens-more-strikes",
+              "links": [
+                {
+                  "label": "英國衛報",
+                  "url": "https://www.theguardian.com/world/2026/dec/29/cuba-leader-no-surrender-us-trump-threatens-more-strikes"
+                }
+              ]
+            },
+            {
+              "id": "pw-us-2",
+              "tag": "华尔街日报中文网",
+              "source": "华尔街日报中文网",
+              "pubLabel": "12/29 13:25",
+              "_ts": 1798521929000,
+              "title": "美國將長鑫存儲移出五角大樓中國涉軍企業名單",
+              "summary": "美國將長鑫存儲移出五角大樓中國涉軍企業名單 华尔街日报中文网",
+              "point": "美國將長鑫存儲移出五角大樓中國涉軍企業名單 华尔街日报中文网",
+              "cause": "本則為 华尔街日报中文网 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNTnhfMDFJLWU0WTVGSkZkVG1rQktxWGxVWjVJQjlUbWpTdFBKdmU3bnRqQ21vaV83UUZXVFRPUENkXzR2aGhueXJkWDFweUgxWVZUZndDdUNQWUp1c0VZTnVNZnRlZUFpUjdmdlZxbEp0MnRVbGZaOUFQejlxOW1uMlJQamhxN2FpY0VjU09pcVdNbkRMVmFnc2hWWERpUTlhcENfMHRaMERWQkpmRUpramZ4M2NHOVh3ZHcycTZRWEUwOUZjUE8yVi1MTVpfSHgtV3ljN0hxcUdEVnNENUhXZWNzQUxEM3c0em9KSnhuMFZVM205ZjBEMlRNbThjVG44aFBKVHoxVGN4UjZoWlV0ME0xNS1HbUtUOE1hWGJfTU5RNTBwWXllZkIyTDBBTXRPeUlROXViTjlGRjNtVmVSQmp0ZzlDbXFLekE?oc=5",
+              "links": [
+                {
+                  "label": "华尔街日报中文网",
+                  "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNTnhfMDFJLWU0WTVGSkZkVG1rQktxWGxVWjVJQjlUbWpTdFBKdmU3bnRqQ21vaV83UUZXVFRPUENkXzR2aGhueXJkWDFweUgxWVZUZndDdUNQWUp1c0VZTnVNZnRlZUFpUjdmdlZxbEp0MnRVbGZaOUFQejlxOW1uMlJQamhxN2FpY0VjU09pcVdNbkRMVmFnc2hWWERpUTlhcENfMHRaMERWQkpmRUpramZ4M2NHOVh3ZHcycTZRWEUwOUZjUE8yVi1MTVpfSHgtV3ljN0hxcUdEVnNENUhXZWNzQUxEM3c0em9KSnhuMFZVM205ZjBEMlRNbThjVG44aFBKVHoxVGN4UjZoWlV0ME0xNS1HbUtUOE1hWGJfTU5RNTBwWXllZkIyTDBBTXRPeUlROXViTjlGRjNtVmVSQmp0ZzlDbXFLekE?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-us-3",
+              "tag": "BBC 中文",
+              "source": "BBC 中文",
+              "pubLabel": "12/29 13:23",
+              "_ts": 1798521811000,
+              "title": "特朗普稱古巴的無人機與武器構成威脅，分析人士怎說？",
+              "summary": "一些專家質疑，古巴軍方是否具備對美國本土構成威脅的技術能力。",
+              "point": "一些專家質疑，古巴軍方是否具備對美國本土構成威脅的技術能力。",
+              "cause": "本則為 BBC 中文 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://www.bbc.com/zhongwen/articles/cm622zq01ljno/trad?at_medium=RSS&at_campaign=rss",
+              "links": [
+                {
+                  "label": "BBC 中文",
+                  "url": "https://www.bbc.com/zhongwen/articles/cm622zq01ljno/trad?at_medium=RSS&at_campaign=rss"
+                }
+              ]
+            },
+            {
+              "id": "pw-us-4",
+              "tag": "UDN",
+              "source": "UDN",
+              "pubLabel": "12/29 13:04",
+              "_ts": 1798520653000,
+              "title": "川普稱「台灣是中國」遭美重量級人物反駁 賴總統：台灣就是台灣",
+              "summary": "川普稱「台灣是中國」遭美重量級人物反駁 賴總統：台灣就是台灣 UDN",
+              "point": "川普稱「台灣是中國」遭美重量級人物反駁 賴總統：台灣就是台灣 UDN",
+              "cause": "本則為 UDN 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5OczNkVlVKckpyRGVCek9Md2lGUm11ZDZYd0FVc2VhWEZKazZvRkRXRDJmQmlTdTEwVFNHZ2I2am8xVk9YRFBrNllnYnhUWndx0gFWQVVfeXFMTVF3ODlmTmhwV0tMWm1zdlF5UVBabFprQnc0Tl9GTmUyY09VZGplcDdjeXBQdE1OZE9mYkdNTGJ5SG54R2NMUHN6UWU1Vko3angxQkZsWGc?oc=5",
+              "links": [
+                {
+                  "label": "UDN",
+                  "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5OczNkVlVKckpyRGVCek9Md2lGUm11ZDZYd0FVc2VhWEZKazZvRkRXRDJmQmlTdTEwVFNHZ2I2am8xVk9YRFBrNllnYnhUWndx0gFWQVVfeXFMTVF3ODlmTmhwV0tMWm1zdlF5UVBabFprQnc0Tl9GTmUyY09VZGplcDdjeXBQdE1OZE9mYkdNTGJ5SG54R2NMUHN6UWU1Vko3angxQkZsWGc?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-us-5",
+              "tag": "轉角國際udn Global",
+              "source": "轉角國際udn Global",
+              "pubLabel": "12/29 11:59",
+              "_ts": 1798516771000,
+              "title": "美國突襲古巴之後：川普國會政治攻防開打，古巴下一步如何反應？",
+              "summary": "美國突襲古巴之後：川普國會政治攻防開打，古巴下一步如何反應？ 轉角國際udn Global",
+              "point": "美國突襲古巴之後：川普國會政治攻防開打，古巴下一步如何反應？ 轉角國際udn Global",
+              "cause": "本則為 轉角國際udn Global 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1tanBvMTRlelJ4RTd0MkVOTlRJME5YU3ZYR0s4QVVSZmRYdEZvM2g4Z3dnVHFPaXpqWEdXeGM2SENHdTBLdzZkU0xGNS1iSU1WVEU1eFdlVVpDM0tCZDNNUHpzRW9fcV9KMm800gFrQVVfeXFMTW1qcG8xNGV6UnhFN3QyRU5OVEkwTlhTdlhHSzhBVVJmZFh0Rm8zaDhnd2dUcU9pempYR1d4YzZIQ0d1MEt3NmRTTEY1LWJJTVZURTV4V2VVWkMzS0JkM01QenNFb19xX0oybzQ?oc=5",
+              "links": [
+                {
+                  "label": "轉角國際udn Global",
+                  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1tanBvMTRlelJ4RTd0MkVOTlRJME5YU3ZYR0s4QVVSZmRYdEZvM2g4Z3dnVHFPaXpqWEdXeGM2SENHdTBLdzZkU0xGNS1iSU1WVEU1eFdlVVpDM0tCZDNNUHpzRW9fcV9KMm800gFrQVVfeXFMTW1qcG8xNGV6UnhFN3QyRU5OVEkwTlhTdlhHSzhBVVJmZFh0Rm8zaDhnd2dUcU9pempYR1d4YzZIQ0d1MEt3NmRTTEY1LWJJTVZURTV4V2VVWkMzS0JkM01QenNFb19xX0oybzQ?oc=5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cn",
+          "name": "中國",
+          "flag": "🇨🇳",
+          "headerBg": "bg-red-50 border-b border-red-100",
+          "articles": [
+            {
+              "id": "pw-cn-1",
+              "tag": "华尔街日报中文网",
+              "source": "华尔街日报中文网",
+              "pubLabel": "12/29 12:37",
+              "_ts": 1798519038000,
+              "title": "中國車企如何規避歐洲關稅：在西班牙造電動汽車",
+              "summary": "中國車企如何規避歐洲關稅：在西班牙造電動汽車 华尔街日报中文网",
+              "point": "中國車企如何規避歐洲關稅：在西班牙造電動汽車 华尔街日报中文网",
+              "cause": "本則為 华尔街日报中文网 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiywJBVV95cUxPTzREUWVLZENBSV9NekxqUC00S0tLUHZwUWRuWmxEbE55WkFUbWR1aXNFOFROa1RVSXpYVW9Nb1VsZ051M1RmUS1uQl9pbk8ycTJ3Tk5NOUhxQmRsR3dnNW8zNFIyU2dNcXhWbi1IemNoZ0t2QTJELWwzYzhJUGl5MmJObWI1LW5tTHNXMmw5d2trcWFLbTdYbllFS1UtMnZGTGR4Q05CczB0Z1lTekU5T05DRW44ODhGUnNhN2pYMURGaGpnemJkWHh3R1YtSVJPMG5wN2U3UmNqY3JPTVhxOFVfWDNpWkRFTWJxOFdCZ2VVX1BCSHFWWTJPN1kydkhKVkdjVEFNaGVnaVlOZUcyeHExeDJpZF9DektrcHNqemlwTzEwWXVOVkczalM2TmRHSTVMSmFrZE91dXBxcHFuVXAzeUtIX3ZwWGZ3?oc=5",
+              "links": [
+                {
+                  "label": "华尔街日报中文网",
+                  "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxPTzREUWVLZENBSV9NekxqUC00S0tLUHZwUWRuWmxEbE55WkFUbWR1aXNFOFROa1RVSXpYVW9Nb1VsZ051M1RmUS1uQl9pbk8ycTJ3Tk5NOUhxQmRsR3dnNW8zNFIyU2dNcXhWbi1IemNoZ0t2QTJELWwzYzhJUGl5MmJObWI1LW5tTHNXMmw5d2trcWFLbTdYbllFS1UtMnZGTGR4Q05CczB0Z1lTekU5T05DRW44ODhGUnNhN2pYMURGaGpnemJkWHh3R1YtSVJPMG5wN2U3UmNqY3JPTVhxOFVfWDNpWkRFTWJxOFdCZ2VVX1BCSHFWWTJPN1kydkhKVkdjVEFNaGVnaVlOZUcyeHExeDJpZF9DektrcHNqemlwTzEwWXVOVkczalM2TmRHSTVMSmFrZE91dXBxcHFuVXAzeUtIX3ZwWGZ3?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-cn-2",
+              "tag": "TradingView",
+              "source": "TradingView",
+              "pubLabel": "12/29 12:16",
+              "_ts": 1798517814000,
+              "title": "中國貨幣市場：七天逆回購再現穩跨年資金尚可，非銀跨年融資成本續攀高",
+              "summary": "中國貨幣市場：七天逆回購再現穩跨年資金尚可，非銀跨年融資成本續攀高 TradingView",
+              "point": "中國貨幣市場：七天逆回購再現穩跨年資金尚可，非銀跨年融資成本續攀高 TradingView",
+              "cause": "本則為 TradingView 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5qMHJ3cC1halk3U1EzU1dLS2ZMaTlxWmswX0JFSWs4dHBXMDhCVVNzcE0tSDVYajlvUzNjODRXbmpXcnYxNm42czhrYVlxV0FkaWJWTE9TbHJrN0xuUWtYWFFVd2wwc1BFOG9jMmR3X0NnQ3pqcHVV?oc=5",
+              "links": [
+                {
+                  "label": "TradingView",
+                  "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5qMHJ3cC1halk3U1EzU1dLS2ZMaTlxWmswX0JFSWs4dHBXMDhCVVNzcE0tSDVYajlvUzNjODRXbmpXcnYxNm42czhrYVlxV0FkaWJWTE9TbHJrN0xuUWtYWFFVd2wwc1BFOG9jMmR3X0NnQ3pqcHVV?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-cn-3",
+              "tag": "台視全球資訊網",
+              "source": "台視全球資訊網",
+              "pubLabel": "12/29 11:04",
+              "_ts": 1798513498000,
+              "title": "避開中國、錢進日本 外資併購日企金額創新高",
+              "summary": "避開中國、錢進日本 外資併購日企金額創新高 台視全球資訊網",
+              "point": "避開中國、錢進日本 外資併購日企金額創新高 台視全球資訊網",
+              "cause": "本則為 台視全球資訊網 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRXA5R0h6Z1VIY3BtWG85LUEyTjVMZ3Z6TUl6RDZlR3lWZDlCR0swMUl6Sy1GNTdGcnluWkNXa3Q2UzhCRW9iOEZGRERlcGs3elhrRmphV2t2Q1JqdHU3TktkS3FjZDlsaGhYQVZ0NzJwdEVZTEVrN1VMMGhwLWMxNzk4U0p6TkVtaHpIRmdUUjItUQ?oc=5",
+              "links": [
+                {
+                  "label": "台視全球資訊網",
+                  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRXA5R0h6Z1VIY3BtWG85LUEyTjVMZ3Z6TUl6RDZlR3lWZDlCR0swMUl6Sy1GNTdGcnluWkNXa3Q2UzhCRW9iOEZGRERlcGs3elhrRmphV2t2Q1JqdHU3TktkS3FjZDlsaGhYQVZ0NzJwdEVZTEVrN1VMMGhwLWMxNzk4U0p6TkVtaHpIRmdUUjItUQ?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-cn-4",
+              "tag": "風傳媒",
+              "source": "風傳媒",
+              "pubLabel": "12/29 10:10",
+              "_ts": 1798510200000,
+              "title": "國際熱議》「中國攻台無可避免」、甚至引發第三次世界大戰？美國晶片出口管制新法為何讓川普如此憂心？",
+              "summary": "國際熱議》「中國攻台無可避免」、甚至引發第三次世界大戰？美國晶片出口管制新法為何讓川普如此憂心？ 風傳媒",
+              "point": "國際熱議》「中國攻台無可避免」、甚至引發第三次世界大戰？美國晶片出口管制新法為何讓川普如此憂心？ 風傳媒",
+              "cause": "本則為 風傳媒 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4tbHFaQkxGVDdWVUlQY2pOeG1UNnUxS3M1UXZubExWMnBMRER4SmtpVUt0dXByT2JwdXZ1c2lqS2NHUEt0SjJ4YUNNNl9DQQ?oc=5",
+              "links": [
+                {
+                  "label": "風傳媒",
+                  "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4tbHFaQkxGVDdWVUlQY2pOeG1UNnUxS3M1UXZubExWMnBMRER4SmtpVUt0dXByT2JwdXZ1c2lqS2NHUEt0SjJ4YUNNNl9DQQ?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-cn-5",
+              "tag": "BBC 中文",
+              "source": "BBC 中文",
+              "pubLabel": "12/29 08:27",
+              "_ts": 1798504031000,
+              "title": "2026台灣回顧：安全壓力持續、AI帶動經濟、九合一選舉",
+              "summary": "這一年，中國未公布舉行大型圍台軍演，但持續透過灰色地帶行動對台施壓。台灣則持續強化防衛準備，並首次實施行動網路降速演練。BBC中文回顧2026年台灣的重要事件與發展。",
+              "point": "這一年，中國未公布舉行大型圍台軍演，但持續透過灰色地帶行動對台施壓。台灣則持續強化防衛準備，並首次實施行動網路降速演練。BBC中文回顧2026年台灣的重要事件與發展。",
+              "cause": "本則為 BBC 中文 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+              "links": [
+                {
+                  "label": "BBC 中文",
+                  "url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ru",
+          "name": "俄羅斯",
+          "flag": "🇷🇺",
+          "headerBg": "bg-indigo-50 border-b border-indigo-100",
+          "articles": [
+            {
+              "id": "pw-ru-1",
+              "tag": "法廣 RFI 中文",
+              "source": "法廣 RFI 中文",
+              "pubLabel": "12/29 04:49",
+              "_ts": 1798490959000,
+              "title": "俄導彈被芬蘭擊落：普京承認有責，並稱是“技術故障”",
+              "summary": "就12月23日俄羅斯導彈被芬蘭擊落一事，俄羅斯總統普京周一承認，俄羅斯對此事件負有責任。",
+              "point": "就12月23日俄羅斯導彈被芬蘭擊落一事，俄羅斯總統普京周一承認，俄羅斯對此事件負有責任。",
+              "cause": "本則為 法廣 RFI 中文 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://www.rfi.fr/tw/%E5%9C%8B%E9%9A%9B/20261228-%E4%BF%84%E5%B0%8E%E5%BD%88%E8%A2%AB%E8%8A%AC%E8%98%AD%E6%93%8A%E8%90%BD-%E6%99%AE%E4%BA%AC%E6%89%BF%E8%AA%8D%E6%9C%89%E8%B2%AC%EF%BC%8C%E4%B8%A6%E7%A8%B1%E6%98%AF-%E6%8A%80%E8%A1%93%E6%95%85%E9%9A%9C",
+              "links": [
+                {
+                  "label": "法廣 RFI 中文",
+                  "url": "https://www.rfi.fr/tw/%E5%9C%8B%E9%9A%9B/20261228-%E4%BF%84%E5%B0%8E%E5%BD%88%E8%A2%AB%E8%8A%AC%E8%98%AD%E6%93%8A%E8%90%BD-%E6%99%AE%E4%BA%AC%E6%89%BF%E8%AA%8D%E6%9C%89%E8%B2%AC%EF%BC%8C%E4%B8%A6%E7%A8%B1%E6%98%AF-%E6%8A%80%E8%A1%93%E6%95%85%E9%9A%9C"
+                }
+              ]
+            },
+            {
+              "id": "pw-ru-2",
+              "tag": "BBC 中文",
+              "source": "BBC 中文",
+              "pubLabel": "12/28 10:59",
+              "_ts": 1798426793000,
+              "title": "澤連斯基稱讚烏克蘭單靠國產彈道及巡航導彈襲擊俄羅斯",
+              "summary": "烏克蘭領導人表示，該國已達成目標，將國產彈道導彈於年底前投入實戰運用。",
+              "point": "烏克蘭領導人表示，該國已達成目標，將國產彈道導彈於年底前投入實戰運用。",
+              "cause": "本則為 BBC 中文 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://www.bbc.com/zhongwen/articles/cq622e3yx0yyo/trad?at_medium=RSS&at_campaign=rss",
+              "links": [
+                {
+                  "label": "BBC 中文",
+                  "url": "https://www.bbc.com/zhongwen/articles/cq622e3yx0yyo/trad?at_medium=RSS&at_campaign=rss"
+                }
+              ]
+            },
+            {
+              "id": "pw-ru-3",
+              "tag": "LINE TODAY",
+              "source": "LINE TODAY",
+              "pubLabel": "12/28 08:35",
+              "_ts": 1798418104000,
+              "title": "俄軍空襲烏克蘭釀12死！芬蘭、波蘭及摩爾多瓦領空接連遭入侵 | CTWANT",
+              "summary": "俄軍空襲烏克蘭釀12死！芬蘭、波蘭及摩爾多瓦領空接連遭入侵 | CTWANT LINE TODAY",
+              "point": "俄軍空襲烏克蘭釀12死！芬蘭、波蘭及摩爾多瓦領空接連遭入侵 | CTWANT LINE TODAY",
+              "cause": "本則為 LINE TODAY 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE44RGRrZjY3UUROU0Rvak5Za2xlZzhTLTdvTWZDUk5hU1BZeDJ1b3laZXZscnl4MWtOcnZhTzlWOWZfcGVwS1dCVEEyVVpHTDNoVzNpbmM4Vkkzc3RVN1JXbU1QWFVBY1JDZWZ3Wng0VHE?oc=5",
+              "links": [
+                {
+                  "label": "LINE TODAY",
+                  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE44RGRrZjY3UUROU0Rvak5Za2xlZzhTLTdvTWZDUk5hU1BZeDJ1b3laZXZscnl4MWtOcnZhTzlWOWZfcGVwS1dCVEEyVVpHTDNoVzNpbmM4Vkkzc3RVN1JXbU1QWFVBY1JDZWZ3Wng0VHE?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-ru-4",
+              "tag": "敏迪選讀 Mindi World News",
+              "source": "敏迪選讀 Mindi World News",
+              "pubLabel": "12/23 13:59",
+              "_ts": 1798005599000,
+              "title": "12/23 塞爾維亞炸藥工廠爆炸，是誰做的，會如何影響俄烏戰場",
+              "summary": "12/23 塞爾維亞炸藥工廠爆炸，是誰做的，會如何影響俄烏戰場 敏迪選讀 Mindi World News",
+              "point": "12/23 塞爾維亞炸藥工廠爆炸，是誰做的，會如何影響俄烏戰場 敏迪選讀 Mindi World News",
+              "cause": "本則為 敏迪選讀 Mindi World News 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1HN0ZTbXdtSEhraFVaNThjbTlheDRLbW1CZzBQdFNNbXM4d1FzSkp1dGRIRTZOTU5RcW9QSE9mZVhGYmowc0E0T0lOXzB5Z3F5YkhJcg?oc=5",
+              "links": [
+                {
+                  "label": "敏迪選讀 Mindi World News",
+                  "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1HN0ZTbXdtSEhraFVaNThjbTlheDRLbW1CZzBQdFNNbXM4d1FzSkp1dGRIRTZOTU5RcW9QSE9mZVhGYmowc0E0T0lOXzB5Z3F5YkhJcg?oc=5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jp",
+          "name": "日本",
+          "flag": "🇯🇵",
+          "headerBg": "bg-pink-50 border-b border-pink-100",
+          "articles": [
+            {
+              "id": "pw-jp-1",
+              "tag": "未來商務",
+              "source": "未來商務",
+              "pubLabel": "12/29 11:00",
+              "_ts": 1798513200000,
+              "title": "日本小七賣起鷹嘴豆！騰出最多 8 排貨架，為何做起越南、尼泊爾人的生意？",
+              "summary": "日本小七賣起鷹嘴豆！騰出最多 8 排貨架，為何做起越南、尼泊爾人的生意？ 未來商務",
+              "point": "日本小七賣起鷹嘴豆！騰出最多 8 排貨架，為何做起越南、尼泊爾人的生意？ 未來商務",
+              "cause": "本則為 未來商務 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBsMkpBeWNLZm9sQ09ZUElzOFBJeUFDYWs0bmRDZTNYcmNKakRzR3kzalJnM0dUaHBoMWFXYXBnTGZpVmZyeVlPdjFuSWFVRk9Bay1fNw?oc=5",
+              "links": [
+                {
+                  "label": "未來商務",
+                  "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBsMkpBeWNLZm9sQ09ZUElzOFBJeUFDYWs0bmRDZTNYcmNKakRzR3kzalJnM0dUaHBoMWFXYXBnTGZpVmZyeVlPdjFuSWFVRk9Bay1fNw?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-jp-2",
+              "tag": "風傳媒",
+              "source": "風傳媒",
+              "pubLabel": "12/29 10:42",
+              "_ts": 1798512120000,
+              "title": "日本沒上榜！全球最適合放鬆旅遊國家TOP10冠軍是它，遊客讚：美景永生難忘、 自由行方便行程豐富",
+              "summary": "日本沒上榜！全球最適合放鬆旅遊國家TOP10冠軍是它，遊客讚：美景永生難忘、 自由行方便行程豐富 風傳媒",
+              "point": "日本沒上榜！全球最適合放鬆旅遊國家TOP10冠軍是它，遊客讚：美景永生難忘、 自由行方便行程豐富 風傳媒",
+              "cause": "本則為 風傳媒 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8xNmgxWS01MUNYd2xfNVlKQWJSTFRkazFfN1FYMWtnSnhsQkcyRmpnSDBKd1B4ejBhQ2l1Vm82VU1hZHBYTUNFbFRhclY2YkNh?oc=5",
+              "links": [
+                {
+                  "label": "風傳媒",
+                  "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8xNmgxWS01MUNYd2xfNVlKQWJSTFRkazFfN1FYMWtnSnhsQkcyRmpnSDBKd1B4ejBhQ2l1Vm82VU1hZHBYTUNFbFRhclY2YkNh?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-jp-3",
+              "tag": "Yahoo運動",
+              "source": "Yahoo運動",
+              "pubLabel": "12/29 09:53",
+              "_ts": 1798509180000,
+              "title": "日職／古巴新人王龐塞簽約讀賣巨人 球員共同發布簽約照片證實消息",
+              "summary": "日職／古巴新人王龐塞簽約讀賣巨人 球員共同發布簽約照片證實消息 Yahoo運動",
+              "point": "日職／古巴新人王龐塞簽約讀賣巨人 球員共同發布簽約照片證實消息 Yahoo運動",
+              "cause": "本則為 Yahoo運動 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxPaXVPLVVsTlRxekZkTE5YdmlvVm0wWjdpOWhnT3prd1BFQVhzNlFEMXo0N2JUUFFUTFhIY05VX3JIR1ZmZGp5bEhoQ3h5RTFlSmJsblVBclAzWXYyR3hSOGRBbmpFNXQ2Y3VpVHNEMFk4cE1sTWFTY09tVVJUR0R2NWU0OUQ1Z2VzNFNBSkRGdVFvbEZaTlZuWjNVZFc2TmNUZmZSRzR0TklaaXZwcnlySmdvcHZRcXZXVFZhY1hGV3hmQmVwRFFUeHVSVlNCcWhCdXVlQWNsOS1aNG4zWjRQb0F2cDhYUmJ3NFljMVJXQkNaTk5VRjhfU1FjRFAzeVNqbVR4LUMwNl9FMzc1M1BKc3R5SFNINk1WOVN1U1VUT1NQazN5RGdSX2NRVDB5cjNJdk9ha0pmaEhSdm5RdkVkclZfVGdPbFUtZ3Z1S0RlTG0xZXVTampScGlCRFNucTNIeDJWLVFOcFFiaDl4bXRWby05bVJtMHF3eVM1YmlnaS1iaTNpdkctYnpEbzNHaXI1TEhPMGEyZ3ZjdzAxT05JWnpMOERUVjdiWG1OUlYxZTlJRDRjRFdBX2M1WQ?oc=5",
+              "links": [
+                {
+                  "label": "Yahoo運動",
+                  "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxPaXVPLVVsTlRxekZkTE5YdmlvVm0wWjdpOWhnT3prd1BFQVhzNlFEMXo0N2JUUFFUTFhIY05VX3JIR1ZmZGp5bEhoQ3h5RTFlSmJsblVBclAzWXYyR3hSOGRBbmpFNXQ2Y3VpVHNEMFk4cE1sTWFTY09tVVJUR0R2NWU0OUQ1Z2VzNFNBSkRGdVFvbEZaTlZuWjNVZFc2TmNUZmZSRzR0TklaaXZwcnlySmdvcHZRcXZXVFZhY1hGV3hmQmVwRFFUeHVSVlNCcWhCdXVlQWNsOS1aNG4zWjRQb0F2cDhYUmJ3NFljMVJXQkNaTk5VRjhfU1FjRFAzeVNqbVR4LUMwNl9FMzc1M1BKc3R5SFNINk1WOVN1U1VUT1NQazN5RGdSX2NRVDB5cjNJdk9ha0pmaEhSdm5RdkVkclZfVGdPbFUtZ3Z1S0RlTG0xZXVTampScGlCRFNucTNIeDJWLVFOcFFiaDl4bXRWby05bVJtMHF3eVM1YmlnaS1iaTNpdkctYnpEbzNHaXI1TEhPMGEyZ3ZjdzAxT05JWnpMOERUVjdiWG1OUlYxZTlJRDRjRFdBX2M1WQ?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-jp-4",
+              "tag": "富聯網",
+              "source": "富聯網",
+              "pubLabel": "12/29 08:50",
+              "_ts": 1798505400000,
+              "title": "《政治》日經揭如台遭封鎖 引發資本外流與通膨",
+              "summary": "《政治》日經揭如台遭封鎖 引發資本外流與通膨 富聯網",
+              "point": "《政治》日經揭如台遭封鎖 引發資本外流與通膨 富聯網",
+              "cause": "本則為 富聯網 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMWpvSEpUSFNTNnpIYUM3WUttRDdQREFZRFNBOGNDaDA3d3BVTXc3ZTFiYVlmX015ejRPODhIYjJtUkFLM2I2RjhtdHE1aU9IVHpDWld2Y3gtS3ZKYUFBM080S2xnWHZGU3VZd3BxdXp2RjRyNlVpdTcyRHlSWXlWYldfenZBZmgz?oc=5",
+              "links": [
+                {
+                  "label": "富聯網",
+                  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMWpvSEpUSFNTNnpIYUM3WUttRDdQREFZRFNBOGNDaDA3d3BVTXc3ZTFiYVlmX015ejRPODhIYjJtUkFLM2I2RjhtdHE1aU9IVHpDWld2Y3gtS3ZKYUFBM080S2xnWHZGU3VZd3BxdXp2RjRyNlVpdTcyRHlSWXlWYldfenZBZmgz?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-jp-5",
+              "tag": "KONGGOK",
+              "source": "KONGGOK",
+              "pubLabel": "12/28 21:06",
+              "_ts": 1798463192000,
+              "title": "我的英雄學院 × 東京讀賣樂園｜1 月 8 日開幕、精品抽選 12 月 29 日截止",
+              "summary": "我的英雄學院 × 東京讀賣樂園｜1 月 8 日開幕、精品抽選 12 月 29 日截止 KONGGOK",
+              "point": "我的英雄學院 × 東京讀賣樂園｜1 月 8 日開幕、精品抽選 12 月 29 日截止 KONGGOK",
+              "cause": "本則為 KONGGOK 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVEM0SXdVNG5qVlhlUUlzdUs5eDYtS3NNMnNQNUNJNVl5V2dETmk5ZDd4ZDVCSVA4bnpBRXpfTjY1QnNNbldLdDBVVjhiTjc2MHNaT0Q4ZU56RHB5WUNORlhPZG1kdHZhMDFwOGh4OWx1clhBM1FqR0dYRDE2T1NWZ3ptS2dPaG9J?oc=5",
+              "links": [
+                {
+                  "label": "KONGGOK",
+                  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVEM0SXdVNG5qVlhlUUlzdUs5eDYtS3NNMnNQNUNJNVl5V2dETmk5ZDd4ZDVCSVA4bnpBRXpfTjY1QnNNbldLdDBVVjhiTjc2MHNaT0Q4ZU56RHB5WUNORlhPZG1kdHZhMDFwOGh4OWx1clhBM1FqR0dYRDE2T1NWZ3ptS2dPaG9J?oc=5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kr",
+          "name": "韓國",
+          "flag": "🇰🇷",
+          "headerBg": "bg-violet-50 border-b border-violet-100",
+          "articles": [
+            {
+              "id": "pw-kr-1",
+              "tag": "TradingView",
+              "source": "TradingView",
+              "pubLabel": "12/29 13:28",
+              "_ts": 1798522100000,
+              "title": "韓國計劃實施所得稅減免措施，以緩解生活成本壓力",
+              "summary": "韓國計劃實施所得稅減免措施，以緩解生活成本壓力 TradingView",
+              "point": "韓國計劃實施所得稅減免措施，以緩解生活成本壓力 TradingView",
+              "cause": "本則為 TradingView 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1DY1FFWkkyLUVKNEFGMVR0U0RiMHRXaF9sMTZJTHJoOWd5QkpyNXJkMDhtNkFHenM4TUsyczlzWDFzRTU3a1VmcHNhRExrRzJLaUtFWHdwZG5kV3FwUGJVc21HMWNjQkdNM3VIT3lWTUp4SXJTQkpV?oc=5",
+              "links": [
+                {
+                  "label": "TradingView",
+                  "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1DY1FFWkkyLUVKNEFGMVR0U0RiMHRXaF9sMTZJTHJoOWd5QkpyNXJkMDhtNkFHenM4TUsyczlzWDFzRTU3a1VmcHNhRExrRzJLaUtFWHdwZG5kV3FwUGJVc21HMWNjQkdNM3VIT3lWTUp4SXJTQkpV?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-kr-2",
+              "tag": "旺得富理財網",
+              "source": "旺得富理財網",
+              "pubLabel": "12/29 04:29",
+              "_ts": 1798489782000,
+              "title": "韓國彈劾最高法院院長26大學抗議- 國際",
+              "summary": "韓國彈劾最高法院院長26大學抗議- 國際 旺得富理財網",
+              "point": "韓國彈劾最高法院院長26大學抗議- 國際 旺得富理財網",
+              "cause": "本則為 旺得富理財網 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBjTGZPYmlpMi12emhRXzY4NE0zaWlxOGRrZ2xhOWVoQUl6X0tPUm9aOURIMnljUlFhSWE5NW9sLWtudnpYOU9ZMURYZl9zOXdrUERMMmFPT3VyelJkcHl3QmtoREU3VlV3Tnc?oc=5",
+              "links": [
+                {
+                  "label": "旺得富理財網",
+                  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBjTGZPYmlpMi12emhRXzY4NE0zaWlxOGRrZ2xhOWVoQUl6X0tPUm9aOURIMnljUlFhSWE5NW9sLWtudnpYOU9ZMURYZl9zOXdrUERMMmFPT3VyelJkcHl3QmtoREU3VlV3Tnc?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-kr-3",
+              "tag": "JUKSY 街星",
+              "source": "JUKSY 街星",
+              "pubLabel": "12/28 15:32",
+              "_ts": 1798443122000,
+              "title": "韓國4所科學高中轉型資優學校，KAIST附屬占2所！慶南在地生最多50%優先錄取！",
+              "summary": "韓國4所科學高中轉型資優學校，KAIST附屬占2所！慶南在地生最多50%優先錄取！ JUKSY 街星",
+              "point": "韓國4所科學高中轉型資優學校，KAIST附屬占2所！慶南在地生最多50%優先錄取！ JUKSY 街星",
+              "cause": "本則為 JUKSY 街星 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9IdnVUUHpNXzlTN01INXVHU0IyWFB6bGZDZnluRWh1Z21od1JBSm1wY3ZjNF8yR0o5TnJIQWI0T2JCM0F0VmNDZXpPLUw?oc=5",
+              "links": [
+                {
+                  "label": "JUKSY 街星",
+                  "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9IdnVUUHpNXzlTN01INXVHU0IyWFB6bGZDZnluRWh1Z21od1JBSm1wY3ZjNF8yR0o5TnJIQWI0T2JCM0F0VmNDZXpPLUw?oc=5"
+                }
+              ]
+            },
+            {
+              "id": "pw-kr-4",
+              "tag": "BBC 中文",
+              "source": "BBC 中文",
+              "pubLabel": "12/27 11:19",
+              "_ts": 1798341578000,
+              "title": "韓國料理風靡全球，為何本土餐廳卻難以為繼？",
+              "summary": "韓劇和《黑白大廚》等節目讓韓國料理風靡全球，但在本土，因食材成本上漲、員工青黃不接、疫情後外賣文化、預製菜盛行等因素，傳統韓式餐廳愈來愈難以生存。",
+              "point": "韓劇和《黑白大廚》等節目讓韓國料理風靡全球，但在本土，因食材成本上漲、員工青黃不接、疫情後外賣文化、預製菜盛行等因素，傳統韓式餐廳愈來愈難以生存。",
+              "cause": "本則為 BBC 中文 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://www.bbc.com/zhongwen/articles/cwj33034r0epo/trad?at_medium=RSS&at_campaign=rss",
+              "links": [
+                {
+                  "label": "BBC 中文",
+                  "url": "https://www.bbc.com/zhongwen/articles/cwj33034r0epo/trad?at_medium=RSS&at_campaign=rss"
+                }
+              ]
+            },
+            {
+              "id": "pw-kr-5",
+              "tag": "轉角國際udn Global",
+              "source": "轉角國際udn Global",
+              "pubLabel": "12/24 09:39",
+              "_ts": 1798076392000,
+              "title": "都市叢林裡的喵喵們：從韓國浪貓救援行動思考問題解方",
+              "summary": "都市叢林裡的喵喵們：從韓國浪貓救援行動思考問題解方 轉角國際udn Global",
+              "point": "都市叢林裡的喵喵們：從韓國浪貓救援行動思考問題解方 轉角國際udn Global",
+              "cause": "本則為 轉角國際udn Global 即時報導，可點下方「閱讀原文」查看完整背景。",
+              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+              "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9LRk5XRHRnVGhkQzYtTzRxVDlUNUR1T3pvTU1hQ09CNkRaaEMtN3dnUTJiLW5jLWhrU0FYLXZMdXNzM1ZOU000UUtIbEl3SEJpX0ctRHJINk56VTRuaWt3NUZSQ3BMQdIBa0FVX3lxTE5BV2J3YVdfYVNuNDZyLU5mcjFYYXM5NUFBTmQwSVQ3ekozTUhyckpvTTYyYnp2c3AwU3FuaDd2bHZFdWoxemtwMjI5NFoycEs5OFpsZmNRaVJpZFR5b25fX3YzaEJfRkNXR0tB?oc=5",
+              "links": [
+                {
+                  "label": "轉角國際udn Global",
+                  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9LRk5XRHRnVGhkQzYtTzRxVDlUNUR1T3pvTU1hQ09CNkRaaEMtN3dnUTJiLW5jLWhrU0FYLXZMdXNzM1ZOU000UUtIbEl3SEJpX0ctRHJINk56VTRuaWt3NUZSQ3BMQdIBa0FVX3lxTE5BV2J3YVdfYVNuNDZyLU5mcjFYYXM5NUFBTmQwSVQ3ekozTUhyckpvTTYyYnp2c3AwU3FuaDd2bHZFdWoxemtwMjI5NFoycEs5OFpsZmNRaVJpZFR5b25fX3YzaEJfRkNXR0tB?oc=5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "id": "oth-cloud-1",
+          "tag": "自由時報",
+          "source": "自由時報",
+          "pubLabel": "12/29 13:37",
+          "_ts": 1798522624000,
+          "title": "韓股經歷前所未見起伏 彭博：成AI警世故事",
+          "summary": "韓股經歷前所未見起伏 彭博：成AI警世故事 自由時報",
+          "point": "韓股經歷前所未見起伏 彭博：成AI警世故事 自由時報",
+          "cause": "本則為 自由時報 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBwZVhsdThKQW03RFNpWVlST0xicFZkY0RsR195QUlHV2VUNEl1eUtKWkFDRzFKTzBiRVc4SWYzSWMxczVxLVFETDVfcXdmZXZuckE3RFZEYXg?oc=5",
+          "links": [
+            {
+              "label": "自由時報",
+              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBwZVhsdThKQW03RFNpWVlST0xicFZkY0RsR195QUlHV2VUNEl1eUtKWkFDRzFKTzBiRVc4SWYzSWMxczVxLVFETDVfcXdmZXZuckE3RFZEYXg?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-2",
+          "tag": "TradingView",
+          "source": "TradingView",
+          "pubLabel": "12/29 13:15",
+          "_ts": 1798521301000,
+          "title": "比特币后量子升级新增硬件钱包标准草案，拟规范BIP-360交易签名流程",
+          "summary": "比特币后量子升级新增硬件钱包标准草案，拟规范BIP-360交易签名流程 TradingView",
+          "point": "比特币后量子升级新增硬件钱包标准草案，拟规范BIP-360交易签名流程 TradingView",
+          "cause": "本則為 TradingView 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1mQVNGMFd4WksxdU9oUnp0QkNNYllCWDJQUFRnbThsb3RlMEpGMXJuRC1yazVVZWlaaWducU1KbXZodGJwTHRhUzVGU2p1VG5NUDRTSk05WEtPbV80VmhVX0NyY1FmZw?oc=5",
+          "links": [
+            {
+              "label": "TradingView",
+              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1mQVNGMFd4WksxdU9oUnp0QkNNYllCWDJQUFRnbThsb3RlMEpGMXJuRC1yazVVZWlaaWducU1KbXZodGJwTHRhUzVGU2p1VG5NUDRTSk05WEtPbV80VmhVX0NyY1FmZw?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-3",
+          "tag": "商傳媒 - SUN MEDIA",
+          "source": "商傳媒 - SUN MEDIA",
+          "pubLabel": "12/29 12:55",
+          "_ts": 1798520104000,
+          "title": "德國萊沃庫森4層公寓凌晨倒塌 至少2死、10人失蹤 300人連夜搜救 - 商傳媒",
+          "summary": "德國萊沃庫森4層公寓凌晨倒塌 至少2死、10人失蹤 300人連夜搜救 商傳媒 - SUN MEDIA",
+          "point": "德國萊沃庫森4層公寓凌晨倒塌 至少2死、10人失蹤 300人連夜搜救 商傳媒 - SUN MEDIA",
+          "cause": "本則為 商傳媒 - SUN MEDIA 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWXRndTBBN3dmSl90ZzJBcXM2X1NNeWE1c3drM3c5VExoeVk3RWtIUFhvNmNpOVkxZVhSSDIwaGNNblpzM055LWYxTkNETktKODJXYU9zU0NYQmE0bnpKZThIdmxpWGlkbE1LallkSm9PdDdtblJram5QeEg1Qm9waTl2YWd2eHJvTlFSTmtEakNFZ0M1X3BhcFZuRjQ5cGJ5VTJiWW5aaw?oc=5",
+          "links": [
+            {
+              "label": "商傳媒 - SUN MEDIA",
+              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWXRndTBBN3dmSl90ZzJBcXM2X1NNeWE1c3drM3c5VExoeVk3RWtIUFhvNmNpOVkxZVhSSDIwaGNNblpzM055LWYxTkNETktKODJXYU9zU0NYQmE0bnpKZThIdmxpWGlkbE1LallkSm9PdDdtblJram5QeEg1Qm9waTl2YWd2eHJvTlFSTmtEakNFZ0M1X3BhcFZuRjQ5cGJ5VTJiWW5aaw?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-4",
+          "tag": "蕃新聞",
+          "source": "蕃新聞",
+          "pubLabel": "12/29 12:50",
+          "_ts": 1798519800000,
+          "title": "大陸首部全面AI法啟動審議 規範全生命週期風險 違反安全義務恐負法律責任",
+          "summary": "大陸首部全面AI法啟動審議 規範全生命週期風險 違反安全義務恐負法律責任 蕃新聞",
+          "point": "大陸首部全面AI法啟動審議 規範全生命週期風險 違反安全義務恐負法律責任 蕃新聞",
+          "cause": "本則為 蕃新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9Fa0NSaDkxWHZjQVExRm9FY3MzdWlHSzZKbDJSQW9MMmlkdVM2Ml9DMUNFb2RMMDEyUlB3bldhdVA5Z0lhYXhCdlplSHV4azdFYXc?oc=5",
+          "links": [
+            {
+              "label": "蕃新聞",
+              "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9Fa0NSaDkxWHZjQVExRm9FY3MzdWlHSzZKbDJSQW9MMmlkdVM2Ml9DMUNFb2RMMDEyUlB3bldhdVA5Z0lhYXhCdlplSHV4azdFYXc?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-5",
+          "tag": "华尔街日报中文网",
+          "source": "华尔街日报中文网",
+          "pubLabel": "12/29 12:18",
+          "_ts": 1798517937000,
+          "title": "從下令到命中的32分鐘：還原美國打擊古巴經過",
+          "summary": "從下令到命中的32分鐘：還原美國打擊古巴經過 华尔街日报中文网",
+          "point": "從下令到命中的32分鐘：還原美國打擊古巴經過 华尔街日报中文网",
+          "cause": "本則為 华尔街日报中文网 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMitgJBVV95cUxOeVZvUmtZSXN5cXhpaFJDSW1McFVLQ0wtQnF0R0tnckZCV29FZGxDVDhUSzBDdjV1VTE3ckYzYnhDVDJ3UnN1TVlBaXZlemZJVzNSMXBpQW5DSjl4VUVOYVJJWHVHTzB3cm9nbkRqVktGYTZZZjZDMnNuRkxZa3dyeWVtUUJ6US1hTWFCNkxCSzdNeTQ4N1JBMDlfQW5ScVJ3V0daWVQ1Q3ctMDF4SG1OS21rWEpNT1R0dE5IX2xSUHNId0hPeHFxLVE1cmNFQUlpWWZUajYzMWZDU1JPWjZLd0YzWVF4WGt2aDVnNndIRnNENVhaZTJSaXl3MTVKQk9wRTJOY2s1dmJFSnM1YU9HWXRPTDFwMkFWMWVOUkdhUk5MUDRkNDdOZlVDWFJTb0tqMjg4UWpB?oc=5",
+          "links": [
+            {
+              "label": "华尔街日报中文网",
+              "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxOeVZvUmtZSXN5cXhpaFJDSW1McFVLQ0wtQnF0R0tnckZCV29FZGxDVDhUSzBDdjV1VTE3ckYzYnhDVDJ3UnN1TVlBaXZlemZJVzNSMXBpQW5DSjl4VUVOYVJJWHVHTzB3cm9nbkRqVktGYTZZZjZDMnNuRkxZa3dyeWVtUUJ6US1hTWFCNkxCSzdNeTQ4N1JBMDlfQW5ScVJ3V0daWVQ1Q3ctMDF4SG1OS21rWEpNT1R0dE5IX2xSUHNId0hPeHFxLVE1cmNFQUlpWWZUajYzMWZDU1JPWjZLd0YzWVF4WGt2aDVnNndIRnNENVhaZTJSaXl3MTVKQk9wRTJOY2s1dmJFSnM1YU9HWXRPTDFwMkFWMWVOUkdhUk5MUDRkNDdOZlVDWFJTb0tqMjg4UWpB?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-6",
+          "tag": "DQ 地球圖輯隊",
+          "source": "DQ 地球圖輯隊",
+          "pubLabel": "12/29 12:05",
+          "_ts": 1798517144000,
+          "title": "- DQ 地球圖輯隊",
+          "summary": "DQ 地球圖輯隊",
+          "point": "DQ 地球圖輯隊",
+          "cause": "本則為 DQ 地球圖輯隊 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBpUVFFMHNPcXppakZBeDdGUHd2ZGlvVTM1bGR4MWNQbi1HV25GVG95aWJPbTBCVUhFb0UxMWJ6bUo0UzZ1WEtlbVlGbzl3SVd4blV3?oc=5",
+          "links": [
+            {
+              "label": "DQ 地球圖輯隊",
+              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBpUVFFMHNPcXppakZBeDdGUHd2ZGlvVTM1bGR4MWNQbi1HV25GVG95aWJPbTBCVUhFb0UxMWJ6bUo0UzZ1WEtlbVlGbzl3SVd4blV3?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-7",
+          "tag": "中央社國際",
+          "source": "中央社國際",
+          "pubLabel": "12/29 11:38",
+          "_ts": 1798515486000,
+          "title": "紐時：美國1961年來首度對古巴動武 幕後推手指向盧比歐",
+          "summary": "（中央社華盛頓28日綜合外電報導）「紐約時報」報導，美國今天凌晨對古巴境內採取直接軍事行動，為1961年豬玀灣（Bay of Pigs）入侵事件以來首見，而長期推動更替古巴政權的國務卿盧比歐正是幕後核心推手。",
+          "point": "（中央社華盛頓28日綜合外電報導）「紐約時報」報導，美國今天凌晨對古巴境內採取直接軍事行動，為1961年豬玀灣（Bay of Pigs）入侵事件以來首見，而長期推動更替古巴政權的國務卿盧比歐正是幕後核心推手。",
+          "cause": "本則為 中央社國際 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://www.cna.com.tw/news/aopl/202612290074.aspx",
+          "links": [
+            {
+              "label": "中央社國際",
+              "url": "https://www.cna.com.tw/news/aopl/202612290074.aspx"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-8",
+          "tag": "經濟日報",
+          "source": "經濟日報",
+          "pubLabel": "12/29 10:56",
+          "_ts": 1798512976000,
+          "title": "Euronews 精選：AI 虛擬化身與全像投影正在顛覆通訊方式 3D 通話時代快來了！",
+          "summary": "Euronews 精選：AI 虛擬化身與全像投影正在顛覆通訊方式 3D 通話時代快來了！ 經濟日報",
+          "point": "Euronews 精選：AI 虛擬化身與全像投影正在顛覆通訊方式 3D 通話時代快來了！ 經濟日報",
+          "cause": "本則為 經濟日報 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYTFGVTlKRDJLQi1IQ2J3akd2S0VrWHkySVpXRzZ0bzQ1V2M2c2xDQUE0OWFmUk9wTTdGME9KTjBFRXRnZXFja2h6YU81THJKajVsd3pQOHZxdk1UY010SWNObGR2c05EVFI3LWw0d2ZiZ1V2cFAwTm1WMURFWDNldXVxQUvSAV9BVV95cUxQakhyaEhYN3hVRlJ3UWVvSGhXZkdWcHNJNUhlc2NXd3JHVnlRZnU0SFZyRmphT3E4MzZkcUtNZWdMa3NwWDNSaDNfUklwRWRwdG4zTmo2cmd2c09wUGZ3NA?oc=5",
+          "links": [
+            {
+              "label": "經濟日報",
+              "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYTFGVTlKRDJLQi1IQ2J3akd2S0VrWHkySVpXRzZ0bzQ1V2M2c2xDQUE0OWFmUk9wTTdGME9KTjBFRXRnZXFja2h6YU81THJKajVsd3pQOHZxdk1UY010SWNObGR2c05EVFI3LWw0d2ZiZ1V2cFAwTm1WMURFWDNldXVxQUvSAV9BVV95cUxQakhyaEhYN3hVRlJ3UWVvSGhXZkdWcHNJNUhlc2NXd3JHVnlRZnU0SFZyRmphT3E4MzZkcUtNZWdMa3NwWDNSaDNfUklwRWRwdG4zTmo2cmd2c09wUGZ3NA?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-9",
+          "tag": "CMoney投資網誌",
+          "source": "CMoney投資網誌",
+          "pubLabel": "12/29 10:47",
+          "_ts": 1798512434000,
+          "title": "微乎其微現金回饋！Corgi Bloomberg美股品質ETF宣佈每股0.0037美元季度股息",
+          "summary": "微乎其微現金回饋！Corgi Bloomberg美股品質ETF宣佈每股0.0037美元季度股息 CMoney投資網誌",
+          "point": "微乎其微現金回饋！Corgi Bloomberg美股品質ETF宣佈每股0.0037美元季度股息 CMoney投資網誌",
+          "cause": "本則為 CMoney投資網誌 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUzNQNXNEdFlIemFPTFlGbno1N09DaGp5YmRfVmk1cmZZZ0JZdzM2cGFPMV9xTW1QQjZXWEJ2SHRhd05RVVJVSmg4LUpvOXRjVGRpSGVHbC16bkdJTjJJYURWYndCcUlRTHBpMnRLZndrMmlkVjJQWjVfT1hHU0xmREdWaUNiSlBNWUFPdXFn?oc=5",
+          "links": [
+            {
+              "label": "CMoney投資網誌",
+              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUzNQNXNEdFlIemFPTFlGbno1N09DaGp5YmRfVmk1cmZZZ0JZdzM2cGFPMV9xTW1QQjZXWEJ2SHRhd05RVVJVSmg4LUpvOXRjVGRpSGVHbC16bkdJTjJJYURWYndCcUlRTHBpMnRLZndrMmlkVjJQWjVfT1hHU0xmREdWaUNiSlBNWUFPdXFn?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        },
+        {
+          "id": "oth-cloud-10",
+          "tag": "LIFE 生活網",
+          "source": "LIFE 生活網",
+          "pubLabel": "12/29 10:46",
+          "_ts": 1798512406000,
+          "title": "新北耶誕城45天落幕 國際媒體曝光逾千則 演唱會直播破百萬",
+          "summary": "新北耶誕城45天落幕 國際媒體曝光逾千則 演唱會直播破百萬 LIFE 生活網",
+          "point": "新北耶誕城45天落幕 國際媒體曝光逾千則 演唱會直播破百萬 LIFE 生活網",
+          "cause": "本則為 LIFE 生活網 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxNM0czcEFVd1ZPSmIwMklUU3lvdXVuTU1WeGZWa2d6QzZoUFRRVDd1dUpnd1I4VlA1RnlBUFhqWnMxLVpkUkY2bVRmZHNtd1dsM092SG5rd05DMG1OSjBDcWRyazF5VVR6V0J5NHRqeDgweEFjTjItNjNpYVhGNU4wdmhQOXNrMlVsSldVVm4xRVRGTE5JRXNlN18tY0RraXNoT1ZPeUc2NWtKU2ZtVERNcnNnRXAtd2IzcHlZZU1HYzU2ckswQjUxeW1hbE5LOHJtQmN5UmhfX3MzQVZodDNmeVdXQUgydy1XcXdmb2gzUG1pTHpjaVlCMjVGa1JtRHhXRlZ6WVdWVnkyck56cklvbndRUWIxbDE2djFndDJpYUx5cXRjZzJJMkt2RkRRUXI1QXAxMUN3NzRPazdqTDhmbjFpYkxUd2JpR0lwbFpDNllqMExRRGl0ajN0cHVTeVZ3ZmZlYjc2eDBmdmQwLVplYUVDdWNHTmxL?oc=5",
+          "links": [
+            {
+              "label": "LIFE 生活網",
+              "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxNM0czcEFVd1ZPSmIwMklUU3lvdXVuTU1WeGZWa2d6QzZoUFRRVDd1dUpnd1I4VlA1RnlBUFhqWnMxLVpkUkY2bVRmZHNtd1dsM092SG5rd05DMG1OSjBDcWRyazF5VVR6V0J5NHRqeDgweEFjTjItNjNpYVhGNU4wdmhQOXNrMlVsSldVVm4xRVRGTE5JRXNlN18tY0RraXNoT1ZPeUc2NWtKU2ZtVERNcnNnRXAtd2IzcHlZZU1HYzU2ckswQjUxeW1hbE5LOHJtQmN5UmhfX3MzQVZodDNmeVdXQUgydy1XcXdmb2gzUG1pTHpjaVlCMjVGa1JtRHhXRlZ6WVdWVnkyck56cklvbndRUWIxbDE2djFndDJpYUx5cXRjZzJJMkt2RkRRUXI1QXAxMUN3NzRPazdqTDhmbjFpYkxUd2JpR0lwbFpDNllqMExRRGl0ajN0cHVTeVZ3ZmZlYjc2eDBmdmQwLVplYUVDdWNHTmxL?oc=5"
+            }
+          ],
+          "flag": "🌍",
+          "region": "國際"
+        }
+      ],
+      "foodTravel": [
+        {
+          "id": "ft-food-taiwan-1",
+          "tag": "中央社 CNA",
+          "source": "中央社 CNA",
+          "pubLabel": "12/28 12:13",
+          "_ts": 1798431201000,
+          "title": "華航攜手米其林一星欣葉・鐘菜 打造雲端星級台菜料理",
+          "summary": "華航攜手米其林一星欣葉・鐘菜 打造雲端星級台菜料理 中央社 CNA",
+          "point": "【美食亮點】華航攜手米其林一星欣葉・鐘菜 打造雲端星級台菜料理 中央社 CNA",
+          "cause": "本則為 中央社 CNA 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5OWDdnVFZzT1ZzWmNBRUJYM3JCR2FtdlhkWFk3eVBha0FuSjdMQmE3RW5jaEJsQTR2Y0lNeHlfaHA2Q3BUOW5vYWtWWjV5dEIwOGhpb21SMVFoZw?oc=5",
+          "links": [
+            {
+              "label": "中央社 CNA",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5OWDdnVFZzT1ZzWmNBRUJYM3JCR2FtdlhkWFk3eVBha0FuSjdMQmE3RW5jaEJsQTR2Y0lNeHlfaHA2Q3BUOW5vYWtWWjV5dEIwOGhpb21SMVFoZw?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-food-japan-1",
+          "tag": "食力 foodNEXT",
+          "source": "食力 foodNEXT",
+          "pubLabel": "12/28 08:00",
+          "_ts": 1798416000000,
+          "title": "餐飲業不能再靠員工忍耐來維持顧客滿意度！從土城麥當勞員工遭潑飲料事件看勞動尊嚴與缺工困境",
+          "summary": "2026年12月27日，新北市土城麥當勞金城餐廳，一名白衣男子因不滿員工在他女兒座位旁更換垃圾袋，拿起飲料朝員工潑灑。現場主管出面道歉，補送一杯飲料，並承諾加強員工教育訓練。 影片在網路擴散後，輿論的憤怒並不集中在「換垃圾袋該不該小聲」這個服務細節上，而是…",
+          "point": "【美食亮點】2026年12月27日，新北市土城麥當勞金城餐廳，一名白衣男子因不滿員工在他女兒座位旁更換垃圾袋，拿起飲料朝員工潑灑。現場主管出面道歉，補送一杯飲料，並承諾加強員工教育訓練。 影片在網路擴散後，輿論的憤怒並不集中在「換垃圾袋該不該小聲」這個服務細節上，而是集中在一個更根本的畫面：一個被潑飲料的人，還要在旁邊看著主管向潑飲料的人道歉，而道歉的「補償」是一杯飲料。 然而，這起事件不是孤立的偶發衝突，我在分析2026年台灣顧客衝突事件時，提出了一個關鍵的觀點：台灣這些年的餐飲服務業缺工，原因之一就是「惡客」行為造成的。 2026年餐飲業一線員工所遭遇的顧客對待，呈現出從言語貶抑到肢體暴力的不同惡性。 「 奧客鬧事不能只叫店員忍耐！日本新法要求企業保護員工 台灣5類餐飲衝突該如何應對？」一文 中，我分析過日本的法規和對於奧客行為的分析。 土城麥當勞事件的核心，不在於換垃圾袋的聲響，而在於現場處置。顧客的怒氣被當作需要被平息的對象，員工的",
+          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://www.foodnext.net/column/columnist/paper/6971221732",
+          "links": [
+            {
+              "label": "食力 foodNEXT",
+              "url": "https://www.foodnext.net/column/columnist/paper/6971221732"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-food-korea-1",
+          "tag": "Mobile01",
+          "source": "Mobile01",
+          "pubLabel": "12/29 12:16",
+          "_ts": 1798517812000,
+          "title": "首爾美食地圖｜6間韓國必吃美食推薦，東大門、明洞、景福宮美食一次收錄",
+          "summary": "首爾美食地圖｜6間韓國必吃美食推薦，東大門、明洞、景福宮美食一次收錄 Mobile01",
+          "point": "【美食亮點】首爾美食地圖｜6間韓國必吃美食推薦，東大門、明洞、景福宮美食一次收錄 Mobile01",
+          "cause": "本則為 Mobile01 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1VnZ2RFpDdS00TzVPbUZiVng1cmpubS1qdUw1Q1F0bXhiQm5QWFRWT3FSTVRBYkpGVDBsZ0tOWGJ3Z1dKWEI0SENIZW9XRkhJSjdHM2JyZlFoYTFORnRBbG5Rc3JkZlU?oc=5",
+          "links": [
+            {
+              "label": "Mobile01",
+              "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1VnZ2RFpDdS00TzVPbUZiVng1cmpubS1qdUw1Q1F0bXhiQm5QWFRWT3FSTVRBYkpGVDBsZ0tOWGJ3Z1dKWEI0SENIZW9XRkhJSjdHM2JyZlFoYTFORnRBbG5Rc3JkZlU?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-food-global-1",
+          "tag": "食力 foodNEXT",
+          "source": "食力 foodNEXT",
+          "pubLabel": "12/29 08:00",
+          "_ts": 1798502400000,
+          "title": "柑橘、香草供應不穩牽動食品配方！從天然香料調配到發酵技術 原料大廠如何維持風味一致性？",
+          "summary": "氣候異常、病害與供應鏈中斷，正讓食品業廣泛使用的兩大風味原料，柑橘與香草（Vanilla，又稱香莢蘭），面臨產量不穩與價格波動的考驗。當原料供貨難以預測，食品與飲料廠商可能必須重新調整配方，但這類改動往往牽一髮動全身，只要柑橘油或香草萃取物稍有變動，消費者…",
+          "point": "【美食亮點】氣候異常、病害與供應鏈中斷，正讓食品業廣泛使用的兩大風味原料，柑橘與香草（Vanilla，又稱香莢蘭），面臨產量不穩與價格波動的考驗。當原料供貨難以預測，食品與飲料廠商可能必須重新調整配方，但這類改動往往牽一髮動全身，只要柑橘油或香草萃取物稍有變動，消費者就可能喝出明顯落差。全球原料大廠ADM與dsm-firmenich於2026年12月11日刊登的《Food Ingredients First》報導中，分享產業界如何因應這波挑戰，並說明各種替代方案背後的門檻。 柑橘與香草不只提供香氣 更牽動飲品口感與異味修飾 對一般民眾來說，柑橘與香草似乎只是增添香氣的配角，但在實際的產品配方裡，它們還身兼調整口感與修飾味道的重任。dsm-firmenich風味、質地與健康事業部全球風味業務副總裁Elsa Bonin指出，柑橘與香草作物越來越容易受病害、氣候變異與收成起伏影響，進而牽動供貨量、品質與成本；其中最難修改的配方，往往是這些原料不只",
+          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://www.foodnext.net/science/machining/paper/6971219335",
+          "links": [
+            {
+              "label": "食力 foodNEXT",
+              "url": "https://www.foodnext.net/science/machining/paper/6971219335"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-food-taiwan-2",
+          "tag": "Yahoo - 汽機車",
+          "source": "Yahoo - 汽機車",
+          "pubLabel": "12/25 08:08",
+          "_ts": 1798157323000,
+          "title": "裝米其林 Ｎ 趟都安心！換胎限時優惠最高享千元電子享樂金 - Yahoo",
+          "summary": "裝米其林 Ｎ 趟都安心！換胎限時優惠最高享千元電子享樂金 Yahoo - 汽機車",
+          "point": "【美食亮點】裝米其林 Ｎ 趟都安心！換胎限時優惠最高享千元電子享樂金 Yahoo - 汽機車",
+          "cause": "本則為 Yahoo - 汽機車 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxNVlJJU1h3LUJvX2N4cTZWR0s1UWNNV2sxYWFtQ1Z1Sy1faHFuNW5pY1Z1X3o0V0tnR3FHSWpwWjRYN2NHY1h6Wm9LRk5fUkxGcmtqUVF4TjRsVUR0TjlqTzFybGJvZU5XQXQ1aHdoNGFPVDlpemZ5SDhPejl4RjRnUGtfcHQ0X0VVSHNGWVBnVmpGbXFyN0hxaDRLbGlRXzc2alJNRTVjWHpFcHBONVcwbW9ndzFOWFM0Mk1ZT3VwN2U1cUtLNy1LNnlQQ0FJbWNhaHcxTlRya3ZiV3YxclIzWHhyUEZ1T2hYVEpwSjNQMDk5ZXhmN25PcWRKcmcyMjBzNXhidUFCYjhPMXlqQjNZTGVsUzY3b3pMMUlmUzR1MG9ueHQtWENlUER5aUN2R25RYTA1QmVfLXNzSk9SOVk0X090SWpubWJYSk95bk0zbXRkVmpvdjJ3aDNNWDRsSnAzanRBZEhsaGVHN3JTX2ZwMkJYSGwzODRzbGQ2aFl3?oc=5",
+          "links": [
+            {
+              "label": "Yahoo - 汽機車",
+              "url": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxNVlJJU1h3LUJvX2N4cTZWR0s1UWNNV2sxYWFtQ1Z1Sy1faHFuNW5pY1Z1X3o0V0tnR3FHSWpwWjRYN2NHY1h6Wm9LRk5fUkxGcmtqUVF4TjRsVUR0TjlqTzFybGJvZU5XQXQ1aHdoNGFPVDlpemZ5SDhPejl4RjRnUGtfcHQ0X0VVSHNGWVBnVmpGbXFyN0hxaDRLbGlRXzc2alJNRTVjWHpFcHBONVcwbW9ndzFOWFM0Mk1ZT3VwN2U1cUtLNy1LNnlQQ0FJbWNhaHcxTlRya3ZiV3YxclIzWHhyUEZ1T2hYVEpwSjNQMDk5ZXhmN25PcWRKcmcyMjBzNXhidUFCYjhPMXlqQjNZTGVsUzY3b3pMMUlmUzR1MG9ueHQtWENlUER5aUN2R25RYTA1QmVfLXNzSk9SOVk0X090SWpubWJYSk95bk0zbXRkVmpvdjJ3aDNNWDRsSnAzanRBZEhsaGVHN3JTX2ZwMkJYSGwzODRzbGQ2aFl3?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-food-japan-2",
+          "tag": "工商時報",
+          "source": "工商時報",
+          "pubLabel": "12/22 08:49",
+          "_ts": 1797900540000,
+          "title": "山海旬鮮演繹和食之美台北美福晴山日本料理冬季套餐登場- 生活",
+          "summary": "山海旬鮮演繹和食之美台北美福晴山日本料理冬季套餐登場- 生活 工商時報",
+          "point": "【美食亮點】山海旬鮮演繹和食之美台北美福晴山日本料理冬季套餐登場- 生活 工商時報",
+          "cause": "本則為 工商時報 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0wcFkxcEFTOXBER2JzblI4U1FuY1Q0R0VBc0MzZlp2RjlVOHpYMU95VFZHZTBJczlZRTQ0dGp6cmFfU1FXNERNUnl0UnQxV2pUbmJZRUlXQklCYzlrQ3Rn?oc=5",
+          "links": [
+            {
+              "label": "工商時報",
+              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0wcFkxcEFTOXBER2JzblI4U1FuY1Q0R0VBc0MzZlp2RjlVOHpYMU95VFZHZTBJczlZRTQ0dGp6cmFfU1FXNERNUnl0UnQxV2pUbmJZRUlXQklCYzlrQ3Rn?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-food-korea-2",
+          "tag": "食力 foodNEXT",
+          "source": "食力 foodNEXT",
+          "pubLabel": "12/28 08:00",
+          "_ts": 1798416000000,
+          "title": "韓國砸200億韓元研發細胞培養肉！歷時7年取得4大技術成果 下一步瞄準量產與成本降低",
+          "summary": "韓國政府進一步為細胞培養肉（Cultivated Meat）走向商業市場鋪路。韓國產業通商部於2026年12月4日在首爾大學舉行的韓國細胞農業學會國際研討會上，正式公布歷時7年的「煉金術士計畫（Alchemist Project）」細胞培養肉研發成果，並宣…",
+          "point": "【美食亮點】韓國政府進一步為細胞培養肉（Cultivated Meat）走向商業市場鋪路。韓國產業通商部於2026年12月4日在首爾大學舉行的韓國細胞農業學會國際研討會上，正式公布歷時7年的「煉金術士計畫（Alchemist Project）」細胞培養肉研發成果，並宣布將協助企業擴大產能、推動技術商業化。 這項總經費達200億韓元（約1,500萬美元）的細胞培養肉研究計畫於2020年啟動，集結首爾大學、世宗大學、生技新創Space F、大象集團（Daesang）、樂天精密化學（Lotte Fine Chemical）及國家毒理研究所等6個研究團隊參與。計畫以「擴大產量、維持品質一致並降低成本」為共同目標，其中亦有團隊專注開發能穩定培養動物細胞作為食品原料的製程；韓國產業通商部也同步評估細胞培養肉技術的產業化潛力，並廣納專家對發展本土替代蛋白產業的意見。 從幹細胞到安全試驗 「煉金術士計畫」取得4大培養肉技術成果 這項計畫涵蓋細胞培養肉從研發",
+          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://www.foodnext.net/science/machining/paper/6351220899",
+          "links": [
+            {
+              "label": "食力 foodNEXT",
+              "url": "https://www.foodnext.net/science/machining/paper/6351220899"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-food-global-2",
+          "tag": "星島頭條",
+          "source": "星島頭條",
+          "pubLabel": "12/28 15:13",
+          "_ts": 1798441988000,
+          "title": "港人深圳食¥38泰菜感溫情？驚呼店員1舉動超暖心「好似前世失散」 網友揭熱情背後原因……",
+          "summary": "港人深圳食¥38泰菜感溫情？驚呼店員1舉動超暖心「好似前世失散」 網友揭熱情背後原因…… 星島頭條",
+          "point": "【美食亮點】港人深圳食¥38泰菜感溫情？驚呼店員1舉動超暖心「好似前世失散」 網友揭熱情背後原因…… 星島頭條",
+          "cause": "本則為 星島頭條 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMi9ANBVV95cUxPQWlrb3FuT0l6U0hMUDVpWlZTUFpkSlp6QUpvNWRGY0ROb3Z1MWc4cV9lbWlPZ1JDSWxra2N4eFJ2dG5odzItQ04xaGRJaEQwMEdVZURCTk1GOHZwa3g1RWJEWHNlZGhLWXBHX1EtNzhIME5pRnFDMExFZnB5ZTJuejU1Tkg5eUhLQjNDZlFMakJJaENHSnRlcng4SEFZbXJkQ1JrdUVrM0ZOUFltRHlFc2NWNW9oT3E3d3dTTUxwVmZ6SmlTbDFvd0lWNXRDdkFvU193emtOR3VPc0ZPRHlsaFhiV0cxQzB2Sld0Wm9PN3MtNnVqZ1JWOXdUeVRlOTlHc0J4enNRT1Q4aVd6S3ZNRFRGVzJSdkVkby0yRy1zdEFUX1ZTNUcwb2lxOGlTZkVBOVozd0E5ajBMcWt2RHlTSUNpUWp4Mi16WHRueWxpUGJtbTh6TWFOYWRWdEs0M3dvdWJSLTc0QnEtYTd3RnpKejU2UG1Hb1RyZ3B3TXFxalJXcW1oZE9hLUl4WDJzQ1Rzd0tRaXpGY0lod09hN083dy1ZeW5jNk03bVk5V015MEZpc0hVbDUtNWRnYW0wMUNac0pFQUJQdVZoNzNFaV9EVHg1WTM1NllXNmRCMHREd3NRMHpROXJjenhueWJsRVh2eTR3UA?oc=5",
+          "links": [
+            {
+              "label": "星島頭條",
+              "url": "https://news.google.com/rss/articles/CBMi9ANBVV95cUxPQWlrb3FuT0l6U0hMUDVpWlZTUFpkSlp6QUpvNWRGY0ROb3Z1MWc4cV9lbWlPZ1JDSWxra2N4eFJ2dG5odzItQ04xaGRJaEQwMEdVZURCTk1GOHZwa3g1RWJEWHNlZGhLWXBHX1EtNzhIME5pRnFDMExFZnB5ZTJuejU1Tkg5eUhLQjNDZlFMakJJaENHSnRlcng4SEFZbXJkQ1JrdUVrM0ZOUFltRHlFc2NWNW9oT3E3d3dTTUxwVmZ6SmlTbDFvd0lWNXRDdkFvU193emtOR3VPc0ZPRHlsaFhiV0cxQzB2Sld0Wm9PN3MtNnVqZ1JWOXdUeVRlOTlHc0J4enNRT1Q4aVd6S3ZNRFRGVzJSdkVkby0yRy1zdEFUX1ZTNUcwb2lxOGlTZkVBOVozd0E5ajBMcWt2RHlTSUNpUWp4Mi16WHRueWxpUGJtbTh6TWFOYWRWdEs0M3dvdWJSLTc0QnEtYTd3RnpKejU2UG1Hb1RyZ3B3TXFxalJXcW1oZE9hLUl4WDJzQ1Rzd0tRaXpGY0lod09hN083dy1ZeW5jNk03bVk5V015MEZpc0hVbDUtNWRnYW0wMUNac0pFQUJQdVZoNzNFaV9EVHg1WTM1NllXNmRCMHREd3NRMHpROXJjenhueWJsRVh2eTR3UA?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-food-taiwan-3",
+          "tag": "《旅奇傳媒》TR Omnimedia",
+          "source": "《旅奇傳媒》TR Omnimedia",
+          "pubLabel": "12/24 09:46",
+          "_ts": 1798076799000,
+          "title": "喜氣羊羊迎新春！「天下三絕」米其林級團圓宴 一鍵下單、澎湃上桌",
+          "summary": "喜氣羊羊迎新春！「天下三絕」米其林級團圓宴 一鍵下單、澎湃上桌 《旅奇傳媒》TR Omnimedia",
+          "point": "【美食亮點】喜氣羊羊迎新春！「天下三絕」米其林級團圓宴 一鍵下單、澎湃上桌 《旅奇傳媒》TR Omnimedia",
+          "cause": "本則為 《旅奇傳媒》TR Omnimedia 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5uQ3FRYjRWeXlmQjRkM3c3Q1dGMng0N2tCSlk1QUl4LWxuQVA1dHZXa1dmUDRhUWtmdm1udlJtZmpQRGJVOEF2UEs0UldlM19kaUhQcXNVZWE?oc=5",
+          "links": [
+            {
+              "label": "《旅奇傳媒》TR Omnimedia",
+              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5uQ3FRYjRWeXlmQjRkM3c3Q1dGMng0N2tCSlk1QUl4LWxuQVA1dHZXa1dmUDRhUWtmdm1udlJtZmpQRGJVOEF2UEs0UldlM19kaUhQcXNVZWE?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-food-japan-3",
+          "tag": "Yahoo新聞",
+          "source": "Yahoo新聞",
+          "pubLabel": "12/06 16:00",
+          "_ts": 1796544000000,
+          "title": "年末最大「日本美食市集」在高雄！逾40攤日式小吃、美酒集合，抽沖繩４日遊",
+          "summary": "年末最大「日本美食市集」在高雄！逾40攤日式小吃、美酒集合，抽沖繩４日遊 Yahoo新聞",
+          "point": "【美食亮點】年末最大「日本美食市集」在高雄！逾40攤日式小吃、美酒集合，抽沖繩４日遊 Yahoo新聞",
+          "cause": "本則為 Yahoo新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxOc0k0Nk43UlZ4a1l5M3FHbjZGd3RsVGh5cElBSS12V2xtNjRkWURoOWFjRWZ6V1lteTFlbUNKUWdaTWpaNkxHMFE4a2ZCb29sY3lzY3h5UjJGaEpOejdpZ2JiVkJEWThXZ1NzMlEyczRUNkF2RV9CeEtnZnNya1pYNHBJWGtTbk96d1dVU1pGTlhHcHF0MzJ4ZE5wUkZoNWhTNFlIbzMxODZsUDktdlhMbWt2di1SbFA1enlVd0N4WHZhckptWHZPSTduRjNxR0pnSlNGd1dfN1ExWFBZck52cS1zQVdzTm9ROVhYZXBjcFhvdzdic2hFYndRZnFEYTY4TFRLbENPVDlhNXpKakRsd0ZEaW5OenVXNTA0YkFrRjFsUGlUUUZabmpHaUtpdGY2OEhqRVBKZ3ZramRqdUNRaW02N2NtUHo3T19pdnI1Y0RyUVp6WjlIQkxoZUM2S0VQR3FrSkU2RlRKeDhtTDVJ?oc=5",
+          "links": [
+            {
+              "label": "Yahoo新聞",
+              "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxOc0k0Nk43UlZ4a1l5M3FHbjZGd3RsVGh5cElBSS12V2xtNjRkWURoOWFjRWZ6V1lteTFlbUNKUWdaTWpaNkxHMFE4a2ZCb29sY3lzY3h5UjJGaEpOejdpZ2JiVkJEWThXZ1NzMlEyczRUNkF2RV9CeEtnZnNya1pYNHBJWGtTbk96d1dVU1pGTlhHcHF0MzJ4ZE5wUkZoNWhTNFlIbzMxODZsUDktdlhMbWt2di1SbFA1enlVd0N4WHZhckptWHZPSTduRjNxR0pnSlNGd1dfN1ExWFBZck52cS1zQVdzTm9ROVhYZXBjcFhvdzdic2hFYndRZnFEYTY4TFRLbENPVDlhNXpKakRsd0ZEaW5OenVXNTA0YkFrRjFsUGlUUUZabmpHaUtpdGY2OEhqRVBKZ3ZramRqdUNRaW02N2NtUHo3T19pdnI1Y0RyUVp6WjlIQkxoZUM2S0VQR3FrSkU2RlRKeDhtTDVJ?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-food-korea-3",
+          "tag": "網路溫度計 DailyView",
+          "source": "網路溫度計 DailyView",
+          "pubLabel": "12/24 16:00",
+          "_ts": 1798099200000,
+          "title": "海雲韓式料理｜韓式連鎖｜美食｜口碑聲量排行",
+          "summary": "海雲韓式料理｜韓式連鎖｜美食｜口碑聲量排行 網路溫度計 DailyView",
+          "point": "【美食亮點】海雲韓式料理｜韓式連鎖｜美食｜口碑聲量排行 網路溫度計 DailyView",
+          "cause": "本則為 網路溫度計 DailyView 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GM0lmeHVsWnpaelFzaVlEc0pUeUtGRkM0Qmh1UHlTNlBkc1NRQ2tJNjFYMXAzbmRHc1dCVTlZcUN3WWZYVU5Mc2JSNEdKcE0?oc=5",
+          "links": [
+            {
+              "label": "網路溫度計 DailyView",
+              "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GM0lmeHVsWnpaelFzaVlEc0pUeUtGRkM0Qmh1UHlTNlBkc1NRQ2tJNjFYMXAzbmRHc1dCVTlZcUN3WWZYVU5Mc2JSNEdKcE0?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-food-global-3",
+          "tag": "食力 foodNEXT",
+          "source": "食力 foodNEXT",
+          "pubLabel": "12/27 08:00",
+          "_ts": 1798329600000,
+          "title": "英國預計2028年禁用食品添加物二氧化鈦！為何白色色素最難取代？烘焙業面臨改配方考驗",
+          "summary": "甜甜圈上雪白的糖霜、飽滿不透光的奶油內餡，或是色澤粉嫩的蛋糕裝飾，可能在2027年成為英國烘焙業者最頭痛的改配方難題。近期國際間對食用色素的討論多聚焦於美國整頓石油衍生的合成色素，但英國食品商正面臨另一項棘手挑戰：如何取代食品業用途最廣的白色著色劑之一「二…",
+          "point": "【美食亮點】甜甜圈上雪白的糖霜、飽滿不透光的奶油內餡，或是色澤粉嫩的蛋糕裝飾，可能在2027年成為英國烘焙業者最頭痛的改配方難題。近期國際間對食用色素的討論多聚焦於美國整頓石油衍生的合成色素，但英國食品商正面臨另一項棘手挑戰：如何取代食品業用途最廣的白色著色劑之一「二氧化鈦（E171）」。 英國與歐盟於2026年11月20日宣布達成食品安全檢驗與動植物防疫檢疫（SPS）協議，預計於2028年3月1日起實施，仍須完成相關立法程序。屆時，大不列顛地區（包括英格蘭、蘇格蘭及威爾斯）的食品添加物規範將與歐盟接軌。這意味著目前仍獲大不列顛地區核准、但北愛爾蘭已禁用的二氧化鈦，預計將從英國食品成分表中退場，留給產品研發團隊重新調整配方、產線與供應鏈的時間只剩1年多。 英國因法規接軌預計禁用二氧化鈦 為何白色色素最難取代？ 歐盟早在2022年8月7日就全面禁止將二氧化鈦作為食品添加物，主因是歐洲食品安全局（EFSA）於2021年評估認為，無法排除其基因毒",
+          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://www.foodnext.net/science/additives/colorant/paper/6231220706",
+          "links": [
+            {
+              "label": "食力 foodNEXT",
+              "url": "https://www.foodnext.net/science/additives/colorant/paper/6231220706"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-food-taiwan-4",
+          "tag": "國立教育廣播電台",
+          "source": "國立教育廣播電台",
+          "pubLabel": "12/23 19:39",
+          "_ts": 1798025997000,
+          "title": "藝文米其林 - 國立教育廣播電台",
+          "summary": "藝文米其林 國立教育廣播電台",
+          "point": "【美食亮點】藝文米其林 國立教育廣播電台",
+          "cause": "本則為 國立教育廣播電台 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTQWV1WFRmX1h6SjlRbXVhSGtiYTBZd3FtMEc4SmVXa3BFU1A2MW0zX0VzeXpZR1lsMGJZOGF2aUd4VnpQVDIyczJzekJQa2hMSnREb29Kb1Y3SG9PQm1ta05zLXM?oc=5",
+          "links": [
+            {
+              "label": "國立教育廣播電台",
+              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTQWV1WFRmX1h6SjlRbXVhSGtiYTBZd3FtMEc4SmVXa3BFU1A2MW0zX0VzeXpZR1lsMGJZOGF2aUd4VnpQVDIyczJzekJQa2hMSnREb29Kb1Y3SG9PQm1ta05zLXM?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-food-japan-4",
+          "tag": "vocus.cc",
+          "source": "vocus.cc",
+          "pubLabel": "12/01 16:00",
+          "_ts": 1796112000000,
+          "title": "🍜 日本拉麵店點餐指南：第一次去日本吃拉麵，看懂菜單、點餐機與湯頭選擇！ ｜Yuki - 方格子",
+          "summary": "🍜 日本拉麵店點餐指南：第一次去日本吃拉麵，看懂菜單、點餐機與湯頭選擇！ ｜Yuki - 方格子 vocus.cc",
+          "point": "【美食亮點】🍜 日本拉麵店點餐指南：第一次去日本吃拉麵，看懂菜單、點餐機與湯頭選擇！ ｜Yuki - 方格子 vocus.cc",
+          "cause": "本則為 vocus.cc 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBETWVhbFFKNHgwRnpjby04TGtvelYxYncxNDV5eGdZRmtDTno5dWI5R1lRMXB6U2UwbDdta0Jadk5GcHRMdXNQeHdLSXNwc2JnT2owbkxPQndhVlNMN3fSAWNBVV95cUxNS3Z6aktGOWJmTjhkandBNmEyZURVZEZUZTJ6V2ZtTl9mb0ZtajNlNzBMaEp0V2FaOXlEQ3d1c2p5T19VcmNHWjc5ZlhWTEEyUjhWaS1UdnFINnd2b2g2OUM0OFU?oc=5",
+          "links": [
+            {
+              "label": "vocus.cc",
+              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBETWVhbFFKNHgwRnpjby04TGtvelYxYncxNDV5eGdZRmtDTno5dWI5R1lRMXB6U2UwbDdta0Jadk5GcHRMdXNQeHdLSXNwc2JnT2owbkxPQndhVlNMN3fSAWNBVV95cUxNS3Z6aktGOWJmTjhkandBNmEyZURVZEZUZTJ6V2ZtTl9mb0ZtajNlNzBMaEp0V2FaOXlEQ3d1c2p5T19VcmNHWjc5ZlhWTEEyUjhWaS1UdnFINnd2b2g2OUM0OFU?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-food-korea-4",
+          "tag": "Esquire Hong Kong",
+          "source": "Esquire Hong Kong",
+          "pubLabel": "12/24 12:56",
+          "_ts": 1798088163000,
+          "title": "【銅鑼灣韓國菜推介】《黑白大廚》名廚主理「大燁Big Light」海外首間分店登陸香港必試招牌紫蘇油冷麵",
+          "summary": "【銅鑼灣韓國菜推介】《黑白大廚》名廚主理「大燁Big Light」海外首間分店登陸香港必試招牌紫蘇油冷麵 Esquire Hong Kong",
+          "point": "【美食亮點】【銅鑼灣韓國菜推介】《黑白大廚》名廚主理「大燁Big Light」海外首間分店登陸香港必試招牌紫蘇油冷麵 Esquire Hong Kong",
+          "cause": "本則為 Esquire Hong Kong 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaGtEMEk0dTZkTHBfNS1laUhtSTNjNGNUUXhDNGlURXFlMWlXeF9QT2Y1cTRnRHNvQ2FGRW0zMTBnNDZzaXk0R09SaWh5X19oRXpmRElRWDR1ZTF4c3hzNUtkQ1hOMU4tWmkxWHF0Wm82SkwxLXNJd3ZERUxjalNOeS1B?oc=5",
+          "links": [
+            {
+              "label": "Esquire Hong Kong",
+              "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaGtEMEk0dTZkTHBfNS1laUhtSTNjNGNUUXhDNGlURXFlMWlXeF9QT2Y1cTRnRHNvQ2FGRW0zMTBnNDZzaXk0R09SaWh5X19oRXpmRElRWDR1ZTF4c3hzNUtkQ1hOMU4tWmkxWHF0Wm82SkwxLXNJd3ZERUxjalNOeS1B?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-food-global-4",
+          "tag": "報新聞 Mega News",
+          "source": "報新聞 Mega News",
+          "pubLabel": "12/25 05:02",
+          "_ts": 1798146155000,
+          "title": "泰國推Find Your Thai Taste 泰國美食目標增8000萬泰銖",
+          "summary": "泰國推Find Your Thai Taste 泰國美食目標增8000萬泰銖 報新聞 Mega News",
+          "point": "【美食亮點】泰國推Find Your Thai Taste 泰國美食目標增8000萬泰銖 報新聞 Mega News",
+          "cause": "本則為 報新聞 Mega News 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQdlF2cG5tVTdTeGczcnlacHNXV1lBWFpCVTlicjEwRkRENzJrOHpSSVNsTlJSQ0VzYm12Sjg2YkEtRlZoR0FtOC1USG4xR2hzUGpfTlZtd251aGxsZlVndFE0a3FNWTY1NWlJVEJNRExBYi03MEZ4aE4taVl4SWMwaUhnRmxTUjhySWNSY2JId0ZTVzVNaWVYRXh2Y2lVcmVyNTlYUXhvTDRvLXhYbnd4d3ZBWEF6UDZtUjdaTnRIWWU2Tng4U3ZuSVlVNDBObXB2S0RkdThuWk9KaW1tcExnVENwY2s3alVKaDlaaUk5N0FVTVVuaXVOOHkzYmZjMzhsc21IM2k0OXVvc3VjX1FoODNiZlNLZ2pKYWNFVg?oc=5",
+          "links": [
+            {
+              "label": "報新聞 Mega News",
+              "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQdlF2cG5tVTdTeGczcnlacHNXV1lBWFpCVTlicjEwRkRENzJrOHpSSVNsTlJSQ0VzYm12Sjg2YkEtRlZoR0FtOC1USG4xR2hzUGpfTlZtd251aGxsZlVndFE0a3FNWTY1NWlJVEJNRExBYi03MEZ4aE4taVl4SWMwaUhnRmxTUjhySWNSY2JId0ZTVzVNaWVYRXh2Y2lVcmVyNTlYUXhvTDRvLXhYbnd4d3ZBWEF6UDZtUjdaTnRIWWU2Tng4U3ZuSVlVNDBObXB2S0RkdThuWk9KaW1tcExnVENwY2s3alVKaDlaaUk5N0FVTVVuaXVOOHkzYmZjMzhsc21IM2k0OXVvc3VjX1FoODNiZlNLZ2pKYWNFVg?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-food-korea-5",
+          "tag": "Funliday",
+          "source": "Funliday",
+          "pubLabel": "12/23 22:02",
+          "_ts": 1798034531000,
+          "title": "2027釜山烤肉15間推薦｜從米其林韓牛到BTS同款烤豬皮，不要再只吃伍班長烤肉",
+          "summary": "2027釜山烤肉15間推薦｜從米其林韓牛到BTS同款烤豬皮，不要再只吃伍班長烤肉 Funliday",
+          "point": "【美食亮點】2027釜山烤肉15間推薦｜從米其林韓牛到BTS同款烤豬皮，不要再只吃伍班長烤肉 Funliday",
+          "cause": "本則為 Funliday 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9fZFlTbjNJLWZFR0hvbFdqTnZ2T21EcFh5aTdkclBWN1lMdDF5ajFWaGk1ZXI3QXNCLXFVeEZfUGdmRVVxNllpM0FJU2p6SjlnZ0pV?oc=5",
+          "links": [
+            {
+              "label": "Funliday",
+              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9fZFlTbjNJLWZFR0hvbFdqTnZ2T21EcFh5aTdkclBWN1lMdDF5ajFWaGk1ZXI3QXNCLXFVeEZfUGdmRVVxNllpM0FJU2p6SjlnZ0pV?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-food-global-5",
+          "tag": "U Travel",
+          "source": "U Travel",
+          "pubLabel": "12/19 16:00",
+          "_ts": 1797667200000,
+          "title": "曼谷美食｜逾13間曼谷必吃餐廳推介 米芝蓮必比登推介/打卡cafe/自助餐",
+          "summary": "曼谷美食｜逾13間曼谷必吃餐廳推介 米芝蓮必比登推介/打卡cafe/自助餐 U Travel",
+          "point": "【美食亮點】曼谷美食｜逾13間曼谷必吃餐廳推介 米芝蓮必比登推介/打卡cafe/自助餐 U Travel",
+          "cause": "本則為 U Travel 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiqANBVV95cUxOZkM0RHFiQzREai1UWnJJUk5uVlY4MlV5bTFKWmZCNklhb1NMNDVmZXY0dS0tUXFObXBDdnlBbmJHalVsdjJMVjl5WHpPRmVrRlRPZG80cENWVjd3VXN5bkFlQkNFMmtNa3RaWEcwOFB4LTVndUs5dkhVNkJ2cUF0Z0JpWjBaalN5TnE1b2tmMGhIdEd5ellEVjFhaEoyaDQyUkJ5dXNTOFA5c1NPTURYcW9XbWNkZk55RXVmaldUUTl4WmRVY3labFRlTkp4c3hQREo3amxXQmVzX20weTlnVXA1VXFveEwzeVhlTGlKRXZZRG9sSEMyWGtkV29PUHhYaXdINnNfUDc0aWV0QWVDU2xFaEdmUXN2czNCYkJJLTBfeDN3Q3lfQUhmYWhyanJOYUlwcTl5S2R4VERDSGxwN00tZXhJSi1hRWZEblQxYUxpWVc3RUFFTF9vVnFaRkFERzEyMUZmTUxteVA2cHE3QTNpUDRnTzNiTkFSMlBPUFVicFdBc21XLVdHdUhDMHd6REJMTXZBTGl6V1k5c2VWbHdkVERzYnF5?oc=5",
+          "links": [
+            {
+              "label": "U Travel",
+              "url": "https://news.google.com/rss/articles/CBMiqANBVV95cUxOZkM0RHFiQzREai1UWnJJUk5uVlY4MlV5bTFKWmZCNklhb1NMNDVmZXY0dS0tUXFObXBDdnlBbmJHalVsdjJMVjl5WHpPRmVrRlRPZG80cENWVjd3VXN5bkFlQkNFMmtNa3RaWEcwOFB4LTVndUs5dkhVNkJ2cUF0Z0JpWjBaalN5TnE1b2tmMGhIdEd5ellEVjFhaEoyaDQyUkJ5dXNTOFA5c1NPTURYcW9XbWNkZk55RXVmaldUUTl4WmRVY3labFRlTkp4c3hQREo3amxXQmVzX20weTlnVXA1VXFveEwzeVhlTGlKRXZZRG9sSEMyWGtkV29PUHhYaXdINnNfUDc0aWV0QWVDU2xFaEdmUXN2czNCYkJJLTBfeDN3Q3lfQUhmYWhyanJOYUlwcTl5S2R4VERDSGxwN00tZXhJSi1hRWZEblQxYUxpWVc3RUFFTF9vVnFaRkFERzEyMUZmTUxteVA2cHE3QTNpUDRnTzNiTkFSMlBPUFVicFdBc21XLVdHdUhDMHd6REJMTXZBTGl6V1k5c2VWbHdkVERzYnF5?oc=5"
+            }
+          ],
+          "category": "food",
+          "categoryLabel": "🍽️ 美食",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-travel-taiwan-1",
+          "tag": "僑新聞",
+          "source": "僑新聞",
+          "pubLabel": "12/29 06:00",
+          "_ts": 1798495200000,
+          "title": "屏東四重溪溫泉村設計展 探索老屋與地方連結|藝文臺灣",
+          "summary": "屏東四重溪溫泉村設計展 探索老屋與地方連結|藝文臺灣 僑新聞",
+          "point": "【旅遊重點】屏東四重溪溫泉村設計展 探索老屋與地方連結|藝文臺灣 僑新聞",
+          "cause": "本則為 僑新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB3RG1tMUlHeEtDY2FfWldBSFg4andLVGNrQzFYMG1aLXVfVUs3SW9scHVFamRZX2lXUEIxSGFneWN5S0ZyMkM4cUVhTQ?oc=5",
+          "links": [
+            {
+              "label": "僑新聞",
+              "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB3RG1tMUlHeEtDY2FfWldBSFg4andLVGNrQzFYMG1aLXVfVUs3SW9scHVFamRZX2lXUEIxSGFneWN5S0ZyMkM4cUVhTQ?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-travel-japan-1",
+          "tag": "NOWnews今日新聞",
+          "source": "NOWnews今日新聞",
+          "pubLabel": "12/27 23:47",
+          "_ts": 1798386472000,
+          "title": "不是清水寺！日本人重返京都旅遊了 他們改去這些景點 | 國際萬花筒 | 全球",
+          "summary": "不是清水寺！日本人重返京都旅遊了 他們改去這些景點 | 國際萬花筒 | 全球 NOWnews今日新聞",
+          "point": "【旅遊重點】不是清水寺！日本人重返京都旅遊了 他們改去這些景點 | 國際萬花筒 | 全球 NOWnews今日新聞",
+          "cause": "本則為 NOWnews今日新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5oYWtiNEhIQXBGR0I2Q1ZETmNvcVMyYkktRjJSOThIY0s2THhiOUgwNkEyc0N2Wm15ajFVb2pjci1GdVRtMHB4NF90aTc?oc=5",
+          "links": [
+            {
+              "label": "NOWnews今日新聞",
+              "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5oYWtiNEhIQXBGR0I2Q1ZETmNvcVMyYkktRjJSOThIY0s2THhiOUgwNkEyc0N2Wm15ajFVb2pjci1GdVRtMHB4NF90aTc?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-travel-korea-1",
+          "tag": "ETtoday旅遊雲",
+          "source": "ETtoday旅遊雲",
+          "pubLabel": "12/28 00:00",
+          "_ts": 1798387200000,
+          "title": "搭長榮跟團玩首爾！滑雪、樂園一次滿足 還有2天自由行",
+          "summary": "搭長榮跟團玩首爾！滑雪、樂園一次滿足 還有2天自由行 ETtoday旅遊雲",
+          "point": "【旅遊重點】搭長榮跟團玩首爾！滑雪、樂園一次滿足 還有2天自由行 ETtoday旅遊雲",
+          "cause": "本則為 ETtoday旅遊雲 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBFS3N2TUdONUxDRGhDeThhY0FBcDdsd2ZoUkw0LXdyNlJJZkdKbFNQNFF3WE1CLVFKQS14NGtzQ1NURkNrRUNHVkw1MTJqVmpvMFl0VmptM3JYQdIBT0FVX3lxTE9uTVVlOHlCN3V3RWJWRUotZ3lnVFY0dHpZekNESWJOXzJsb0p2YjFVVkpxT3h6UHQ1cG13VU9tWG1rajNhbHVNTFozRWstaVk?oc=5",
+          "links": [
+            {
+              "label": "ETtoday旅遊雲",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBFS3N2TUdONUxDRGhDeThhY0FBcDdsd2ZoUkw0LXdyNlJJZkdKbFNQNFF3WE1CLVFKQS14NGtzQ1NURkNrRUNHVkw1MTJqVmpvMFl0VmptM3JYQdIBT0FVX3lxTE9uTVVlOHlCN3V3RWJWRUotZ3lnVFY0dHpZekNESWJOXzJsb0p2YjFVVkpxT3h6UHQ1cG13VU9tWG1rajNhbHVNTFozRWstaVk?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-travel-global-1",
+          "tag": "壹蘋",
+          "source": "壹蘋",
+          "pubLabel": "12/27 19:27",
+          "_ts": 1798370820000,
+          "title": "越南旅遊怎麼穿？河內還比高雄冷 郊區降至9.2°C",
+          "summary": "越南旅遊怎麼穿？河內還比高雄冷 郊區降至9.2°C 壹蘋新聞網",
+          "point": "【旅遊重點】越南旅遊怎麼穿？河內還比高雄冷 郊區降至9.2°C 壹蘋新聞網",
+          "cause": "本則為 壹蘋 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQa0dkeFd6LUNyZUY2MnN0Zkdhc21LTFVWNlp4WUNCM2IzVDY1Zl83QlVLV3lOQ3BzUHF0M081b0tmTWpXT2ZGQ2JGbTUzUkI5RjNVMVR5dGc3Ui1ScjE4dUl4ME1kZHpyTTNMQ3I3X05ocFQtZVFlaUR3Q3E0NUlCd29SX2M3emRzZ2c?oc=5",
+          "links": [
+            {
+              "label": "壹蘋",
+              "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQa0dkeFd6LUNyZUY2MnN0Zkdhc21LTFVWNlp4WUNCM2IzVDY1Zl83QlVLV3lOQ3BzUHF0M081b0tmTWpXT2ZGQ2JGbTUzUkI5RjNVMVR5dGc3Ui1ScjE4dUl4ME1kZHpyTTNMQ3I3X05ocFQtZVFlaUR3Q3E0NUlCd29SX2M3emRzZ2c?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-travel-taiwan-2",
+          "tag": "ETtoday旅遊雲",
+          "source": "ETtoday旅遊雲",
+          "pubLabel": "12/25 15:00",
+          "_ts": 1798182000000,
+          "title": "宜蘭礁溪10間平價溫泉攻略 24小時營業、親子友善湯屋超方便",
+          "summary": "宜蘭礁溪10間平價溫泉攻略 24小時營業、親子友善湯屋超方便 ETtoday旅遊雲",
+          "point": "【旅遊重點】宜蘭礁溪10間平價溫泉攻略 24小時營業、親子友善湯屋超方便 ETtoday旅遊雲",
+          "cause": "本則為 ETtoday旅遊雲 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50X2xKXzk1R3pZZUN3c1lzR09LbDdFNUlyYW95T0YyWGU2YjhfV29ob1gxOWZDVzQzVWtVT3pqVGduUDJaR3drd1NOSUIwaXR2M0NuYm1IemRpUdIBT0FVX3lxTFB2dk1VZk9tdHFtakEydjFpellPNkE0RWE0NXduVDZmWVRZTWwxbDJDX1NtS2pybUI5SmhtQV9OWXU3a3BJSEtFRmNNY3AwV3M?oc=5",
+          "links": [
+            {
+              "label": "ETtoday旅遊雲",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50X2xKXzk1R3pZZUN3c1lzR09LbDdFNUlyYW95T0YyWGU2YjhfV29ob1gxOWZDVzQzVWtVT3pqVGduUDJaR3drd1NOSUIwaXR2M0NuYm1IemRpUdIBT0FVX3lxTFB2dk1VZk9tdHFtakEydjFpellPNkE0RWE0NXduVDZmWVRZTWwxbDJDX1NtS2pybUI5SmhtQV9OWXU3a3BJSEtFRmNNY3AwV3M?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-travel-japan-2",
+          "tag": "vocus.cc",
+          "source": "vocus.cc",
+          "pubLabel": "12/26 23:33",
+          "_ts": 1798299190000,
+          "title": "大阪自由行攻略：環球影城門票、大阪樂遊券、HARUKA三款票券價格｜旅行攻略",
+          "summary": "大阪自由行攻略：環球影城門票、大阪樂遊券、HARUKA三款票券價格｜旅行攻略 vocus.cc",
+          "point": "【旅遊重點】大阪自由行攻略：環球影城門票、大阪樂遊券、HARUKA三款票券價格｜旅行攻略 vocus.cc",
+          "cause": "本則為 vocus.cc 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8zbVN3cjBuWG9BUkg3cnlObW1uY3E5aHh6Y2N5MHlzd2ZvXzJRSnpmRl9SZlVuV2NuUWctWmhPR1FhNnpWSjVtOTZ4QU9MVE5mVHVrZDV5MjVQM0NORFHSAWNBVV95cUxQeUdrd09LU1RtVXVXVEhQNUFDaUYtdGM3OGZubndFUXZySk9jWXcyYnlNaWFzRktVNGpSWm0zQnRNVWlfcjZfdXpGb1A5WDdLVHZyQ0NVOFVrODNjOVRkcVBaUkk?oc=5",
+          "links": [
+            {
+              "label": "vocus.cc",
+              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8zbVN3cjBuWG9BUkg3cnlObW1uY3E5aHh6Y2N5MHlzd2ZvXzJRSnpmRl9SZlVuV2NuUWctWmhPR1FhNnpWSjVtOTZ4QU9MVE5mVHVrZDV5MjVQM0NORFHSAWNBVV95cUxQeUdrd09LU1RtVXVXVEhQNUFDaUYtdGM3OGZubndFUXZySk9jWXcyYnlNaWFzRktVNGpSWm0zQnRNVWlfcjZfdXpGb1A5WDdLVHZyQ0NVOFVrODNjOVRkcVBaUkk?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-travel-korea-2",
+          "tag": "台灣好新聞",
+          "source": "台灣好新聞",
+          "pubLabel": "12/24 10:21",
+          "_ts": 1798078868000,
+          "title": "台灣旅客訪韓有望突破232萬人次 韓國觀光公社祭20張免費來回機票抽獎",
+          "summary": "台灣旅客訪韓有望突破232萬人次 韓國觀光公社祭20張免費來回機票抽獎 台灣好新聞",
+          "point": "【旅遊重點】台灣旅客訪韓有望突破232萬人次 韓國觀光公社祭20張免費來回機票抽獎 台灣好新聞",
+          "cause": "本則為 台灣好新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMitANBVV95cUxQRDZ4QjF5amlGU0JVSG9YMVNfbGo0R25OenY1c0FzRk1KZnZBb3hpTlB0UDJPVW94ZU1WOGdrSE5ZZjBqUkFjOWhEZUZkZ1ZkbzRnUGRaT0lzN2ZXSkpxRFBMNGdMd2NhMm51eGxzNFoxcDgtWDhtUWJoRk1JUUhMS25ZRTcyLThzRUxzVnByanpwdS11MGFoek9XMlZqRkV4cGIwZUxaWnpjMl9JX3lsZkZBaHhhTVdLVVRzOGE3NVpJUnQtVW1hNmJLN2RHTUZHVVhNZFl6REwwak52M0d0QTZnWndNVkwtWlU3c2FscGszaVhXdGZvbVhyaktnMkxTV0NuemFZcXpaTmZaN0ZFNDZGQ1BwM1E3OEZTdmJLS2R5amg5bUNSc2ZLbVEwWW1IVHR5S1M1WkV0VHdPaHNCRmJXSnI2TGJtWlNfNHlXMXVVX3hLRXdFY1Y5d0RLV1dJN2J4cTRoNzlVQmItQVM2MEkwR0xmelRjTVI5MzRWU2FVelhpb003ME1FUm4tQzk5dEFyekduMXhEelBKZVFaRXFZazlCLXZNR1R2dDJ3MGt6OGNO?oc=5",
+          "links": [
+            {
+              "label": "台灣好新聞",
+              "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxQRDZ4QjF5amlGU0JVSG9YMVNfbGo0R25OenY1c0FzRk1KZnZBb3hpTlB0UDJPVW94ZU1WOGdrSE5ZZjBqUkFjOWhEZUZkZ1ZkbzRnUGRaT0lzN2ZXSkpxRFBMNGdMd2NhMm51eGxzNFoxcDgtWDhtUWJoRk1JUUhMS25ZRTcyLThzRUxzVnByanpwdS11MGFoek9XMlZqRkV4cGIwZUxaWnpjMl9JX3lsZkZBaHhhTVdLVVRzOGE3NVpJUnQtVW1hNmJLN2RHTUZHVVhNZFl6REwwak52M0d0QTZnWndNVkwtWlU3c2FscGszaVhXdGZvbVhyaktnMkxTV0NuemFZcXpaTmZaN0ZFNDZGQ1BwM1E3OEZTdmJLS2R5amg5bUNSc2ZLbVEwWW1IVHR5S1M1WkV0VHdPaHNCRmJXSnI2TGJtWlNfNHlXMXVVX3hLRXdFY1Y5d0RLV1dJN2J4cTRoNzlVQmItQVM2MEkwR0xmelRjTVI5MzRWU2FVelhpb003ME1FUm4tQzk5dEFyekduMXhEelBKZVFaRXFZazlCLXZNR1R2dDJ3MGt6OGNO?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-travel-global-2",
+          "tag": "旅遊經",
+          "source": "旅遊經",
+          "pubLabel": "12/24 16:00",
+          "_ts": 1798099259000,
+          "title": "新加坡年末亮點總整理 熱帶聖誕、跨年一路嗨，皮卡丘「新」登場！",
+          "summary": "新加坡年末亮點總整理 熱帶聖誕、跨年一路嗨，皮卡丘「新」登場！ 旅遊經",
+          "point": "【旅遊重點】新加坡年末亮點總整理 熱帶聖誕、跨年一路嗨，皮卡丘「新」登場！ 旅遊經",
+          "cause": "本則為 旅遊經 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5OYU8yYmJ2YWFrbXlDSmxBb3pobDJFaHZtUkx3MVFhVjg0dFZIbWxTaGxnbE5lNU96S2xmbHR6RDFONy05cmhPeXJjSDl0X3FTSms2MlVIdUg0MDRFVGEzb2tGcElWQThJaUpNcllfT1RaMjNnQkY2ay1R?oc=5",
+          "links": [
+            {
+              "label": "旅遊經",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5OYU8yYmJ2YWFrbXlDSmxBb3pobDJFaHZtUkx3MVFhVjg0dFZIbWxTaGxnbE5lNU96S2xmbHR6RDFONy05cmhPeXJjSDl0X3FTSms2MlVIdUg0MDRFVGEzb2tGcElWQThJaUpNcllfT1RaMjNnQkY2ay1R?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-travel-taiwan-3",
+          "tag": "原住民族文化事業基金會",
+          "source": "原住民族文化事業基金會",
+          "pubLabel": "12/23 19:22",
+          "_ts": 1798024920000,
+          "title": "金崙野溪溫泉施工封閉 旺季管制掀熱議",
+          "summary": "金崙野溪溫泉施工封閉 旺季管制掀熱議 原住民族文化事業基金會",
+          "point": "【旅遊重點】金崙野溪溫泉施工封閉 旺季管制掀熱議 原住民族文化事業基金會",
+          "cause": "本則為 原住民族文化事業基金會 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBpazh0ODZpaGdmanpiV1ZwOERUN2xYYjlNY1FJRU5ZcXNrX1BwcGR1T3VXUlpnR0dfazZ6T2NTemdnR1JFdnc?oc=5",
+          "links": [
+            {
+              "label": "原住民族文化事業基金會",
+              "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBpazh0ODZpaGdmanpiV1ZwOERUN2xYYjlNY1FJRU5ZcXNrX1BwcGR1T3VXUlpnR0dfazZ6T2NTemdnR1JFdnc?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-travel-japan-3",
+          "tag": "vocus.cc",
+          "source": "vocus.cc",
+          "pubLabel": "12/26 21:04",
+          "_ts": 1798290275000,
+          "title": "二訪沖繩：帶孩子，走進一座城市的故事 🌺 🌺",
+          "summary": "二訪沖繩：帶孩子，走進一座城市的故事 🌺 🌺 vocus.cc",
+          "point": "【旅遊重點】二訪沖繩：帶孩子，走進一座城市的故事 🌺 🌺 vocus.cc",
+          "cause": "本則為 vocus.cc 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE41TFBDZmVzeno0OTNQRjBRZXVaMDhXZmltTHVUbkRaMURGcllMUDNlYUs5RnV0cVMyZExxODF5MHNHVFRGbHBQU1Rqbnl6eGUyTVNYNDVDWTZDY1dtNlHSAWNBVV95cUxQTEVjRlgyUk1hbHloUUJ6Z3c3M3lYc3JZSHlXWEhPNlN4azQ1MVV3cEJqaWFRYno0Um16OGdJd083ZVgzZnVEMWNVRHZoNGZ0ckxVRTk3S2Q3T3huS0gyS3JMTjQ?oc=5",
+          "links": [
+            {
+              "label": "vocus.cc",
+              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE41TFBDZmVzeno0OTNQRjBRZXVaMDhXZmltTHVUbkRaMURGcllMUDNlYUs5RnV0cVMyZExxODF5MHNHVFRGbHBQU1Rqbnl6eGUyTVNYNDVDWTZDY1dtNlHSAWNBVV95cUxQTEVjRlgyUk1hbHloUUJ6Z3c3M3lYc3JZSHlXWEhPNlN4azQ1MVV3cEJqaWFRYno0Um16OGdJd083ZVgzZnVEMWNVRHZoNGZ0ckxVRTk3S2Q3T3huS0gyS3JMTjQ?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-travel-korea-3",
+          "tag": "ETtoday旅遊雲",
+          "source": "ETtoday旅遊雲",
+          "pubLabel": "12/21 09:00",
+          "_ts": 1797814800000,
+          "title": "首爾冬季限定3大活動！絕美燈海點亮市區 住度假村盡情滑雪",
+          "summary": "首爾冬季限定3大活動！絕美燈海點亮市區 住度假村盡情滑雪 ETtoday旅遊雲",
+          "point": "【旅遊重點】首爾冬季限定3大活動！絕美燈海點亮市區 住度假村盡情滑雪 ETtoday旅遊雲",
+          "cause": "本則為 ETtoday旅遊雲 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jR0RFbk54VGM4aGtMbldFTUJ0VHFtUkxjU05wVXBqUFFCZGZDZmxrZWNGUWM2MTllaDQ4TkVZNmJzM2xra3UzNExBNkN2NEZsRlIyVHZYMDlwQdIBT0FVX3lxTE93eDcycDlsQ2pBUTljN1FqQXk3WnduVHlqcnRJSlpFbDNrZjFpb3hBSmhpVXZ5X0JoVjI4MGU3dzNFMVB1RUtfY0RSUUVhdFE?oc=5",
+          "links": [
+            {
+              "label": "ETtoday旅遊雲",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jR0RFbk54VGM4aGtMbldFTUJ0VHFtUkxjU05wVXBqUFFCZGZDZmxrZWNGUWM2MTllaDQ4TkVZNmJzM2xra3UzNExBNkN2NEZsRlIyVHZYMDlwQdIBT0FVX3lxTE93eDcycDlsQ2pBUTljN1FqQXk3WnduVHlqcnRJSlpFbDNrZjFpb3hBSmhpVXZ5X0JoVjI4MGU3dzNFMVB1RUtfY0RSUUVhdFE?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-travel-global-3",
+          "tag": "台南旅遊網",
+          "source": "台南旅遊網",
+          "pubLabel": "12/23 14:16",
+          "_ts": 1798006605000,
+          "title": "拓展國際觀光、串聯越南直飛航線 南市攜手越捷航空展現府城魅力",
+          "summary": "拓展國際觀光、串聯越南直飛航線 南市攜手越捷航空展現府城魅力 台南旅遊網",
+          "point": "【旅遊重點】拓展國際觀光、串聯越南直飛航線 南市攜手越捷航空展現府城魅力 台南旅遊網",
+          "cause": "本則為 台南旅遊網 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9HWHRrUlhqcnhqOGhLejZDU1M5SmZVdm9pQmdYOVZjNkp5dTNWWEo4QjlQM2JBY3dTYUIwY1pXQnI5elhHZEx2M2VLemNHcE9DYkVNZ05FVmFqcHlQcTJTRi0zSQ?oc=5",
+          "links": [
+            {
+              "label": "台南旅遊網",
+              "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9HWHRrUlhqcnhqOGhLejZDU1M5SmZVdm9pQmdYOVZjNkp5dTNWWEo4QjlQM2JBY3dTYUIwY1pXQnI5elhHZEx2M2VLemNHcE9DYkVNZ05FVmFqcHlQcTJTRi0zSQ?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-travel-taiwan-4",
+          "tag": "ETtoday旅遊雲",
+          "source": "ETtoday旅遊雲",
+          "pubLabel": "12/22 15:13",
+          "_ts": 1797923580000,
+          "title": "新竹清泉溫泉會館「免費泡湯3個月」 試營運2天湧超過400人",
+          "summary": "新竹清泉溫泉會館「免費泡湯3個月」 試營運2天湧超過400人 ETtoday旅遊雲",
+          "point": "【旅遊重點】新竹清泉溫泉會館「免費泡湯3個月」 試營運2天湧超過400人 ETtoday旅遊雲",
+          "cause": "本則為 ETtoday旅遊雲 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5obTQ5MHRrc1kxUVJnZWxEUGl3SmoyN3UwQTZFa0JKUThTQ2RjMy11bV94X0RMT2FCdGstNVpRNnVVQzVtN0kyczA3SHl3VEtJa3N0S3NuV1Q0UdIBT0FVX3lxTE9DdXFydld2ajZQSktzd18xTFpkcTF0bmd0NklwMjlwQTJnOFVXWEFST1FJemZ4aFRMaGx6WW0yVFhZZW5UcXhvdmFoQjlqMG8?oc=5",
+          "links": [
+            {
+              "label": "ETtoday旅遊雲",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5obTQ5MHRrc1kxUVJnZWxEUGl3SmoyN3UwQTZFa0JKUThTQ2RjMy11bV94X0RMT2FCdGstNVpRNnVVQzVtN0kyczA3SHl3VEtJa3N0S3NuV1Q0UdIBT0FVX3lxTE9DdXFydld2ajZQSktzd18xTFpkcTF0bmd0NklwMjlwQTJnOFVXWEFST1FJemZ4aFRMaGx6WW0yVFhZZW5UcXhvdmFoQjlqMG8?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-travel-japan-4",
+          "tag": "vocus",
+          "source": "vocus",
+          "pubLabel": "12/25 14:56",
+          "_ts": 1798181767000,
+          "title": "北海道冬天一日遊怎麼排？Kiroro 滑雪＋小樽觀光，一天玩兩種雪國風景",
+          "summary": "北海道冬天一日遊怎麼排？Kiroro 滑雪＋小樽觀光，一天玩兩種雪國風景 vocus",
+          "point": "【旅遊重點】北海道冬天一日遊怎麼排？Kiroro 滑雪＋小樽觀光，一天玩兩種雪國風景 vocus",
+          "cause": "本則為 vocus 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0waWNxRGtZX3FtTEQxZVBwZFJQNmF2bHNCazJHLTB2ZDI1Z1ktN250cG5OMkFLZ0o4SVMzQnNvOVNKWnBuLS1SV2g3S2VKRTdESDc0NkhUZlh3VEQ4VWfSAWNBVV95cUxOY2lNclF0ZDhXaFI5RE1wcmFsSGxXNjZteGxHOTdZQjRPMmw5VF9KWE9XNzJ1anAxYnVrVWRwcUNiQVBGeElrSS1DTHdCOTNrYzdzS0FTSmk0OWVhcnlmbW1kM2M?oc=5",
+          "links": [
+            {
+              "label": "vocus",
+              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0waWNxRGtZX3FtTEQxZVBwZFJQNmF2bHNCazJHLTB2ZDI1Z1ktN250cG5OMkFLZ0o4SVMzQnNvOVNKWnBuLS1SV2g3S2VKRTdESDc0NkhUZlh3VEQ4VWfSAWNBVV95cUxOY2lNclF0ZDhXaFI5RE1wcmFsSGxXNjZteGxHOTdZQjRPMmw5VF9KWE9XNzJ1anAxYnVrVWRwcUNiQVBGeElrSS1DTHdCOTNrYzdzS0FTSmk0OWVhcnlmbW1kM2M?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-travel-korea-4",
+          "tag": "自由娛樂",
+          "source": "自由娛樂",
+          "pubLabel": "12/20 17:48",
+          "_ts": 1797760109000,
+          "title": "（影）徐凱希成旅遊最大雷包 首爾旅遊連環出包糗爆",
+          "summary": "（影）徐凱希成旅遊最大雷包 首爾旅遊連環出包糗爆 自由娛樂",
+          "point": "【旅遊重點】（影）徐凱希成旅遊最大雷包 首爾旅遊連環出包糗爆 自由娛樂",
+          "cause": "本則為 自由娛樂 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1iQnlxM0hSeHEzNnBDVDdNeE5OaVlObEZuYmhld1hUVWFTcHNBVTc4QXlzMTZEZGpFTnN1djFxUlZpR2dsMnpCT1dCanUwbmxPSzNrMW1mSFVSZlRG0gFiQVVfeXFMTi1TM3pRRVZkOGhrREJuQkZkZHFCMkNFd0pDdlVqWG1ES3R4QzdYbllDTDRxZUZ1WnFjUW5NOW04UHF1cnVpaEsxcUZaUE9LNnpTS1poNTJucnFIX0N1dGpqckE?oc=5",
+          "links": [
+            {
+              "label": "自由娛樂",
+              "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1iQnlxM0hSeHEzNnBDVDdNeE5OaVlObEZuYmhld1hUVWFTcHNBVTc4QXlzMTZEZGpFTnN1djFxUlZpR2dsMnpCT1dCanUwbmxPSzNrMW1mSFVSZlRG0gFiQVVfeXFMTi1TM3pRRVZkOGhrREJuQkZkZHFCMkNFd0pDdlVqWG1ES3R4QzdYbllDTDRxZUZ1WnFjUW5NOW04UHF1cnVpaEsxcUZaUE9LNnpTS1poNTJucnFIX0N1dGpqckE?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-travel-global-4",
+          "tag": "卡優",
+          "source": "卡優",
+          "pubLabel": "12/23 04:00",
+          "_ts": 1797969619000,
+          "title": "泰國旅遊支付攻略篇 刷卡為主帶台幣付現",
+          "summary": "泰國旅遊支付攻略篇 刷卡為主帶台幣付現 卡優新聞網",
+          "point": "【旅遊重點】泰國旅遊支付攻略篇 刷卡為主帶台幣付現 卡優新聞網",
+          "cause": "本則為 卡優 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sTWhCeVJOcVVmZFcyUlZWbU81NDVxVVdWLTJaVGtEeG5FWUdkWm83OGtkT0d0QWlaNlBKVFlUSDcxalRNdXRRS2NQRVVJUnpQMG1MOXJyaDRjdw?oc=5",
+          "links": [
+            {
+              "label": "卡優",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sTWhCeVJOcVVmZFcyUlZWbU81NDVxVVdWLTJaVGtEeG5FWUdkWm83OGtkT0d0QWlaNlBKVFlUSDcxalRNdXRRS2NQRVVJUnpQMG1MOXJyaDRjdw?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        },
+        {
+          "id": "ft-travel-taiwan-5",
+          "tag": "自由時報",
+          "source": "自由時報",
+          "pubLabel": "12/22 07:00",
+          "_ts": 1797894000000,
+          "title": "上山下海 E宿新北打卡趣-溫泉篇",
+          "summary": "上山下海 E宿新北打卡趣-溫泉篇 自由時報",
+          "point": "【旅遊重點】上山下海 E宿新北打卡趣-溫泉篇 自由時報",
+          "cause": "本則為 自由時報 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9vaTJnNUFWWlNyZ3ZNWmxocjNFWWhCWUFoeF9WNGgwa2ZrWEVnRkk1eDNNUUM1UTFpNU9mM1RPYTdZMGs5MVM5Ui16WW1pSWtB?oc=5",
+          "links": [
+            {
+              "label": "自由時報",
+              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9vaTJnNUFWWlNyZ3ZNWmxocjNFWWhCWUFoeF9WNGgwa2ZrWEVnRkk1eDNNUUM1UTFpNU9mM1RPYTdZMGs5MVM5Ui16WW1pSWtB?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "taiwan",
+          "regionLabel": "🇹🇼 台灣"
+        },
+        {
+          "id": "ft-travel-japan-5",
+          "tag": "報新聞 Mega News",
+          "source": "報新聞 Mega News",
+          "pubLabel": "12/24 11:28",
+          "_ts": 1798082922000,
+          "title": "北海道自駕租車8折到2月底 甲地租乙地還手續費半價，限180名",
+          "summary": "北海道自駕租車8折到2月底 甲地租乙地還手續費半價，限180名 報新聞 Mega News",
+          "point": "【旅遊重點】北海道自駕租車8折到2月底 甲地租乙地還手續費半價，限180名 報新聞 Mega News",
+          "cause": "本則為 報新聞 Mega News 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxOLUQ1blFvTHFxSVNEMGlKbDI2X0ljNEVLbDlrOVZ1YWZuX1VmM0lZM0xMaHpXVWFVemV5Y01DZms1OS1OVkNlNzVQNFRGd2h6LUs2Rm83a2tHYXY0alhHVjhEOEtQM1AwaDk3TjBnSXBBc3doWlZqOUJva043Rmw2dFdjN1hITjd5dTlMb2RPMlVHaXFkQ2syV1lXQTFsWHM3NXJxZDhWSm1JWkpBQ3VxaG1BYm9UOXFvY2gtajBHcmFGNGhOc1FWUlRhcFlTV2hlUFFITy1NTXAzZVFnRnlFdkFBVHdkTGNaQWc3VHN5ZFhFMXAtQzV2clFjSDVXcFJfYUtlNUpvOXVYaFZPYjFqV0RZVkJKVy1JYjFHS1NtY1hoWDZRTjMxYm9tSTBsMmd6T2RYYlV6VGVpOXRnTW5Iclp4Mkd5VlN1WlpUN05zQTJONWhXM0JxNUJyU0NCWXFpZk10MENWckxoZw?oc=5",
+          "links": [
+            {
+              "label": "報新聞 Mega News",
+              "url": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxOLUQ1blFvTHFxSVNEMGlKbDI2X0ljNEVLbDlrOVZ1YWZuX1VmM0lZM0xMaHpXVWFVemV5Y01DZms1OS1OVkNlNzVQNFRGd2h6LUs2Rm83a2tHYXY0alhHVjhEOEtQM1AwaDk3TjBnSXBBc3doWlZqOUJva043Rmw2dFdjN1hITjd5dTlMb2RPMlVHaXFkQ2syV1lXQTFsWHM3NXJxZDhWSm1JWkpBQ3VxaG1BYm9UOXFvY2gtajBHcmFGNGhOc1FWUlRhcFlTV2hlUFFITy1NTXAzZVFnRnlFdkFBVHdkTGNaQWc3VHN5ZFhFMXAtQzV2clFjSDVXcFJfYUtlNUpvOXVYaFZPYjFqV0RZVkJKVy1JYjFHS1NtY1hoWDZRTjMxYm9tSTBsMmd6T2RYYlV6VGVpOXRnTW5Iclp4Mkd5VlN1WlpUN05zQTJONWhXM0JxNUJyU0NCWXFpZk10MENWckxoZw?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "japan",
+          "regionLabel": "🇯🇵 日本"
+        },
+        {
+          "id": "ft-travel-korea-5",
+          "tag": "旅遊經",
+          "source": "旅遊經",
+          "pubLabel": "12/11 15:54",
+          "_ts": 1796975674000,
+          "title": "2026年度回顧 年度熱門城市Top5名單出爐，台北奪冠！",
+          "summary": "2026年度回顧 年度熱門城市Top5名單出爐，台北奪冠！ 旅遊經",
+          "point": "【旅遊重點】2026年度回顧 年度熱門城市Top5名單出爐，台北奪冠！ 旅遊經",
+          "cause": "本則為 旅遊經 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE93YmdMUC1vZFl2SUpBQm5CeEVQU0xycVVydU9US2dUd2VwSXI1OUtsY2MtNVdpNjFDNDZDWTJVQ2JIajUtRW05TmpYWWdnSURLMzZHOXBBSUw4dTZqTzNxejIyTVItQUl4Z0lmMDgxM0VES1pHMnlDNGZn?oc=5",
+          "links": [
+            {
+              "label": "旅遊經",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE93YmdMUC1vZFl2SUpBQm5CeEVQU0xycVVydU9US2dUd2VwSXI1OUtsY2MtNVdpNjFDNDZDWTJVQ2JIajUtRW05TmpYWWdnSURLMzZHOXBBSUw4dTZqTzNxejIyTVItQUl4Z0lmMDgxM0VES1pHMnlDNGZn?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "korea",
+          "regionLabel": "🇰🇷 韓國"
+        },
+        {
+          "id": "ft-travel-global-5",
+          "tag": "工商時報",
+          "source": "工商時報",
+          "pubLabel": "12/21 20:29",
+          "_ts": 1797856140000,
+          "title": "國人赴越旅遊夯 兆豐銀前11月線上結匯 越南盾大增逾8成",
+          "summary": "國人赴越旅遊夯 兆豐銀前11月線上結匯 越南盾大增逾8成 工商時報",
+          "point": "【旅遊重點】國人赴越旅遊夯 兆豐銀前11月線上結匯 越南盾大增逾8成 工商時報",
+          "cause": "本則為 工商時報 即時報導，可點下方「閱讀原文」查看完整背景。",
+          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5McnI1V19odHo1aTRzMWg3SlkzNkh4Zkt4MV91MWx0MkJ6WTdhcXMtd3RuSVRadHRnX0dXaVBRUEwteW1LVFJuS09ocm4tSjBJSm56TVE4U1Mtb0lkQm40?oc=5",
+          "links": [
+            {
+              "label": "工商時報",
+              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5McnI1V19odHo1aTRzMWg3SlkzNkh4Zkt4MV91MWx0MkJ6WTdhcXMtd3RuSVRadHRnX0dXaVBRUEwteW1LVFJuS09ocm4tSjBJSm56TVE4U1Mtb0lkQm40?oc=5"
+            }
+          ],
+          "category": "travel",
+          "categoryLabel": "✈️ 旅遊",
+          "region": "global",
+          "regionLabel": "🌍 歐美東南亞"
+        }
+      ],
+      "radar": [
+        {
+          "label": "台灣焦點",
+          "emoji": "💾",
+          "badgeBg": "bg-sky-50 text-sky-700 border-sky-200",
+          "text": "重力可能「推」而非「拉」，新思想理論：量子疊加態或讓重力展現意外行為"
+        },
+        {
+          "label": "國際局勢",
+          "emoji": "🕊️",
+          "badgeBg": "bg-rose-50 text-rose-700 border-rose-200",
+          "text": "韓股經歷前所未見起伏 彭博：成AI警世故事"
+        },
+        {
+          "label": "美食旅遊",
+          "emoji": "✈️",
+          "badgeBg": "bg-emerald-50 text-emerald-700 border-emerald-200",
+          "text": "本期收錄 38 則台日韓與歐美東南亞美食旅遊情報。"
+        }
+      ]
+    },
     "2026-12-29": {
       "dateKey": "2026-12-29",
       "shortDate": "12/29",
@@ -15154,1690 +16926,6 @@
           "emoji": "✈️",
           "badgeBg": "bg-emerald-50 text-emerald-700 border-emerald-200",
           "text": "本期收錄 30 則台日韓與歐美東南亞美食旅遊情報。"
-        }
-      ]
-    },
-    "2026-12-24-pm": {
-      "dateKey": "2026-12-24-pm",
-      "shortDate": "12/24",
-      "dateLabel": "2026年12月24日 週四",
-      "edition": "12:00 午報",
-      "slotTag": "PM",
-      "fetchedAt": 1798087268375,
-      "isLive": true,
-      "headline": {
-        "id": "main",
-        "tag": "TechNews 科技新報",
-        "source": "TechNews 科技新報",
-        "pubLabel": "12/24 12:27",
-        "_ts": 1798086445000,
-        "title": "研究線蟲發現長壽關鍵！清大團隊解密 PITP-1 蛋白老化保護機制",
-        "summary": "研究線蟲發現長壽關鍵！清大團隊解密 PITP-1 蛋白老化保護機制 TechNews 科技新報",
-        "point": "研究線蟲發現長壽關鍵！清大團隊解密 PITP-1 蛋白老化保護機制 TechNews 科技新報",
-        "cause": "本則為 TechNews 科技新報 即時報導，可點下方「閱讀原文」查看完整背景。",
-        "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-        "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12VTZjQ3ZrMlVlWlRFUUROME5aRG53aGRzc09VdUlLOW0yOHV6R2NGR3dWaWJRYWszQ0x1QTFGVDNETlg3R2otLUJVSXFTNEE?oc=5",
-        "links": [
-          {
-            "label": "TechNews 科技新報",
-            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12VTZjQ3ZrMlVlWlRFUUROME5aRG53aGRzc09VdUlLOW0yOHV6R2NGR3dWaWJRYWszQ0x1QTFGVDNETlg3R2otLUJVSXFTNEE?oc=5"
-          }
-        ],
-        "flag": "🌍",
-        "region": "國際"
-      },
-      "takeaway": "由雲端自動更新 2026年12月24日 週四 12:00 午報（台灣 7 則、國際 10 則、美食旅遊 35 則），點任一卡片可看重點與原文。",
-      "taiwan": [
-        {
-          "id": "tw-cloud-1",
-          "tag": "科技新報",
-          "source": "科技新報",
-          "pubLabel": "12/24 12:29",
-          "_ts": 1798086560000,
-          "title": "美國電網供應鏈可望洗牌，台灣重電四雄迎新商機",
-          "summary": "美國能源部（DOE）23 日公布電力設備監管草案，根據外電報導，擬針對中國及俄羅斯等遭美國實施武器禁運或制裁的 […]",
-          "point": "美國能源部（DOE）23 日公布電力設備監管草案，根據外電報導，擬針對中國及俄羅斯等遭美國實施武器禁運或制裁的",
-          "cause": "本則為 科技新報 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://technews.tw/2026/12/24/state-grid-supply-chain-restructuring-four-heavy-electrical-giants-new-business-opportunities/",
-          "links": [
-            {
-              "label": "科技新報",
-              "url": "https://technews.tw/2026/12/24/state-grid-supply-chain-restructuring-four-heavy-electrical-giants-new-business-opportunities/"
-            }
-          ]
-        },
-        {
-          "id": "tw-cloud-2",
-          "tag": "關鍵評論網",
-          "source": "關鍵評論網",
-          "pubLabel": "12/24 12:25",
-          "_ts": 1798086300000,
-          "title": "馬來西亞政壇發生什麼事？國陣撤回對安華的支持、部長集體請辭",
-          "summary": "安華政府原本在國會掌握156席，國陣退出後，支持政府的議員席次將降至126席，雖然仍超過國會222席的一半，足以維持執政，但已未達修憲所需的三分之二門檻。這次政治動盪，也凸顯馬來西亞自2018年以來，由多個政黨及政治陣營組成的執政聯盟仍相當脆弱。",
-          "point": "安華政府原本在國會掌握156席，國陣退出後，支持政府的議員席次將降至126席，雖然仍超過國會222席的一半，足以維持執政，但已未達修憲所需的三分之二門檻。這次政治動盪，也凸顯馬來西亞自2018年以來，由多個政黨及政治陣營組成的執政聯盟仍相當脆弱。",
-          "cause": "本則為 關鍵評論網 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.thenewslens.com/article/271935",
-          "links": [
-            {
-              "label": "關鍵評論網",
-              "url": "https://www.thenewslens.com/article/271935"
-            }
-          ]
-        },
-        {
-          "id": "tw-cloud-3",
-          "tag": "天下雜誌",
-          "source": "天下雜誌",
-          "pubLabel": "12/24 12:23",
-          "_ts": 1798086215000,
-          "title": "AI怎麼從Token燒錢變成財報獲利？台塑、公部門、麥肯錫實戰分析【8分鐘看懂天下】Ep.116",
-          "summary": "AI怎麼從Token燒錢變成財報獲利？台塑、公部門、麥肯錫實戰分析【8分鐘看懂天下】Ep.116 天下雜誌",
-          "point": "AI怎麼從Token燒錢變成財報獲利？台塑、公部門、麥肯錫實戰分析【8分鐘看懂天下】Ep.116 天下雜誌",
-          "cause": "本則為 天下雜誌 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9Sa01qRXJJejdCRXhJbkp0eEZGZW9lVEx6dnVyUXp3Y3Rwa1FrTFZDWUVKSkNuRS1rTVcyOVJlSnRmczMtSUhhYXNiRzRVRjYtbWxnamkxU1pwT3JMTk04dGgxaFpkUQ?oc=5",
-          "links": [
-            {
-              "label": "天下雜誌",
-              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9Sa01qRXJJejdCRXhJbkp0eEZGZW9lVEx6dnVyUXp3Y3Rwa1FrTFZDWUVKSkNuRS1rTVcyOVJlSnRmczMtSUhhYXNiRzRVRjYtbWxnamkxU1pwT3JMTk04dGgxaFpkUQ?oc=5"
-            }
-          ]
-        },
-        {
-          "id": "tw-cloud-4",
-          "tag": "中央社財經",
-          "source": "中央社財經",
-          "pubLabel": "12/24 12:20",
-          "_ts": 1798086043000,
-          "title": "美中貿易休戰晶片戰未歇 學者：AI供應鏈迎合規新挑戰",
-          "summary": "（中央社記者潘姿羽台北24日電）美國與中國同意將貿易休戰再延長6個月，不過晶片戰仍在持續，且監管觸角深入供應鏈。台經院產經資料庫總監劉佩真指出，美國監管模式轉向全鏈路、前置式監管，未來合規能力將成為產業競爭力的一環。",
-          "point": "（中央社記者潘姿羽台北24日電）美國與中國同意將貿易休戰再延長6個月，不過晶片戰仍在持續，且監管觸角深入供應鏈。台經院產經資料庫總監劉佩真指出，美國監管模式轉向全鏈路、前置式監管，未來合規能力將成為產業競爭力的一環。",
-          "cause": "本則為 中央社財經 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.cna.com.tw/news/afe/202612240103.aspx",
-          "links": [
-            {
-              "label": "中央社財經",
-              "url": "https://www.cna.com.tw/news/afe/202612240103.aspx"
-            }
-          ]
-        },
-        {
-          "id": "tw-cloud-5",
-          "tag": "良醫健康網",
-          "source": "良醫健康網",
-          "pubLabel": "12/24 12:00",
-          "_ts": 1798084802000,
-          "title": "眼中風不只是眼睛的問題！研究揭腦中風風險高出36％...「9大高風險族群」要當心",
-          "summary": "眼中風不只是眼睛的問題！研究揭腦中風風險高出36％...「9大高風險族群」要當心 良醫健康網",
-          "point": "眼中風不只是眼睛的問題！研究揭腦中風風險高出36％...「9大高風險族群」要當心 良醫健康網",
-          "cause": "本則為 良醫健康網 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBuR01xSVp3R0VJTG5yeGdYSC1xYjFycWZpcVJ5MHBId1JzbkRfN0lLX0RjNDQyblJyTHNRSDRKRXBGY2oxODVudnFIZ1NsS0MtSTZWV3A2b1R3alRiTzg5aFVaWTRMeFh5WkE?oc=5",
-          "links": [
-            {
-              "label": "良醫健康網",
-              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBuR01xSVp3R0VJTG5yeGdYSC1xYjFycWZpcVJ5MHBId1JzbkRfN0lLX0RjNDQyblJyTHNRSDRKRXBGY2oxODVudnFIZ1NsS0MtSTZWV3A2b1R3alRiTzg5aFVaWTRMeFh5WkE?oc=5"
-            }
-          ]
-        },
-        {
-          "id": "tw-cloud-6",
-          "tag": "Smart自學網",
-          "source": "Smart自學網",
-          "pubLabel": "12/24 11:30",
-          "_ts": 1798083004000,
-          "title": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比",
-          "summary": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比 Smart自學網",
-          "point": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比 Smart自學網",
-          "cause": "本則為 Smart自學網 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9RNnRjeVRlV1dZV0plZTdXVkttRnV6aFRuckFkemh2X1l2dlBxWEZOTHd1aE5aTXVEOWt0OGZiSUlSYi1uejhnLWkzVlRtSl9OcXRFRkNINnNIeDRmS0pLX0N0NExOT09ZaXhfeXdlM0syWDBjYTlseTNUZF8?oc=5",
-          "links": [
-            {
-              "label": "Smart自學網",
-              "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9RNnRjeVRlV1dZV0plZTdXVkttRnV6aFRuckFkemh2X1l2dlBxWEZOTHd1aE5aTXVEOWt0OGZiSUlSYi1uejhnLWkzVlRtSl9OcXRFRkNINnNIeDRmS0pLX0N0NExOT09ZaXhfeXdlM0syWDBjYTlseTNUZF8?oc=5"
-            }
-          ]
-        },
-        {
-          "id": "tw-cloud-7",
-          "tag": "商周財富網",
-          "source": "商周財富網",
-          "pubLabel": "12/24 11:19",
-          "_ts": 1798082366000,
-          "title": "永豐投信歲末送暖伯大尼傳遞愛與關懷迎接嶄新一年-觀點新聞",
-          "summary": "永豐投信歲末送暖伯大尼傳遞愛與關懷迎接嶄新一年-觀點新聞 商周財富網",
-          "point": "永豐投信歲末送暖伯大尼傳遞愛與關懷迎接嶄新一年-觀點新聞 商周財富網",
-          "cause": "本則為 商周財富網 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GVUlkTzRuM3JlTldrZTBuam9IajZ6TjBPRmZTcUJvRnpTR3Utd0xZaUxrbmp5QUdlcTB3S2VweUI0bGU3clBaaXdUR2txdnZsbGo1RlBVTW5LdGpIa01reWFncmUtN2ZjQk9xWW12enhnQk42UGc?oc=5",
-          "links": [
-            {
-              "label": "商周財富網",
-              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GVUlkTzRuM3JlTldrZTBuam9IajZ6TjBPRmZTcUJvRnpTR3Utd0xZaUxrbmp5QUdlcTB3S2VweUI0bGU3clBaaXdUR2txdnZsbGo1RlBVTW5LdGpIa01reWFncmUtN2ZjQk9xWW12enhnQk42UGc?oc=5"
-            }
-          ]
-        }
-      ],
-      "powers": [
-        {
-          "id": "us",
-          "name": "美國",
-          "flag": "🇺🇸",
-          "headerBg": "bg-blue-50 border-b border-blue-100",
-          "articles": [
-            {
-              "id": "pw-us-1",
-              "tag": "半島電視台",
-              "source": "半島電視台",
-              "pubLabel": "12/24 11:43",
-              "_ts": 1798083821000,
-              "title": "Trump signs $1.4 trillion farm bill into law",
-              "summary": "US President Donald Trump signed a nearly $1.4 trillion farm bill into law.",
-              "point": "US President Donald Trump signed a nearly $1.4 trillion farm bill into law.",
-              "cause": "本則為 半島電視台 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/trump-signs-1-4-trillion-farm-bill-into-law?traffic_source=rss",
-              "links": [
-                {
-                  "label": "半島電視台",
-                  "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/trump-signs-1-4-trillion-farm-bill-into-law?traffic_source=rss"
-                }
-              ]
-            },
-            {
-              "id": "pw-us-2",
-              "tag": "华尔街日报中文网",
-              "source": "华尔街日报中文网",
-              "pubLabel": "12/24 11:29",
-              "_ts": 1798082971000,
-              "title": "美國對伊朗施壓升級，伊拉克兩頭受壓",
-              "summary": "美國對伊朗施壓升級，伊拉克兩頭受壓 华尔街日报中文网",
-              "point": "美國對伊朗施壓升級，伊拉克兩頭受壓 华尔街日报中文网",
-              "cause": "本則為 华尔街日报中文网 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNTjEwT19uSFFxbmk5Wi1GT0tvMnVza0pfdHRUZk85dnNsOEU1MmpGOThDU2JhaTNhV1g5b29teFRCZ1hULTZWclhSdkxWUmI1YnhhWXpSQjFmYVVKT3lMU1dvNlB4UnNXTUN6MjBaR3p4MnZ3djN2NzBYeFRUb0txME0wU19Qakt3bkt2eFRBc3VUT2FkYXRHWG1qVGNnNWcteFNSRHM4aUUtNFotRElDRGhrS0lqazVUbXk3azd0aHdrelBmblpheEdEdUpwbV9WTkRGOXVfQlZPREVLR3lVR2szcU8tSWZGUzRTb2tEakZvYU1UYTFnWVZEN2ROTlpDaEJRUXRHeXAwQkJWbDJZ?oc=5",
-              "links": [
-                {
-                  "label": "华尔街日报中文网",
-                  "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNTjEwT19uSFFxbmk5Wi1GT0tvMnVza0pfdHRUZk85dnNsOEU1MmpGOThDU2JhaTNhV1g5b29teFRCZ1hULTZWclhSdkxWUmI1YnhhWXpSQjFmYVVKT3lMU1dvNlB4UnNXTUN6MjBaR3p4MnZ3djN2NzBYeFRUb0txME0wU19Qakt3bkt2eFRBc3VUT2FkYXRHWG1qVGNnNWcteFNSRHM4aUUtNFotRElDRGhrS0lqazVUbXk3azd0aHdrelBmblpheEdEdUpwbV9WTkRGOXVfQlZPREVLR3lVR2szcU8tSWZGUzRTb2tEakZvYU1UYTFnWVZEN2ROTlpDaEJRUXRHeXAwQkJWbDJZ?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-us-3",
-              "tag": "中央社國際",
-              "source": "中央社國際",
-              "pubLabel": "12/24 09:58",
-              "_ts": 1798077504000,
-              "title": "川普簽署近1.4兆美元農業法案 食品援助制度暫緩改革",
-              "summary": "（中央社佛羅里達州棕櫚灘23日綜合外電報導）美國總統川普今天簽署2018年以來首項為期5年的農業法案，實施近1.4兆美元政策方案，包括更新農業補貼制度、提高農業貸款上限、允許全年銷售乙醇混合汽油及延後將食品券成本轉由各州分攤等。",
-              "point": "（中央社佛羅里達州棕櫚灘23日綜合外電報導）美國總統川普今天簽署2018年以來首項為期5年的農業法案，實施近1.4兆美元政策方案，包括更新農業補貼制度、提高農業貸款上限、允許全年銷售乙醇混合汽油及延後將食品券成本轉由各州分攤等。",
-              "cause": "本則為 中央社國際 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://www.cna.com.tw/news/aopl/202612240038.aspx",
-              "links": [
-                {
-                  "label": "中央社國際",
-                  "url": "https://www.cna.com.tw/news/aopl/202612240038.aspx"
-                }
-              ]
-            },
-            {
-              "id": "pw-us-4",
-              "tag": "聚財網",
-              "source": "聚財網",
-              "pubLabel": "12/24 08:34",
-              "_ts": 1798072485000,
-              "title": "川普傾向否決晶片管制法案！彭博揭他恐怕擋不住",
-              "summary": "川普傾向否決晶片管制法案！彭博揭他恐怕擋不住 聚財網",
-              "point": "川普傾向否決晶片管制法案！彭博揭他恐怕擋不住 聚財網",
-              "cause": "本則為 聚財網 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBJaHJjMzJlQjMzUVYzUHFxSDZrYUYtVGIydG1nSG5EcFdkZ2k2YklZS3dmM0gxWmlwN1Z2UjdsbXpxNmF5azUzZXNPZVI?oc=5",
-              "links": [
-                {
-                  "label": "聚財網",
-                  "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBJaHJjMzJlQjMzUVYzUHFxSDZrYUYtVGIydG1nSG5EcFdkZ2k2YklZS3dmM0gxWmlwN1Z2UjdsbXpxNmF5azUzZXNPZVI?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-us-5",
-              "tag": "法廣 RFI 中文",
-              "source": "法廣 RFI 中文",
-              "pubLabel": "12/24 05:53",
-              "_ts": 1798062815000,
-              "title": "美中兩國將把互惠關稅休戰期延長至7月10日",
-              "summary": "美國財政部長斯科特·貝森特周三在社交媒體平台X上宣布，美中兩國將把互惠關稅休戰期延長至7月10日。",
-              "point": "美國財政部長斯科特·貝森特周三在社交媒體平台X上宣布，美中兩國將把互惠關稅休戰期延長至7月10日。",
-              "cause": "本則為 法廣 RFI 中文 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://www.rfi.fr/tw/%E4%B8%AD%E5%9C%8B/20261223-%E7%BE%8E%E4%B8%AD%E5%85%A9%E5%9C%8B%E5%B0%87%E6%8A%8A%E4%BA%92%E6%83%A0%E9%97%9C%E7%A8%85%E4%BC%91%E6%88%B0%E6%9C%9F%E5%BB%B6%E9%95%B7%E8%87%B37%E6%9C%8810%E6%97%A5",
-              "links": [
-                {
-                  "label": "法廣 RFI 中文",
-                  "url": "https://www.rfi.fr/tw/%E4%B8%AD%E5%9C%8B/20261223-%E7%BE%8E%E4%B8%AD%E5%85%A9%E5%9C%8B%E5%B0%87%E6%8A%8A%E4%BA%92%E6%83%A0%E9%97%9C%E7%A8%85%E4%BC%91%E6%88%B0%E6%9C%9F%E5%BB%B6%E9%95%B7%E8%87%B37%E6%9C%8810%E6%97%A5"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "cn",
-          "name": "中國",
-          "flag": "🇨🇳",
-          "headerBg": "bg-red-50 border-b border-red-100",
-          "articles": [
-            {
-              "id": "pw-cn-1",
-              "tag": "鉅亨號",
-              "source": "鉅亨號",
-              "pubLabel": "12/24 12:08",
-              "_ts": 1798085310000,
-              "title": "頂尖科學家流向中國，從產業專家到諾獎得主，吸引他們的是什麼？",
-              "summary": "頂尖科學家流向中國，從產業專家到諾獎得主，吸引他們的是什麼？ 鉅亨號",
-              "point": "頂尖科學家流向中國，從產業專家到諾獎得主，吸引他們的是什麼？ 鉅亨號",
-              "cause": "本則為 鉅亨號 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE14dDF4bG5YQmdzSDhKMXlONExVLUlmTEtvZXlCeGxvU3Z2VDFyRXgxRXd4THUyYy1DbWo4R0k0UWJ6YnpFbDhtSA?oc=5",
-              "links": [
-                {
-                  "label": "鉅亨號",
-                  "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE14dDF4bG5YQmdzSDhKMXlONExVLUlmTEtvZXlCeGxvU3Z2VDFyRXgxRXd4THUyYy1DbWo4R0k0UWJ6YnpFbDhtSA?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-cn-2",
-              "tag": "PChome Online 新聞",
-              "source": "PChome Online 新聞",
-              "pubLabel": "12/24 11:05",
-              "_ts": 1798081500000,
-              "title": "普林斯頓中國博士生遭ICE拘留首度發聲！揭女性收容所互助暖心 法官下令放人仍難解身分問題",
-              "summary": "普林斯頓中國博士生遭ICE拘留首度發聲！揭女性收容所互助暖心 法官下令放人仍難解身分問題 PChome Online 新聞",
-              "point": "普林斯頓中國博士生遭ICE拘留首度發聲！揭女性收容所互助暖心 法官下令放人仍難解身分問題 PChome Online 新聞",
-              "cause": "本則為 PChome Online 新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQ211Z0lNY0RIZC01eHRWckMwTXZqNFJFazdXaFBzQWlzVWltV2ZuTi0yOXFYeWc4OUxGNG8tSDVHVkZmVEVSRjY5aE9IbTlpSXFCQWlhaTEtUjZqeHN4TmdKU0dRNnY5Z1AtQTg5OEt1MVNLZHRJNkl1TzJMVnRFUnlxVmF1eXFT?oc=5",
-              "links": [
-                {
-                  "label": "PChome Online 新聞",
-                  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQ211Z0lNY0RIZC01eHRWckMwTXZqNFJFazdXaFBzQWlzVWltV2ZuTi0yOXFYeWc4OUxGNG8tSDVHVkZmVEVSRjY5aE9IbTlpSXFCQWlhaTEtUjZqeHN4TmdKU0dRNnY5Z1AtQTg5OEt1MVNLZHRJNkl1TzJMVnRFUnlxVmF1eXFT?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-cn-3",
-              "tag": "香港01",
-              "source": "香港01",
-              "pubLabel": "12/24 11:00",
-              "_ts": 1798081203000,
-              "title": "2026十大潮流聯乘盤點！AP Royal Pop/Supreme × MM6/YSL重塑501",
-              "summary": "2026十大潮流聯乘盤點！AP Royal Pop/Supreme × MM6/YSL重塑501 香港01",
-              "point": "2026十大潮流聯乘盤點！AP Royal Pop/Supreme × MM6/YSL重塑501 香港01",
-              "cause": "本則為 香港01 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPMjdWWWhjV1o3N3NURlVIbGUzNFpKSVZpRVBJU3VzUFV1YzJXUGpOckNxTkpRQ1ZDREVWNjd4MTJxY002QkhfMlBxQ1RyWU9vSkJibTUxSjZyd3pjN0RhWjctb1lOeUFWZkhRZ215ZmZ4bXdEWFg0U1cyQ2wzbzl4am5jcFcyNzd4YzRrSE9JZ0RQV2gxcEVFUHJtYWtWV2pkekVnUzhoQUpRcy03THB2UDdUN2JWV0NJaUI0SHN4UHpJc2ppa0k4RGhtUXJPZ3BUUTFvLTB1YVdPOGVjSnA0OUJxdm1kbVo1RG1rZlowTXVVNlZZNlQxbFFzVzJYSks1cjVnVWF3?oc=5",
-              "links": [
-                {
-                  "label": "香港01",
-                  "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPMjdWWWhjV1o3N3NURlVIbGUzNFpKSVZpRVBJU3VzUFV1YzJXUGpOckNxTkpRQ1ZDREVWNjd4MTJxY002QkhfMlBxQ1RyWU9vSkJibTUxSjZyd3pjN0RhWjctb1lOeUFWZkhRZ215ZmZ4bXdEWFg0U1cyQ2wzbzl4am5jcFcyNzd4YzRrSE9JZ0RQV2gxcEVFUHJtYWtWV2pkekVnUzhoQUpRcy03THB2UDdUN2JWV0NJaUI0SHN4UHpJc2ppa0k4RGhtUXJPZ3BUUTFvLTB1YVdPOGVjSnA0OUJxdm1kbVo1RG1rZlowTXVVNlZZNlQxbFFzVzJYSks1cjVnVWF3?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-cn-4",
-              "tag": "中央社國際",
-              "source": "中央社國際",
-              "pubLabel": "12/24 10:06",
-              "_ts": 1798077993000,
-              "title": "面對中國脅迫不退縮 比利時漫畫家：噤聲是民主警訊【專訪】",
-              "summary": "（中央社記者吳柏緯根特24日專電）比利時漫畫家Lectrr曾在COVID-19期間創作諷刺漫畫而面臨中國的脅迫，過去3年他也繪製多幅漫畫諷刺中國對台的施壓行為。他認為，漫畫家就像民主社會裡「煤礦裡的金絲雀」，若因威脅而噤聲就是民主面臨危機的警訊。",
-              "point": "（中央社記者吳柏緯根特24日專電）比利時漫畫家Lectrr曾在COVID-19期間創作諷刺漫畫而面臨中國的脅迫，過去3年他也繪製多幅漫畫諷刺中國對台的施壓行為。他認為，漫畫家就像民主社會裡「煤礦裡的金絲雀」，若因威脅而噤聲就是民主面臨危機的警訊。",
-              "cause": "本則為 中央社國際 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://www.cna.com.tw/news/aopl/202612240042.aspx",
-              "links": [
-                {
-                  "label": "中央社國際",
-                  "url": "https://www.cna.com.tw/news/aopl/202612240042.aspx"
-                }
-              ]
-            },
-            {
-              "id": "pw-cn-5",
-              "tag": "BBC 中文",
-              "source": "BBC 中文",
-              "pubLabel": "12/24 08:19",
-              "_ts": 1798071558000,
-              "title": "中國官員「臥底」當外賣騎手：親身體驗能否揭開平台勞工困境？",
-              "summary": "中國多地政府官員換上外賣平台制服，親自接單、送餐，當起「臥底」騎手，試圖了解這個由演算法主導的龐大勞動市場。",
-              "point": "中國多地政府官員換上外賣平台制服，親自接單、送餐，當起「臥底」騎手，試圖了解這個由演算法主導的龐大勞動市場。",
-              "cause": "本則為 BBC 中文 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://www.bbc.com/zhongwen/articles/cq5yy36x4gr0o/trad?at_medium=RSS&at_campaign=rss",
-              "links": [
-                {
-                  "label": "BBC 中文",
-                  "url": "https://www.bbc.com/zhongwen/articles/cq5yy36x4gr0o/trad?at_medium=RSS&at_campaign=rss"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "ru",
-          "name": "俄羅斯",
-          "flag": "🇷🇺",
-          "headerBg": "bg-indigo-50 border-b border-indigo-100",
-          "articles": [
-            {
-              "id": "pw-ru-1",
-              "tag": "LINE TODAY",
-              "source": "LINE TODAY",
-              "pubLabel": "12/24 10:12",
-              "_ts": 1798078372000,
-              "title": "泰國證實有36位公民加入俄軍！外長：許多人自願赴烏克蘭參戰 | CTWANT",
-              "summary": "泰國證實有36位公民加入俄軍！外長：許多人自願赴烏克蘭參戰 | CTWANT LINE TODAY",
-              "point": "泰國證實有36位公民加入俄軍！外長：許多人自願赴烏克蘭參戰 | CTWANT LINE TODAY",
-              "cause": "本則為 LINE TODAY 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8tZUl6TFEzVEowVHRMTGQ1cWxtQ2tEWkRlbjU4MEVqWDdHWWFfc2ZCSzBrbENRZVFfQldDT3NrY1pwVUJsMGJkVjhZWDgwU1VGTGlsU1RB?oc=5",
-              "links": [
-                {
-                  "label": "LINE TODAY",
-                  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8tZUl6TFEzVEowVHRMTGQ1cWxtQ2tEWkRlbjU4MEVqWDdHWWFfc2ZCSzBrbENRZVFfQldDT3NrY1pwVUJsMGJkVjhZWDgwU1VGTGlsU1RB?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-ru-2",
-              "tag": "中央社國際",
-              "source": "中央社國際",
-              "pubLabel": "12/24 07:56",
-              "_ts": 1798070202000,
-              "title": "耶誕休戰前俄羅斯空襲烏克蘭 教宗致電澤倫斯基聲援",
-              "summary": "（中央社記者黃雅詩羅馬23日專電）俄烏耶誕停火前夕戰火仍熾，俄軍發動猛烈空襲釀成嚴重死傷，並波及紅十字國際委員會駐烏辦公室；教宗良十四世今天致電烏克蘭總統澤倫斯基（Volodymyr Zelensky），重申與烏克蘭人民站在一起，期盼此次假期休戰能為永久停…",
-              "point": "（中央社記者黃雅詩羅馬23日專電）俄烏耶誕停火前夕戰火仍熾，俄軍發動猛烈空襲釀成嚴重死傷，並波及紅十字國際委員會駐烏辦公室；教宗良十四世今天致電烏克蘭總統澤倫斯基（Volodymyr Zelensky），重申與烏克蘭人民站在一起，期盼此次假期休戰能為永久停火奠定基礎。",
-              "cause": "本則為 中央社國際 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://www.cna.com.tw/news/aopl/202612240019.aspx",
-              "links": [
-                {
-                  "label": "中央社國際",
-                  "url": "https://www.cna.com.tw/news/aopl/202612240019.aspx"
-                }
-              ]
-            },
-            {
-              "id": "pw-ru-3",
-              "tag": "法廣 RFI 中文",
-              "source": "法廣 RFI 中文",
-              "pubLabel": "12/24 05:06",
-              "_ts": 1798059998000,
-              "title": "法總統言辭譴責俄空襲紅十字會在基輔的辦事處",
-              "summary": "離聖誕節停火還有幾個小時的時間，俄羅斯空襲導致位於基輔的紅十字國際委員會（ICRC）總部發生火災，所幸沒有造成人員傷亡。紅十字國際委員會（ICRC）強烈譴責無人機襲擊事件；法國總統馬克龍在X網站上表示：“俄羅斯的犬儒主義毫無底線”...",
-              "point": "離聖誕節停火還有幾個小時的時間，俄羅斯空襲導致位於基輔的紅十字國際委員會（ICRC）總部發生火災，所幸沒有造成人員傷亡。紅十字國際委員會（ICRC）強烈譴責無人機襲擊事件；",
-              "cause": "本則為 法廣 RFI 中文 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://www.rfi.fr/tw/%E6%AD%90%E6%B4%B2/20261223-%E6%B3%95%E7%B8%BD%E7%B5%B1%E8%A8%80%E8%BE%AD%E8%AD%B4%E8%B2%AC%E4%BF%84%E7%A9%BA%E8%A5%B2%E7%B4%85%E5%8D%81%E5%AD%97%E6%9C%83%E5%9C%A8%E5%9F%BA%E8%BC%94%E7%9A%84%E8%BE%A6%E4%BA%8B%E8%99%95",
-              "links": [
-                {
-                  "label": "法廣 RFI 中文",
-                  "url": "https://www.rfi.fr/tw/%E6%AD%90%E6%B4%B2/20261223-%E6%B3%95%E7%B8%BD%E7%B5%B1%E8%A8%80%E8%BE%AD%E8%AD%B4%E8%B2%AC%E4%BF%84%E7%A9%BA%E8%A5%B2%E7%B4%85%E5%8D%81%E5%AD%97%E6%9C%83%E5%9C%A8%E5%9F%BA%E8%BC%94%E7%9A%84%E8%BE%A6%E4%BA%8B%E8%99%95"
-                }
-              ]
-            },
-            {
-              "id": "pw-ru-4",
-              "tag": "蕃新聞",
-              "source": "蕃新聞",
-              "pubLabel": "12/24 02:08",
-              "_ts": 1798049289000,
-              "title": "烏克蘭詐騙機房肆虐歐洲十年 受害者損失達數百億美元",
-              "summary": "烏克蘭詐騙機房肆虐歐洲十年 受害者損失達數百億美元 蕃新聞",
-              "point": "烏克蘭詐騙機房肆虐歐洲十年 受害者損失達數百億美元 蕃新聞",
-              "cause": "本則為 蕃新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1hOE5mOTlQc3M1SWhjNFU2MVlJVHVHUzIxbDg1LVhHMEdBTHFYU2JDLVQwWHRnT0xkMGtUWW5OVmNCb3ZoVWNuUk9JMDJIeE0tX0E?oc=5",
-              "links": [
-                {
-                  "label": "蕃新聞",
-                  "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1hOE5mOTlQc3M1SWhjNFU2MVlJVHVHUzIxbDg1LVhHMEdBTHFYU2JDLVQwWHRnT0xkMGtUWW5OVmNCb3ZoVWNuUk9JMDJIeE0tX0E?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-ru-5",
-              "tag": "敏迪選讀 Mindi World News",
-              "source": "敏迪選讀 Mindi World News",
-              "pubLabel": "12/23 13:59",
-              "_ts": 1798005599000,
-              "title": "12/23 塞爾維亞炸藥工廠爆炸，是誰做的，會如何影響俄烏戰場",
-              "summary": "12/23 塞爾維亞炸藥工廠爆炸，是誰做的，會如何影響俄烏戰場 敏迪選讀 Mindi World News",
-              "point": "12/23 塞爾維亞炸藥工廠爆炸，是誰做的，會如何影響俄烏戰場 敏迪選讀 Mindi World News",
-              "cause": "本則為 敏迪選讀 Mindi World News 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1HN0ZTbXdtSEhraFVaNThjbTlheDRLbW1CZzBQdFNNbXM4d1FzSkp1dGRIRTZOTU5RcW9QSE9mZVhGYmowc0E0T0lOXzB5Z3F5YkhJcg?oc=5",
-              "links": [
-                {
-                  "label": "敏迪選讀 Mindi World News",
-                  "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1HN0ZTbXdtSEhraFVaNThjbTlheDRLbW1CZzBQdFNNbXM4d1FzSkp1dGRIRTZOTU5RcW9QSE9mZVhGYmowc0E0T0lOXzB5Z3F5YkhJcg?oc=5"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "jp",
-          "name": "日本",
-          "flag": "🇯🇵",
-          "headerBg": "bg-pink-50 border-b border-pink-100",
-          "articles": [
-            {
-              "id": "pw-jp-1",
-              "tag": "www.anntw.com",
-              "source": "www.anntw.com",
-              "pubLabel": "12/24 11:15",
-              "_ts": 1798082136000,
-              "title": "日本防境外電話詐騙 擬將市話國際通話改申請制",
-              "summary": "日本防境外電話詐騙 擬將市話國際通話改申請制 www.anntw.com",
-              "point": "日本防境外電話詐騙 擬將市話國際通話改申請制 www.anntw.com",
-              "cause": "本則為 www.anntw.com 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9hcTQ3TGxHSHU1ZDBYNGlMdEhfQklyU3dyN2U2bUFDTUZmb21vLWxEVi1jRXR5MU9RcFVuMlcxb2hHQmlTdDNiTUhLMnlyQ2VqZXNWR3RTaw?oc=5",
-              "links": [
-                {
-                  "label": "www.anntw.com",
-                  "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9hcTQ3TGxHSHU1ZDBYNGlMdEhfQklyU3dyN2U2bUFDTUZmb21vLWxEVi1jRXR5MU9RcFVuMlcxb2hHQmlTdDNiTUhLMnlyQ2VqZXNWR3RTaw?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-jp-2",
-              "tag": "LINE TODAY",
-              "source": "LINE TODAY",
-              "pubLabel": "12/24 10:50",
-              "_ts": 1798080610000,
-              "title": "大師兄回來啦！美日通算158勝 菅野智之強勢回歸讀賣巨人 | 民視新聞網",
-              "summary": "大師兄回來啦！美日通算158勝 菅野智之強勢回歸讀賣巨人 | 民視新聞網 LINE TODAY",
-              "point": "大師兄回來啦！美日通算158勝 菅野智之強勢回歸讀賣巨人 | 民視新聞網 LINE TODAY",
-              "cause": "本則為 LINE TODAY 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE40TFI5Qm9uUF9BLUNvcVpVczJvRy1vV25ZVGl3TEoteERYRGhDT0FNV2NxcUE3T2Q5T1ZEVEREY1BzaE03bVc2RlVrWU1TNVFGdU5uUWpR?oc=5",
-              "links": [
-                {
-                  "label": "LINE TODAY",
-                  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE40TFI5Qm9uUF9BLUNvcVpVczJvRy1vV25ZVGl3TEoteERYRGhDT0FNV2NxcUE3T2Q5T1ZEVEREY1BzaE03bVc2RlVrWU1TNVFGdU5uUWpR?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-jp-3",
-              "tag": "WalkerLand 窩客島",
-              "source": "WalkerLand 窩客島",
-              "pubLabel": "12/24 09:00",
-              "_ts": 1798074000000,
-              "title": "咖啡配零食現省40元！美廉社「迎新購滿足」組合價69元，再衝日本、義大利進口新品一次掃貨|美食",
-              "summary": "咖啡配零食現省40元！美廉社「迎新購滿足」組合價69元，再衝日本、義大利進口新品一次掃貨|美食 WalkerLand 窩客島",
-              "point": "咖啡配零食現省40元！美廉社「迎新購滿足」組合價69元，再衝日本、義大利進口新品一次掃貨|美食 WalkerLand 窩客島",
-              "cause": "本則為 WalkerLand 窩客島 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Cb0RhY3REdmQxTVlsZklWd0Z6eENDTUhnbTlxYi15UG4yYnVvRFA4QUxFTmtVWGN1YVlUMzlwUjMxZ2dFNFo1MlpIN1gtTHZhUGo1OVhSbmFsbmI0ZXc?oc=5",
-              "links": [
-                {
-                  "label": "WalkerLand 窩客島",
-                  "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Cb0RhY3REdmQxTVlsZklWd0Z6eENDTUhnbTlxYi15UG4yYnVvRFA4QUxFTmtVWGN1YVlUMzlwUjMxZ2dFNFo1MlpIN1gtTHZhUGo1OVhSbmFsbmI0ZXc?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-jp-4",
-              "tag": "www.crntt.tw",
-              "source": "www.crntt.tw",
-              "pubLabel": "12/24 08:12",
-              "_ts": 1798071136000,
-              "title": "警惕！日本想把硫磺島變成新軍事支點",
-              "summary": "警惕！日本想把硫磺島變成新軍事支點 www.crntt.tw",
-              "point": "警惕！日本想把硫磺島變成新軍事支點 www.crntt.tw",
-              "cause": "本則為 www.crntt.tw 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB5SFBJNHpuU19qRjlwdGlqSjYwNEg0N1Jueld1MTZZZlM1MUIwMVRtLW5uc0ZtVmhiQXNWaFlybXRiMWl3Z1R6SHZjb05Id1UzSEZQYVk0Nzk?oc=5",
-              "links": [
-                {
-                  "label": "www.crntt.tw",
-                  "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB5SFBJNHpuU19qRjlwdGlqSjYwNEg0N1Jueld1MTZZZlM1MUIwMVRtLW5uc0ZtVmhiQXNWaFlybXRiMWl3Z1R6SHZjb05Id1UzSEZQYVk0Nzk?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-jp-5",
-              "tag": "蕃新聞",
-              "source": "蕃新聞",
-              "pubLabel": "12/24 05:43",
-              "_ts": 1798062232000,
-              "title": "日本修訂國家安全戰略 擬評估引進核動力潛艦並拉攏東南亞",
-              "summary": "日本修訂國家安全戰略 擬評估引進核動力潛艦並拉攏東南亞 蕃新聞",
-              "point": "日本修訂國家安全戰略 擬評估引進核動力潛艦並拉攏東南亞 蕃新聞",
-              "cause": "本則為 蕃新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qTm00T0NOcnVmZFZZYlNaRGRRUWQ1ZGNIc0VlZGFKdTgyTXpkdHYyWUt6cnJUT2h6OVhRNmxBVlFLanp5S3FpcV9CV0xZTHpMMEE?oc=5",
-              "links": [
-                {
-                  "label": "蕃新聞",
-                  "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qTm00T0NOcnVmZFZZYlNaRGRRUWQ1ZGNIc0VlZGFKdTgyTXpkdHYyWUt6cnJUT2h6OVhRNmxBVlFLanp5S3FpcV9CV0xZTHpMMEE?oc=5"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "kr",
-          "name": "韓國",
-          "flag": "🇰🇷",
-          "headerBg": "bg-violet-50 border-b border-violet-100",
-          "articles": [
-            {
-              "id": "pw-kr-1",
-              "tag": "华尔街日报中文网",
-              "source": "华尔街日报中文网",
-              "pubLabel": "12/24 09:51",
-              "_ts": 1798077098000,
-              "title": "SK海力士明年將投資100億美元押注AI",
-              "summary": "SK海力士明年將投資100億美元押注AI 华尔街日报中文网",
-              "point": "SK海力士明年將投資100億美元押注AI 华尔街日报中文网",
-              "cause": "本則為 华尔街日报中文网 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNVVhqMUwtNDVSZDhMYlk1M3BmWExMaGxLOW9nRFhzSGxvU1B3bUE3d0hiZ04yUW53aGl0VVJOekdmWlNUQnpHeERDWmZhRlFxU0p3VXJac3F1bTJJalpzR3NvcnVLNHZLVTVGM0lWXy1fM0RoN1FKM0xBVTdXMms0ZG5nbG5jM3pBSGlHczIzeVpXWWZKdWRxN2VkUVNTUkNXQjVmUm5mUDZ5dEVLVmM0SnVEVFdlWGF0eUhONVFYd3pNSl9NdTYzcmw4LXhObFZCczNIYkphODk4ZExtSU93WGs0cEpzYjhBZWJCdGUtRDZnbDg?oc=5",
-              "links": [
-                {
-                  "label": "华尔街日报中文网",
-                  "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNVVhqMUwtNDVSZDhMYlk1M3BmWExMaGxLOW9nRFhzSGxvU1B3bUE3d0hiZ04yUW53aGl0VVJOekdmWlNUQnpHeERDWmZhRlFxU0p3VXJac3F1bTJJalpzR3NvcnVLNHZLVTVGM0lWXy1fM0RoN1FKM0xBVTdXMms0ZG5nbG5jM3pBSGlHczIzeVpXWWZKdWRxN2VkUVNTUkNXQjVmUm5mUDZ5dEVLVmM0SnVEVFdlWGF0eUhONVFYd3pNSl9NdTYzcmw4LXhObFZCczNIYkphODk4ZExtSU93WGs0cEpzYjhBZWJCdGUtRDZnbDg?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-kr-2",
-              "tag": "轉角國際udn Global",
-              "source": "轉角國際udn Global",
-              "pubLabel": "12/24 09:39",
-              "_ts": 1798076392000,
-              "title": "都市叢林裡的喵喵們：從韓國浪貓救援行動思考問題解方",
-              "summary": "都市叢林裡的喵喵們：從韓國浪貓救援行動思考問題解方 轉角國際udn Global",
-              "point": "都市叢林裡的喵喵們：從韓國浪貓救援行動思考問題解方 轉角國際udn Global",
-              "cause": "本則為 轉角國際udn Global 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9LRk5XRHRnVGhkQzYtTzRxVDlUNUR1T3pvTU1hQ09CNkRaaEMtN3dnUTJiLW5jLWhrU0FYLXZMdXNzM1ZOU000UUtIbEl3SEJpX0ctRHJINk56VTRuaWt3NUZSQ3BMQdIBa0FVX3lxTE5BV2J3YVdfYVNuNDZyLU5mcjFYYXM5NUFBTmQwSVQ3ekozTUhyckpvTTYyYnp2c3AwU3FuaDd2bHZFdWoxemtwMjI5NFoycEs5OFpsZmNRaVJpZFR5b25fX3YzaEJfRkNXR0tB?oc=5",
-              "links": [
-                {
-                  "label": "轉角國際udn Global",
-                  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9LRk5XRHRnVGhkQzYtTzRxVDlUNUR1T3pvTU1hQ09CNkRaaEMtN3dnUTJiLW5jLWhrU0FYLXZMdXNzM1ZOU000UUtIbEl3SEJpX0ctRHJINk56VTRuaWt3NUZSQ3BMQdIBa0FVX3lxTE5BV2J3YVdfYVNuNDZyLU5mcjFYYXM5NUFBTmQwSVQ3ekozTUhyckpvTTYyYnp2c3AwU3FuaDd2bHZFdWoxemtwMjI5NFoycEs5OFpsZmNRaVJpZFR5b25fX3YzaEJfRkNXR0tB?oc=5"
-                }
-              ]
-            },
-            {
-              "id": "pw-kr-3",
-              "tag": "LINE TODAY",
-              "source": "LINE TODAY",
-              "pubLabel": "12/21 11:39",
-              "_ts": 1797824340000,
-              "title": "南韓被列為今年表現第二佳經濟體第一名是這個國家| 太報",
-              "summary": "南韓被列為今年表現第二佳經濟體第一名是這個國家| 太報 LINE TODAY",
-              "point": "南韓被列為今年表現第二佳經濟體第一名是這個國家| 太報 LINE TODAY",
-              "cause": "本則為 LINE TODAY 即時報導，可點下方「閱讀原文」查看完整背景。",
-              "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-              "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5oOUVyVGVDT2JwSGhuaFZaNDlCWW8yM1VORDh0NV9LdDBuYzJ1MnF2dnR6dS04M3lvSWhuSk1acjcwVnMyS2VscFZkdjQ0LWlQeng4RnNOdXMzbzhPWnJiU2FZN2x3WWdibGVvWlM2MUxnYnZtZEQwLUVFZzFRYm8?oc=5",
-              "links": [
-                {
-                  "label": "LINE TODAY",
-                  "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5oOUVyVGVDT2JwSGhuaFZaNDlCWW8yM1VORDh0NV9LdDBuYzJ1MnF2dnR6dS04M3lvSWhuSk1acjcwVnMyS2VscFZkdjQ0LWlQeng4RnNOdXMzbzhPWnJiU2FZN2x3WWdibGVvWlM2MUxnYnZtZEQwLUVFZzFRYm8?oc=5"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "others": [
-        {
-          "id": "oth-cloud-1",
-          "tag": "TechNews 科技新報",
-          "source": "TechNews 科技新報",
-          "pubLabel": "12/24 12:27",
-          "_ts": 1798086445000,
-          "title": "研究線蟲發現長壽關鍵！清大團隊解密 PITP-1 蛋白老化保護機制",
-          "summary": "研究線蟲發現長壽關鍵！清大團隊解密 PITP-1 蛋白老化保護機制 TechNews 科技新報",
-          "point": "研究線蟲發現長壽關鍵！清大團隊解密 PITP-1 蛋白老化保護機制 TechNews 科技新報",
-          "cause": "本則為 TechNews 科技新報 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12VTZjQ3ZrMlVlWlRFUUROME5aRG53aGRzc09VdUlLOW0yOHV6R2NGR3dWaWJRYWszQ0x1QTFGVDNETlg3R2otLUJVSXFTNEE?oc=5",
-          "links": [
-            {
-              "label": "TechNews 科技新報",
-              "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12VTZjQ3ZrMlVlWlRFUUROME5aRG53aGRzc09VdUlLOW0yOHV6R2NGR3dWaWJRYWszQ0x1QTFGVDNETlg3R2otLUJVSXFTNEE?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-2",
-          "tag": "A Day Magazine",
-          "source": "A Day Magazine",
-          "pubLabel": "12/24 12:21",
-          "_ts": 1798086101000,
-          "title": "法國畢卡索特展造假！近 70 件作品全是贗品：藝術騙局曝光後，策展人自殺留下謎團",
-          "summary": "法國畢卡索特展造假！近 70 件作品全是贗品：藝術騙局曝光後，策展人自殺留下謎團 A Day Magazine",
-          "point": "法國畢卡索特展造假！近 70 件作品全是贗品：藝術騙局曝光後，策展人自殺留下謎團 A Day Magazine",
-          "cause": "本則為 A Day Magazine 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWHZxZnRRdnlQMHpRRDhXbndzRzhTdnhYX0EzY3NBSGpqTTNjOEFSekJiZjV1MlRONHpnOVZKWDhPODlBdTNVV0FEWmtpV0haVC1CeEhZQWxpZjhtUDBxX1FDdFExYllnNXFuYnpPVEktaEtfR2VXak5aYVk0S0Y3YmhoSEhPUVFFejJrdEJMeGwzcTA2SkE?oc=5",
-          "links": [
-            {
-              "label": "A Day Magazine",
-              "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWHZxZnRRdnlQMHpRRDhXbndzRzhTdnhYX0EzY3NBSGpqTTNjOEFSekJiZjV1MlRONHpnOVZKWDhPODlBdTNVV0FEWmtpV0haVC1CeEhZQWxpZjhtUDBxX1FDdFExYllnNXFuYnpPVEktaEtfR2VXak5aYVk0S0Y3YmhoSEhPUVFFejJrdEJMeGwzcTA2SkE?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-3",
-          "tag": "华尔街日报中文网",
-          "source": "华尔街日报中文网",
-          "pubLabel": "12/24 12:19",
-          "_ts": 1798085948000,
-          "title": "亞馬遜拍出年度話題電影《人工智慧》，卻決定放棄發行",
-          "summary": "亞馬遜拍出年度話題電影《人工智慧》，卻決定放棄發行 华尔街日报中文网",
-          "point": "亞馬遜拍出年度話題電影《人工智慧》，卻決定放棄發行 华尔街日报中文网",
-          "cause": "本則為 华尔街日报中文网 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxQU1g1VEpsZDgtMTRJOWFmdEx3RTFkb0t3aER1bUNLdThneWtVQ3pWbHlTZ1lNQmxBdHdiWmRVZXdJellQNXA5dHR5cFFBQWwwUVI5Z2p1eFBVcTNKS3dBVzVVZEkwRmVZR04zc2RtUDVuX24zT09tRG9FYS1wUVBMQzlyN0VaU2NaNm5ZODRVRU83a1k4b2pxRmJsV1k5eGphZkJXNHhrcTdjUWJ3N1M5QllrdUNEQWZCa1hWUF9WWmJ4OFlPTGM3YWVKdkZBSmtZN1hwSTVYSWtvRUJBNjE4WTRiLTBuVnF0R2lXbXBxMVZLd2Z0MDZocUJVeTl2R05aYnMtZmdvWGRRZjNSUFAxNmd3Qll5alR5QVd4T2FMSngtWVVnWEozeGRsZXpBRU1mODNTOS1mLWI0SHF0SkJyX2Y5MXp2aHk4RW5OVy15ZGZvVDkxem5kUg?oc=5",
-          "links": [
-            {
-              "label": "华尔街日报中文网",
-              "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxQU1g1VEpsZDgtMTRJOWFmdEx3RTFkb0t3aER1bUNLdThneWtVQ3pWbHlTZ1lNQmxBdHdiWmRVZXdJellQNXA5dHR5cFFBQWwwUVI5Z2p1eFBVcTNKS3dBVzVVZEkwRmVZR04zc2RtUDVuX24zT09tRG9FYS1wUVBMQzlyN0VaU2NaNm5ZODRVRU83a1k4b2pxRmJsV1k5eGphZkJXNHhrcTdjUWJ3N1M5QllrdUNEQWZCa1hWUF9WWmJ4OFlPTGM3YWVKdkZBSmtZN1hwSTVYSWtvRUJBNjE4WTRiLTBuVnF0R2lXbXBxMVZLd2Z0MDZocUJVeTl2R05aYnMtZmdvWGRRZjNSUFAxNmd3Qll5alR5QVd4T2FMSngtWVVnWEozeGRsZXpBRU1mODNTOS1mLWI0SHF0SkJyX2Y5MXp2aHk4RW5OVy15ZGZvVDkxem5kUg?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-4",
-          "tag": "TVB",
-          "source": "TVB",
-          "pubLabel": "12/24 12:09",
-          "_ts": 1798085340000,
-          "title": "Global News Highlights from AP",
-          "summary": "Global News Highlights from AP TVB",
-          "point": "Global News Highlights from AP TVB",
-          "cause": "本則為 TVB 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5aTzI4cm1ueFAyRmNMWHMyQ2owWUhlUm9aLXNCV0hJU1ZqcjJBYlBVNERVWmNEaHc0OTYyOWZUTFBQallDa3B5WG9BN2RYdWtIcUg4SDBib2ItTi1wT1dlQ0dCclBmYnNtS2c?oc=5",
-          "links": [
-            {
-              "label": "TVB",
-              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5aTzI4cm1ueFAyRmNMWHMyQ2owWUhlUm9aLXNCV0hJU1ZqcjJBYlBVNERVWmNEaHc0OTYyOWZUTFBQallDa3B5WG9BN2RYdWtIcUg4SDBib2ItTi1wT1dlQ0dCclBmYnNtS2c?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-5",
-          "tag": "TVBS新聞",
-          "source": "TVBS新聞",
-          "pubLabel": "12/24 11:34",
-          "_ts": 1798083240000,
-          "title": "FOCUS全球新聞／好萊塢「硬漢」 克林伊斯威特辭世 享耆壽96歲",
-          "summary": "FOCUS全球新聞／好萊塢「硬漢」 克林伊斯威特辭世 享耆壽96歲 TVBS新聞",
-          "point": "FOCUS全球新聞／好萊塢「硬漢」 克林伊斯威特辭世 享耆壽96歲 TVBS新聞",
-          "cause": "本則為 TVBS新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBTQnp1dGZPQjh6TVpVTnU4NVZvWEpXejJud1JmcGpwNHJBWW5Ob0JsN0pndUxZN0hPT0UxUndvbVB3bGJzMkFkMkRyelhpZVU?oc=5",
-          "links": [
-            {
-              "label": "TVBS新聞",
-              "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBTQnp1dGZPQjh6TVpVTnU4NVZvWEpXejJud1JmcGpwNHJBWW5Ob0JsN0pndUxZN0hPT0UxUndvbVB3bGJzMkFkMkRyelhpZVU?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-6",
-          "tag": "Martin Cid Magazine",
-          "source": "Martin Cid Magazine",
-          "pubLabel": "12/24 11:18",
-          "_ts": 1798082281000,
-          "title": "克莉絲汀·薇格：害羞的喜劇演員，變成別人才安心– 馬丁西德雜誌",
-          "summary": "克莉絲汀·薇格：害羞的喜劇演員，變成別人才安心– 馬丁西德雜誌 Martin Cid Magazine",
-          "point": "克莉絲汀·薇格：害羞的喜劇演員，變成別人才安心– 馬丁西德雜誌 Martin Cid Magazine",
-          "cause": "本則為 Martin Cid Magazine 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQa25vWFdBUWVKRW91LW1lX3dKUy1SNHNTZ3BZRWxnbnh2SzJjM1A1R3MyZzc2QW9jYlpocEpSZ09BTXYwa1Q2SFB0bmFxeHVxQkJYc09CZFM2YVlCdHZtbUVhTW9SLUxxZGxqckhuelBvWHVCakx4eVlXTjJ6QXBkT0l6cExWU0x6VHdlNEtmcWw3eVo5bTJQWnFIb3AtanhmbEpJUVA5ekxmd1NXV2gtQzFZejNzSmdQMmlLT2VJM1dBRG5sdVVGNGdjNVNIM3IwVzVnNF9ZR1BzZDdkV0hEMTFXYnhPdFFHLVc5eC1qQ01WMnUtYXU5ZXBoWEtzSDVrQmtvTTZ0WTNsdElEV2x3WVItUzZZcDg3SmN0LWY1RDl3T1gwbE5hM2dtOW1SZW0zX1JERkI3N3FGUWs?oc=5",
-          "links": [
-            {
-              "label": "Martin Cid Magazine",
-              "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQa25vWFdBUWVKRW91LW1lX3dKUy1SNHNTZ3BZRWxnbnh2SzJjM1A1R3MyZzc2QW9jYlpocEpSZ09BTXYwa1Q2SFB0bmFxeHVxQkJYc09CZFM2YVlCdHZtbUVhTW9SLUxxZGxqckhuelBvWHVCakx4eVlXTjJ6QXBkT0l6cExWU0x6VHdlNEtmcWw3eVo5bTJQWnFIb3AtanhmbEpJUVA5ekxmd1NXV2gtQzFZejNzSmdQMmlLT2VJM1dBRG5sdVVGNGdjNVNIM3IwVzVnNF9ZR1BzZDdkV0hEMTFXYnhPdFFHLVc5eC1qQ01WMnUtYXU5ZXBoWEtzSDVrQmtvTTZ0WTNsdElEV2x3WVItUzZZcDg3SmN0LWY1RDl3T1gwbE5hM2dtOW1SZW0zX1JERkI3N3FGUWs?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-7",
-          "tag": "壹電視",
-          "source": "壹電視",
-          "pubLabel": "12/24 11:10",
-          "_ts": 1798081836000,
-          "title": "日京成電車出軌釀「5人傷」滿地血 往返成田機場交通受影響",
-          "summary": "日京成電車出軌釀「5人傷」滿地血 往返成田機場交通受影響 壹電視",
-          "point": "日京成電車出軌釀「5人傷」滿地血 往返成田機場交通受影響 壹電視",
-          "cause": "本則為 壹電視 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPby1ZSkNuYndxT1Nqb3NGc0NId1AtZHJkUkxEUlhDTV9xbGRYWWR0bWJOZUdNNnV5WC1pVTNsMFdZTkMtQmhta05hcFNRS1YxWjdCMXJUWnY5bndnS2NTNnp6VFI2Qm44eUxmbUs5eGZKMkNuZ2FOVmpIZ0NyZGJ6bWpB?oc=5",
-          "links": [
-            {
-              "label": "壹電視",
-              "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPby1ZSkNuYndxT1Nqb3NGc0NId1AtZHJkUkxEUlhDTV9xbGRYWWR0bWJOZUdNNnV5WC1pVTNsMFdZTkMtQmhta05hcFNRS1YxWjdCMXJUWnY5bndnS2NTNnp6VFI2Qm44eUxmbUs5eGZKMkNuZ2FOVmpIZ0NyZGJ6bWpB?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-8",
-          "tag": "自由時報",
-          "source": "自由時報",
-          "pubLabel": "12/24 11:05",
-          "_ts": 1798081519000,
-          "title": "WSJ揭美研議打古巴選項！ 竟含擊殺或擄走高層 魯比歐憂得供水收垃圾",
-          "summary": "WSJ揭美研議打古巴選項！ 竟含擊殺或擄走高層 魯比歐憂得供水收垃圾 自由時報",
-          "point": "WSJ揭美研議打古巴選項！ 竟含擊殺或擄走高層 魯比歐憂得供水收垃圾 自由時報",
-          "cause": "本則為 自由時報 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBhOHp4MzkxUEdDRUU0U0s0ZHRRdFZTN1ROaFdvNHpYZ3J3cGxHRnk4VDk0bGxaWDVyLXJ1VzNaU1M0aTYtSnE5YnRWcmRsa3U1TDM3RU0tbDBpUW44b3ZfLWJldFJJQdIBa0FVX3lxTE1LOUZ5djlCUW4tblBVZzlRMnZKYVVPOF9KNm1waC1YTGhoYnJveGl6SDlHVGlXVjhLQkNLSkZkOUJQYlV0VUVtVUxLWXhESE9ydWNrbE91VVZUUTlKMzVuOUdmMlhPMm1XaHdr?oc=5",
-          "links": [
-            {
-              "label": "自由時報",
-              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBhOHp4MzkxUEdDRUU0U0s0ZHRRdFZTN1ROaFdvNHpYZ3J3cGxHRnk4VDk0bGxaWDVyLXJ1VzNaU1M0aTYtSnE5YnRWcmRsa3U1TDM3RU0tbDBpUW44b3ZfLWJldFJJQdIBa0FVX3lxTE1LOUZ5djlCUW4tblBVZzlRMnZKYVVPOF9KNm1waC1YTGhoYnJveGl6SDlHVGlXVjhLQkNLSkZkOUJQYlV0VUVtVUxLWXhESE9ydWNrbE91VVZUUTlKMzVuOUdmMlhPMm1XaHdr?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-9",
-          "tag": "ETtoday運動雲",
-          "source": "ETtoday運動雲",
-          "pubLabel": "12/24 10:50",
-          "_ts": 1798080600000,
-          "title": "5年53億大約首年僅17轟！ 洋基貝林傑明年迎關鍵考驗",
-          "summary": "5年53億大約首年僅17轟！ 洋基貝林傑明年迎關鍵考驗 ETtoday運動雲",
-          "point": "5年53億大約首年僅17轟！ 洋基貝林傑明年迎關鍵考驗 ETtoday運動雲",
-          "cause": "本則為 ETtoday運動雲 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4yZnFYekpra3h5cXhvUnRhNWN5R3gydzUyRnI4bmJhWXZ0cFVrR1lPU01sV0QxcUI1Z3FHa0VRc1M3SXFTNXJsbnhZQU9tWmdj0gFPQVVfeXFMUF9EdVF4NXNnV3dQNWlLejFkRERya29XVVdPNVRXYWFURUhuYlQwSnV4RFFvUVZRRkJjRWZZNWpTMGZWYW0tUk1Kdy1QamJnUQ?oc=5",
-          "links": [
-            {
-              "label": "ETtoday運動雲",
-              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4yZnFYekpra3h5cXhvUnRhNWN5R3gydzUyRnI4bmJhWXZ0cFVrR1lPU01sV0QxcUI1Z3FHa0VRc1M3SXFTNXJsbnhZQU9tWmdj0gFPQVVfeXFMUF9EdVF4NXNnV3dQNWlLejFkRERya29XVVdPNVRXYWFURUhuYlQwSnV4RFFvUVZRRkJjRWZZNWpTMGZWYW0tUk1Kdy1QamJnUQ?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        },
-        {
-          "id": "oth-cloud-10",
-          "tag": "LINE TODAY",
-          "source": "LINE TODAY",
-          "pubLabel": "12/24 10:48",
-          "_ts": 1798080491000,
-          "title": "聯合國81年首見代理女掌門 新秘書長難產內幕曝光 | 太報",
-          "summary": "聯合國81年首見代理女掌門 新秘書長難產內幕曝光 | 太報 LINE TODAY",
-          "point": "聯合國81年首見代理女掌門 新秘書長難產內幕曝光 | 太報 LINE TODAY",
-          "cause": "本則為 LINE TODAY 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ZWEtuNzZnczZ6OW1TQ0ozbHd2R2w0b0I4OVhyQ0ZXRHZGX2hhVzVFOFdGWXhVZTBYT0Z5QTNGaWhNV1dwNS1heHh5VjRpTGticG80dkR3?oc=5",
-          "links": [
-            {
-              "label": "LINE TODAY",
-              "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ZWEtuNzZnczZ6OW1TQ0ozbHd2R2w0b0I4OVhyQ0ZXRHZGX2hhVzVFOFdGWXhVZTBYT0Z5QTNGaWhNV1dwNS1heHh5VjRpTGticG80dkR3?oc=5"
-            }
-          ],
-          "flag": "🌍",
-          "region": "國際"
-        }
-      ],
-      "foodTravel": [
-        {
-          "id": "ft-food-taiwan-1",
-          "tag": "食力 foodNEXT",
-          "source": "食力 foodNEXT",
-          "pubLabel": "12/24 08:00",
-          "_ts": 1798070400000,
-          "title": "外食也能吃到臺灣好米！臺灣米標章遴選揭曉 10家五星店家展現米食新魅力",
-          "summary": "內容提供＝農業部農糧署 每天外食，你是否曾留意碗中的米飯來自哪裡？為讓消費者輕鬆辨識使用優質國產米的店家，農業部農糧署自2014年起推動「臺灣米標章」制度，從原料來源、品質及新鮮度為消費者把關。能取得標章的業者，其米飯及米食料理的原料米須全數使用符合規定的…",
-          "point": "【美食亮點】內容提供＝農業部農糧署 每天外食，你是否曾留意碗中的米飯來自哪裡？為讓消費者輕鬆辨識使用優質國產米的店家，農業部農糧署自2014年起推動「臺灣米標章」制度，從原料來源、品質及新鮮度為消費者把關。能取得標章的業者，其米飯及米食料理的原料米須全數使用符合規定的國產米，品質須達國家標準（CNS）二等米以上，新鮮度檢驗亦須符合規定，並接受審核及後續查核，從來源到品質為消費者把關。 本次農糧署舉辦之「臺灣米標章優質店家遴選活動」，邀請全臺知名臺灣米標章業者參加，且結合全民網路票選與秘密客現地審查，最終遴選出30家獲獎店家，其中10家榮獲「五星店家」肯定，另有2家分別摘下「人氣首選金獎」及「極上米飯金獎」。就讓我們一起探索10家五星店家如何運用臺灣好米，創造各具特色的美味料理。 砂鍋滾煮的暖心底蘊：十二月粥品・茶飲・私房菜 同時榮獲「五星店家」及「人氣首選金獎」的十二月，招牌砂鍋粥嚴選高雄139號米，搭配秘製高湯與新鮮食材，以土砂鍋現點現煮",
-          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.foodnext.net/news/newssafe/paper/6851219042",
-          "links": [
-            {
-              "label": "食力 foodNEXT",
-              "url": "https://www.foodnext.net/news/newssafe/paper/6851219042"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-food-japan-1",
-          "tag": "蕃新聞",
-          "source": "蕃新聞",
-          "pubLabel": "12/24 11:26",
-          "_ts": 1798082791000,
-          "title": "靜岡市新開「日本料理 鐵」 待過米其林星級餐廳的主廚返鄉，1月19日開幕",
-          "summary": "靜岡市新開「日本料理 鐵」 待過米其林星級餐廳的主廚返鄉，1月19日開幕 蕃新聞",
-          "point": "【美食亮點】靜岡市新開「日本料理 鐵」 待過米其林星級餐廳的主廚返鄉，1月19日開幕 蕃新聞",
-          "cause": "本則為 蕃新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE85SEFqeFUxRGQ1SHNlaEZVU3BMOFNGYzYzMEVCWlE5YXhYbTVyaXVBM2g3ekk3ZlRfVFFJZDU2OU9XUm9qeE5sRGd2WWxFZjR6V2c?oc=5",
-          "links": [
-            {
-              "label": "蕃新聞",
-              "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE85SEFqeFUxRGQ1SHNlaEZVU3BMOFNGYzYzMEVCWlE5YXhYbTVyaXVBM2g3ekk3ZlRfVFFJZDU2OU9XUm9qeE5sRGd2WWxFZjR6V2c?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-food-korea-1",
-          "tag": "壹蘋",
-          "source": "壹蘋",
-          "pubLabel": "12/21 11:52",
-          "_ts": 1797825120000,
-          "title": "過年圍爐免忙了！韓式料理餐廳推5人份年菜 炸雞、煎餅、冬蔭功鍋全端上桌",
-          "summary": "過年圍爐免忙了！韓式料理餐廳推5人份年菜 炸雞、煎餅、冬蔭功鍋全端上桌 壹蘋新聞網",
-          "point": "【美食亮點】過年圍爐免忙了！韓式料理餐廳推5人份年菜 炸雞、煎餅、冬蔭功鍋全端上桌 壹蘋新聞網",
-          "cause": "本則為 壹蘋 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOGZMQlIzSHk5MVlSbEZxSVhQdmZYc2I5SDExYkFLLTFkRHVMT1F4Q3V6ZEx1cEI0NUxUam04Y1hRV3Q0N1VaSTNTRHZBRUJIQmdaUmVmcUljdWNDWlNlNzVHUi10eE96QVh1VFRxN2ZSLWt2WGw4MjFMaGJaZkczaWpXRGU?oc=5",
-          "links": [
-            {
-              "label": "壹蘋",
-              "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOGZMQlIzSHk5MVlSbEZxSVhQdmZYc2I5SDExYkFLLTFkRHVMT1F4Q3V6ZEx1cEI0NUxUam04Y1hRV3Q0N1VaSTNTRHZBRUJIQmdaUmVmcUljdWNDWlNlNzVHUi10eE96QVh1VFRxN2ZSLWt2WGw4MjFMaGJaZkczaWpXRGU?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "korea",
-          "regionLabel": "🇰🇷 韓國"
-        },
-        {
-          "id": "ft-food-global-1",
-          "tag": "食力 foodNEXT",
-          "source": "食力 foodNEXT",
-          "pubLabel": "12/24 08:00",
-          "_ts": 1798070400000,
-          "title": "Pantone2027年度代表色「水漾藍」登場！從機能飲品到食品包裝 藍綠色如何創造市場差異化？",
-          "summary": "Pantone公布2027年度代表色「水漾藍」（Aqua Splash，14-4812 TCX），以清新的藍綠色調傳遞自然、健康與清爽意象。這股色彩趨勢不只牽動食品包裝與產品設計，也反映消費者對天然成分、機能性產品及真實品牌價值的期待。隨著食品飲料市場持續…",
-          "point": "【美食亮點】Pantone公布2027年度代表色「水漾藍」（Aqua Splash，14-4812 TCX），以清新的藍綠色調傳遞自然、健康與清爽意象。這股色彩趨勢不只牽動食品包裝與產品設計，也反映消費者對天然成分、機能性產品及真實品牌價值的期待。隨著食品飲料市場持續朝健康化發展，品牌如何運用色彩建立產品辨識度，同時避免為追逐流行而失去自身定位，成為產品開發與行銷溝通的新課題。 從視覺流行走向健康生活！水漾藍反映消費者對天然與機能的期待 水漾藍除了具有鮮明的藍綠色視覺特色，也呼應近年消費文化轉向自然健康的趨勢。這種轉變讓色彩不再只是設計選擇，更成為品牌傳達產品理念、與消費者建立連結的溝通工具。 隨著消費者愈來愈重視產品是否符合健康需求，加上食品產業面臨法規壓力，品牌也開始重新檢視產品配方與原料選擇。美國食品藥物管理局（FDA）與衛生及公共服務部（HHS）先前宣布逐步淘汰石油基合成色素，並核准新的天然色素來源，促使食品業者尋找替代方案。 天然",
-          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.foodnext.net/science/additives/colorant/paper/6591220970",
-          "links": [
-            {
-              "label": "食力 foodNEXT",
-              "url": "https://www.foodnext.net/science/additives/colorant/paper/6591220970"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-food-taiwan-2",
-          "tag": "地球黃金線",
-          "source": "地球黃金線",
-          "pubLabel": "12/24 01:14",
-          "_ts": 1798046056000,
-          "title": "裝米其林 Ｎ 趟都安心！換胎限時優惠最高享千元電子享樂金",
-          "summary": "裝米其林 Ｎ 趟都安心！換胎限時優惠最高享千元電子享樂金 地球黃金線",
-          "point": "【美食亮點】裝米其林 Ｎ 趟都安心！換胎限時優惠最高享千元電子享樂金 地球黃金線",
-          "cause": "本則為 地球黃金線 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFByUjVoYTFPaHRoVi1tbExnUlN3UnFydlh3TzBkZTNQRHZna3VnZjN5SzBkUEhUcjhWNm51VHhVdVZsQzhMVk9XdHVNdE9ndTFSMlE?oc=5",
-          "links": [
-            {
-              "label": "地球黃金線",
-              "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFByUjVoYTFPaHRoVi1tbExnUlN3UnFydlh3TzBkZTNQRHZna3VnZjN5SzBkUEhUcjhWNm51VHhVdVZsQzhMVk9XdHVNdE9ndTFSMlE?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-food-japan-2",
-          "tag": "食力 foodNEXT",
-          "source": "食力 foodNEXT",
-          "pubLabel": "12/24 08:00",
-          "_ts": 1798070400000,
-          "title": "從IG曬穿搭到Facebook團購！14.8萬則網路討論揭Owala、Stanley的品牌水壺競爭策略",
-          "summary": "過去挑水壺，大家比的無非是「容量夠不夠裝、丟進包包會不會漏水」，或是「從辦公桌摔到地上會不會凹一角」。這幾年風向卻徹底變了。走進台北捷運車廂，或是滑開動不動就洗版的社群動態，水壺早就不甘心只當個裝水的容器，高飽和撞色、特殊吸管杯型加上限量聯名，硬生生把它推…",
-          "point": "【美食亮點】過去挑水壺，大家比的無非是「容量夠不夠裝、丟進包包會不會漏水」，或是「從辦公桌摔到地上會不會凹一角」。這幾年風向卻徹底變了。走進台北捷運車廂，或是滑開動不動就洗版的社群動態，水壺早就不甘心只當個裝水的容器，高飽和撞色、特殊吸管杯型加上限量聯名，硬生生把它推上了穿搭配件的位子。很多人買第一個是因為實用，買第二、三個卻只是為了「這顆新配色剛好配我剛買的工裝褲」。 以近年在社群上刷足存在感的Owala與Stanley為例，兩大品牌各自靠著鮮明的杯型輪廓與話題，在市場上佔據了不同的話題風口。根據i-Buzz追蹤2026年1至10月的品牌聲量數據，兩者無論在討論規模、主戰場平台還是生活使用場景上都拉開了明顯差距，也反映出水壺市場的戰火，已經從單純的耐用與保冰功能，一路燒向外觀顏值、代購通路與日常風格展現。 觀察一：Owala聲量海放對手！兩大品牌主戰場大不同，波段高峰從哪裡來？ 攤開2026年1至10月的品牌水壺聲量趨勢，三大品牌合計累積",
-          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.foodnext.net/column/columnist/paper/6591220570",
-          "links": [
-            {
-              "label": "食力 foodNEXT",
-              "url": "https://www.foodnext.net/column/columnist/paper/6591220570"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-food-korea-2",
-          "tag": "LINE TODAY",
-          "source": "LINE TODAY",
-          "pubLabel": "12/19 14:19",
-          "_ts": 1797661159000,
-          "title": "討論牆 | 韓國美食全攻略！十大人氣傳統味你最愛哪一樣？",
-          "summary": "討論牆 | 韓國美食全攻略！十大人氣傳統味你最愛哪一樣？ LINE TODAY",
-          "point": "【美食亮點】討論牆 | 韓國美食全攻略！十大人氣傳統味你最愛哪一樣？ LINE TODAY",
-          "cause": "本則為 LINE TODAY 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBPclFTRWN0aGJRelZIQkhGZFpoVm5zYnV5RnJGbHpUaExxVTBOeGRVU1lRYmZBYzR3U0l3RGtORjRaWXpoSXloRVNoZERqdEkxWExkQXNmOHdJS0hhcGJkeGJKU3U?oc=5",
-          "links": [
-            {
-              "label": "LINE TODAY",
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBPclFTRWN0aGJRelZIQkhGZFpoVm5zYnV5RnJGbHpUaExxVTBOeGRVU1lRYmZBYzR3U0l3RGtORjRaWXpoSXloRVNoZERqdEkxWExkQXNmOHdJS0hhcGJkeGJKU3U?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "korea",
-          "regionLabel": "🇰🇷 韓國"
-        },
-        {
-          "id": "ft-food-global-2",
-          "tag": "食力 foodNEXT",
-          "source": "食力 foodNEXT",
-          "pubLabel": "12/22 08:00",
-          "_ts": 1797897600000,
-          "title": "改變光照就能突破螺旋藻營養限制！活性維生素B12含量媲美牛肉 冰島布局營養補充品開發",
-          "summary": "估計全球有超過10億人體內維生素B12濃度偏低，成為普遍的公共衛生議題。維生素B12（又稱鈷胺素）是維持神經細胞健康、製造紅血球與合成DNA的必需營養素，缺乏可能導致疲勞、肌肉無力、貧血與神經系統問題，嚴重或長期缺乏甚至會造成永久性神經損傷。 為了開發動物…",
-          "point": "【美食亮點】估計全球有超過10億人體內維生素B12濃度偏低，成為普遍的公共衛生議題。維生素B12（又稱鈷胺素）是維持神經細胞健康、製造紅血球與合成DNA的必需營養素，缺乏可能導致疲勞、肌肉無力、貧血與神經系統問題，嚴重或長期缺乏甚至會造成永久性神經損傷。 為了開發動物性食品以外的維生素B12來源，冰島生技公司VAXA Technologies透過精準控制生長光源，成功培育出活性維生素B12含量可媲美牛肉的螺旋藻，並於2026年7月公開相關技術的專利申請，目前也與冰島食品生技研究機構MATIS合作開發微量營養素補充品，推動這項培育技術走向食品應用。 這項技術的研究成果最早於2024年發表在科學期刊《Discover Food》，由以色列賴希曼大學（Reichman University）「Aviram永續與氣候計畫」創辦人暨學術主任Asaf Tzachor博士領導，並結合冰島、丹麥與奧地利研究人員共同完成。研究發現，透過精準調控螺旋藻生長時的",
-          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.foodnext.net/science/technology/paper/6091219028",
-          "links": [
-            {
-              "label": "食力 foodNEXT",
-              "url": "https://www.foodnext.net/science/technology/paper/6091219028"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-food-taiwan-3",
-          "tag": "國立教育廣播電台",
-          "source": "國立教育廣播電台",
-          "pubLabel": "12/23 19:39",
-          "_ts": 1798025997000,
-          "title": "藝文米其林 - 國立教育廣播電台",
-          "summary": "藝文米其林 國立教育廣播電台",
-          "point": "【美食亮點】藝文米其林 國立教育廣播電台",
-          "cause": "本則為 國立教育廣播電台 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTQWV1WFRmX1h6SjlRbXVhSGtiYTBZd3FtMEc4SmVXa3BFU1A2MW0zX0VzeXpZR1lsMGJZOGF2aUd4VnpQVDIyczJzekJQa2hMSnREb29Kb1Y3SG9PQm1ta05zLXM?oc=5",
-          "links": [
-            {
-              "label": "國立教育廣播電台",
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTQWV1WFRmX1h6SjlRbXVhSGtiYTBZd3FtMEc4SmVXa3BFU1A2MW0zX0VzeXpZR1lsMGJZOGF2aUd4VnpQVDIyczJzekJQa2hMSnREb29Kb1Y3SG9PQm1ta05zLXM?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-food-japan-3",
-          "tag": "食力 foodNEXT",
-          "source": "食力 foodNEXT",
-          "pubLabel": "12/22 08:00",
-          "_ts": 1797897600000,
-          "title": "日本章魚漁獲量銳減、價格直逼藍鰭鮪魚！從植物性章魚到3D列印 食品科技如何化解供應危機？",
-          "summary": "日本兵庫縣的明石市緊鄰瀨戶內海，以新鮮海鮮聞名，尤其是「明石章魚飯」是遠近馳名的鄉土料理及名產，選用的是在洋流湍急的明石海峽中成長、肉質彈牙且帶有甘甜風味的明石章魚。其中以便當老店淡路屋的「章魚壺飯」最為出名，1998年為紀念連接神戶與淡路島的明石海峽大橋…",
-          "point": "【美食亮點】日本兵庫縣的明石市緊鄰瀨戶內海，以新鮮海鮮聞名，尤其是「明石章魚飯」是遠近馳名的鄉土料理及名產，選用的是在洋流湍急的明石海峽中成長、肉質彈牙且帶有甘甜風味的明石章魚。其中以便當老店淡路屋的「章魚壺飯」最為出名，1998年為紀念連接神戶與淡路島的明石海峽大橋通車而開發上市，將明石真章魚、星鰻及什錦飯裝入模仿捕章魚的陶罐子，繪紙封頂、結繩包裝別有一番風情。可是近年日本的捕撈量持續遞減，全球需求日益增長，造成市價長期以來不停上漲；從餐飲業到消費者，各個都感受到吃章魚是愈來愈奢侈的事。 章魚捕撈量減少的主因，除了海水溫度上升、海水暖化後章魚的天敵增加及海洋營養鹽不足等環境變數外，還有釣客增加導致的過度捕撈；供應方面則是因為日圓貶值造成進口量減少（匯率劣勢消減競爭力），最後落入供不應求或賣價飆漲的處境。另一方面，由於船隻燃料費攀升，導致越來越多漁民因無利可圖而暫停出海或斷然停業，結果導致上岸漁獲量進一步下滑。 身為主產地之一的明石市首當其",
-          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.foodnext.net/column/columnist/paper/6111220318",
-          "links": [
-            {
-              "label": "食力 foodNEXT",
-              "url": "https://www.foodnext.net/column/columnist/paper/6111220318"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-food-korea-3",
-          "tag": "強生與小吠的Hyper人蔘~",
-          "source": "強生與小吠的Hyper人蔘~",
-          "pubLabel": "12/14 22:16",
-          "_ts": 1797257801000,
-          "title": "金豬韓食│台中少見的水芹菜韓式燒肉！搭配風味道地的部隊鍋與焦香炒飯，吃完飽足感與滿足感都爆棚～",
-          "summary": "金豬韓食│台中少見的水芹菜韓式燒肉！搭配風味道地的部隊鍋與焦香炒飯，吃完飽足感與滿足感都爆棚～ 強生與小吠的Hyper人蔘~",
-          "point": "【美食亮點】金豬韓食│台中少見的水芹菜韓式燒肉！搭配風味道地的部隊鍋與焦香炒飯，吃完飽足感與滿足感都爆棚～ 強生與小吠的Hyper人蔘~",
-          "cause": "本則為 強生與小吠的Hyper人蔘~ 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE05Q1JFUVdYN0hPMkxTYWIxTGFBNGYyMHBJd0ZZSjdzei1QZ19qT0lHemhzdjZoVmVxU3NaUTRiTzBpUzJTYURzOQ?oc=5",
-          "links": [
-            {
-              "label": "強生與小吠的Hyper人蔘~",
-              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE05Q1JFUVdYN0hPMkxTYWIxTGFBNGYyMHBJd0ZZSjdzei1QZ19qT0lHemhzdjZoVmVxU3NaUTRiTzBpUzJTYURzOQ?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "korea",
-          "regionLabel": "🇰🇷 韓國"
-        },
-        {
-          "id": "ft-food-global-3",
-          "tag": "U Travel",
-          "source": "U Travel",
-          "pubLabel": "12/19 16:00",
-          "_ts": 1797667200000,
-          "title": "曼谷美食｜逾13間曼谷必吃餐廳推介 米芝蓮必比登推介/打卡cafe/自助餐",
-          "summary": "曼谷美食｜逾13間曼谷必吃餐廳推介 米芝蓮必比登推介/打卡cafe/自助餐 U Travel",
-          "point": "【美食亮點】曼谷美食｜逾13間曼谷必吃餐廳推介 米芝蓮必比登推介/打卡cafe/自助餐 U Travel",
-          "cause": "本則為 U Travel 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiqANBVV95cUxOZkM0RHFiQzREai1UWnJJUk5uVlY4MlV5bTFKWmZCNklhb1NMNDVmZXY0dS0tUXFObXBDdnlBbmJHalVsdjJMVjl5WHpPRmVrRlRPZG80cENWVjd3VXN5bkFlQkNFMmtNa3RaWEcwOFB4LTVndUs5dkhVNkJ2cUF0Z0JpWjBaalN5TnE1b2tmMGhIdEd5ellEVjFhaEoyaDQyUkJ5dXNTOFA5c1NPTURYcW9XbWNkZk55RXVmaldUUTl4WmRVY3labFRlTkp4c3hQREo3amxXQmVzX20weTlnVXA1VXFveEwzeVhlTGlKRXZZRG9sSEMyWGtkV29PUHhYaXdINnNfUDc0aWV0QWVDU2xFaEdmUXN2czNCYkJJLTBfeDN3Q3lfQUhmYWhyanJOYUlwcTl5S2R4VERDSGxwN00tZXhJSi1hRWZEblQxYUxpWVc3RUFFTF9vVnFaRkFERzEyMUZmTUxteVA2cHE3QTNpUDRnTzNiTkFSMlBPUFVicFdBc21XLVdHdUhDMHd6REJMTXZBTGl6V1k5c2VWbHdkVERzYnF5?oc=5",
-          "links": [
-            {
-              "label": "U Travel",
-              "url": "https://news.google.com/rss/articles/CBMiqANBVV95cUxOZkM0RHFiQzREai1UWnJJUk5uVlY4MlV5bTFKWmZCNklhb1NMNDVmZXY0dS0tUXFObXBDdnlBbmJHalVsdjJMVjl5WHpPRmVrRlRPZG80cENWVjd3VXN5bkFlQkNFMmtNa3RaWEcwOFB4LTVndUs5dkhVNkJ2cUF0Z0JpWjBaalN5TnE1b2tmMGhIdEd5ellEVjFhaEoyaDQyUkJ5dXNTOFA5c1NPTURYcW9XbWNkZk55RXVmaldUUTl4WmRVY3labFRlTkp4c3hQREo3amxXQmVzX20weTlnVXA1VXFveEwzeVhlTGlKRXZZRG9sSEMyWGtkV29PUHhYaXdINnNfUDc0aWV0QWVDU2xFaEdmUXN2czNCYkJJLTBfeDN3Q3lfQUhmYWhyanJOYUlwcTl5S2R4VERDSGxwN00tZXhJSi1hRWZEblQxYUxpWVc3RUFFTF9vVnFaRkFERzEyMUZmTUxteVA2cHE3QTNpUDRnTzNiTkFSMlBPUFVicFdBc21XLVdHdUhDMHd6REJMTXZBTGl6V1k5c2VWbHdkVERzYnF5?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-food-taiwan-4",
-          "tag": "食力 foodNEXT",
-          "source": "食力 foodNEXT",
-          "pubLabel": "12/22 08:00",
-          "_ts": 1797897600000,
-          "title": "Uber Eats在台10週年首推外送員築夢計畫！從開設貓咪咖啡廳到維繫超商營運 2組得獎者各獲20萬元",
-          "summary": "整理＝《食力》編輯部 Uber Eats首屆「外送合作夥伴築夢計畫－優食人生騎遇記」日前舉辦實體決選暨「優食夥伴之星」頒獎典禮，從10位入圍代表中，選出「創業轉職」及「生活應援」兩組得獎者，各頒發新台幣20萬元夢想啟動金。兩組分別由籌備貓咪咖啡廳的「芸芸」…",
-          "point": "【美食亮點】整理＝《食力》編輯部 Uber Eats首屆「外送合作夥伴築夢計畫－優食人生騎遇記」日前舉辦實體決選暨「優食夥伴之星」頒獎典禮，從10位入圍代表中，選出「創業轉職」及「生活應援」兩組得獎者，各頒發新台幣20萬元夢想啟動金。兩組分別由籌備貓咪咖啡廳的「芸芸」，以及與先生透過外送收入維繫超商營運、守護員工生計的「協槓阿姨」獲選。適逢在台10週年，Uber Eats也同步頒發「優食夥伴之星」五大獎項，肯定外送合作夥伴的服務與投入。 Uber Eats台灣總經理李旭諾表示：「聽到外送合作夥伴分享自己的故事，最讓我感動的，是他們認真生活的韌性。有人為創業一步步努力，有人為了讓家人生活得更安心而持續打拚。在台10週年之際，我們希望透過築夢計畫提供實質支持，陪伴外送合作夥伴啟動夢想，朝自己嚮往的生活前進。」 從照顧家人到實踐創業 評審肯定外送合作夥伴的築夢行動 本次築夢計畫自2026年10月15日開放報名，短短3天便吸引上千名外送合作夥伴申請",
-          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.foodnext.net/news/newsnow/paper/6851220249",
-          "links": [
-            {
-              "label": "食力 foodNEXT",
-              "url": "https://www.foodnext.net/news/newsnow/paper/6851220249"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-food-japan-4",
-          "tag": "宅宅新聞",
-          "source": "宅宅新聞",
-          "pubLabel": "12/20 09:45",
-          "_ts": 1797731100000,
-          "title": "《日本拉麵冷知識》擔心喝湯會造成身體負擔嗎？其實換個喝法就會更健康",
-          "summary": "《日本拉麵冷知識》擔心喝湯會造成身體負擔嗎？其實換個喝法就會更健康 宅宅新聞",
-          "point": "【美食亮點】《日本拉麵冷知識》擔心喝湯會造成身體負擔嗎？其實換個喝法就會更健康 宅宅新聞",
-          "cause": "本則為 宅宅新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5UakZibF9iN3V2a1I3eHgxSUhWV0dpemVZa3FBYUsweHdTVVRKRVRBYVVfaHdHOEpmM01YeDhkeHd5R2RuWWZtdg?oc=5",
-          "links": [
-            {
-              "label": "宅宅新聞",
-              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5UakZibF9iN3V2a1I3eHgxSUhWV0dpemVZa3FBYUsweHdTVVRKRVRBYVVfaHdHOEpmM01YeDhkeHd5R2RuWWZtdg?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-food-korea-4",
-          "tag": "WalkerLand 窩客島",
-          "source": "WalkerLand 窩客島",
-          "pubLabel": "12/11 16:00",
-          "_ts": 1796976000000,
-          "title": "【釜山美食】一品韓牛(일품한우)- BTS V 也來吃過，韓牛初體驗，精緻小菜、專人代烤，價格真的不便宜啊！近...",
-          "summary": "【釜山美食】一品韓牛(일품한우)- BTS V 也來吃過，韓牛初體驗，精緻小菜、專人代烤，價格真的不便宜啊！近... WalkerLand 窩客島",
-          "point": "【美食亮點】【釜山美食】一品韓牛(일품한우)- BTS V 也來吃過，韓牛初體驗，精緻小菜、專人代烤，價格真的不便宜啊！近... WalkerLand 窩客島",
-          "cause": "本則為 WalkerLand 窩客島 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE41ZktKYXphWVN0ZkQ2WXdvVzctT1Flbm10RWg1c25odDVMS2R5SEFEOXdyeGNNR3RERHJZME9pQWhSOVktaEJtaFJERGZudmRxc3BWRGw3dmxPbS15YVE?oc=5",
-          "links": [
-            {
-              "label": "WalkerLand 窩客島",
-              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE41ZktKYXphWVN0ZkQ2WXdvVzctT1Flbm10RWg1c25odDVMS2R5SEFEOXdyeGNNR3RERHJZME9pQWhSOVktaEJtaFJERGZudmRxc3BWRGw3dmxPbS15YVE?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "korea",
-          "regionLabel": "🇰🇷 韓國"
-        },
-        {
-          "id": "ft-food-global-4",
-          "tag": "U Lifestyle",
-          "source": "U Lifestyle",
-          "pubLabel": "12/17 18:53",
-          "_ts": 1797504827000,
-          "title": "泰菜融入國際化現場音樂盛宴🫶🏻",
-          "summary": "泰菜融入國際化現場音樂盛宴🫶🏻 U Lifestyle",
-          "point": "【美食亮點】泰菜融入國際化現場音樂盛宴🫶🏻 U Lifestyle",
-          "cause": "本則為 U Lifestyle 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxPWVpVUTRUZUtHQU9tTUZlMDFBUU9ucnZfRTZSNnQtLXdkY2ZjSHN4UV9zWV9pb09CSE1OcGVxY3FUXzhRR2ZILUl5cVZhc3hvWTFpVXkteG9XSENoMFJYQV9vNzNTaUI5OHRiNDZQOWlEYnVxREFIT2VtVmZ1U3d4Xy1xcng2T3EyblgxT0RIVXJ6bG83WEhfMmhpNEc0VmtPV0ZHajA1T0JXQ0VQX3NnVFlxMnE2VFNQSnVJenFSckk0NU5ESGNpQ1Q5c2dCTW5YMW9MTHFHcWNWMnN2dzVsRTJsN285VDRYeENFTVgtcjR2YzhMVzQ5WmUzWTN2eFNTYmJHOHZWQmhiX1puQVZ5NTZ4UnB3TjExMzBSclVYdEtJVE1pd2VvZ1JhQ0tUNlU5cGJDT2d6RlRPVmo2eWMtRjh6ODk1Z1hScEFoOHFwNEVUdmN0aF9DSTdFc0Q3UQ?oc=5",
-          "links": [
-            {
-              "label": "U Lifestyle",
-              "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxPWVpVUTRUZUtHQU9tTUZlMDFBUU9ucnZfRTZSNnQtLXdkY2ZjSHN4UV9zWV9pb09CSE1OcGVxY3FUXzhRR2ZILUl5cVZhc3hvWTFpVXkteG9XSENoMFJYQV9vNzNTaUI5OHRiNDZQOWlEYnVxREFIT2VtVmZ1U3d4Xy1xcng2T3EyblgxT0RIVXJ6bG83WEhfMmhpNEc0VmtPV0ZHajA1T0JXQ0VQX3NnVFlxMnE2VFNQSnVJenFSckk0NU5ESGNpQ1Q5c2dCTW5YMW9MTHFHcWNWMnN2dzVsRTJsN285VDRYeENFTVgtcjR2YzhMVzQ5WmUzWTN2eFNTYmJHOHZWQmhiX1puQVZ5NTZ4UnB3TjExMzBSclVYdEtJVE1pd2VvZ1JhQ0tUNlU5cGJDT2d6RlRPVmo2eWMtRjh6ODk1Z1hScEFoOHFwNEVUdmN0aF9DSTdFc0Q3UQ?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-food-taiwan-5",
-          "tag": "食力 foodNEXT",
-          "source": "食力 foodNEXT",
-          "pubLabel": "12/22 08:00",
-          "_ts": 1797897600000,
-          "title": "超加工食品可能不只影響身體健康！加拿大研究發現幼兒吃太多恐與焦慮、過動有關",
-          "summary": "幼兒時期經常食用超加工食品，可能不只影響身體健康，也與日後的情緒及行為發展有關。加拿大多倫多大學（University of Toronto）研究團隊發現，3歲時攝取較多超加工食品的兒童，到了5歲時，在焦慮、恐懼、攻擊性及過動等情緒與行為表現的評估中，呈現…",
-          "point": "【美食亮點】幼兒時期經常食用超加工食品，可能不只影響身體健康，也與日後的情緒及行為發展有關。加拿大多倫多大學（University of Toronto）研究團隊發現，3歲時攝取較多超加工食品的兒童，到了5歲時，在焦慮、恐懼、攻擊性及過動等情緒與行為表現的評估中，呈現較高的行為困難評分。研究也指出，若以水果、蔬菜等少加工或未加工食物取代部分超加工食品的熱量攝取，兒童的行為困難評分可能較低，顯示幼兒飲食習慣值得及早關注。 這項研究於2026年3月3日刊登於《JAMA Network Open》。研究團隊利用加拿大「CHILD世代研究」（CHILD Cohort Study）的長期追蹤資料，分析2,077名兒童3歲時的飲食內容，依據NOVA食品加工分類系統計算超加工食品的熱量占比，並於兒童5歲時透過「兒童行為檢核表」（Child Behavior Checklist，CBCL）評估其情緒與行為表現。 3歲飲食與5歲情緒及行為發展有關！超加工食品",
-          "cause": "本則為 食力 foodNEXT 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://www.foodnext.net/life/health2/paper/6731218559",
-          "links": [
-            {
-              "label": "食力 foodNEXT",
-              "url": "https://www.foodnext.net/life/health2/paper/6731218559"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-food-japan-5",
-          "tag": "TVBS新聞",
-          "source": "TVBS新聞",
-          "pubLabel": "11/25 16:00",
-          "_ts": 1795593600000,
-          "title": "全球10大美食旅遊勝地出爐！亞洲「這國」力壓義法奪冠 日本排第4",
-          "summary": "全球10大美食旅遊勝地出爐！亞洲「這國」力壓義法奪冠 日本排第4 TVBS新聞",
-          "point": "【美食亮點】全球10大美食旅遊勝地出爐！亞洲「這國」力壓義法奪冠 日本排第4 TVBS新聞",
-          "cause": "本則為 TVBS新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9UTzU3aEowM2RKZjN5enNudE1uNlhwaDN6ZnZib3lyY0pkakhXRTItclFlbHZ1cDVKTEstQjRsRlh1c3JESXNhUmJ2SkgxdE0?oc=5",
-          "links": [
-            {
-              "label": "TVBS新聞",
-              "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9UTzU3aEowM2RKZjN5enNudE1uNlhwaDN6ZnZib3lyY0pkakhXRTItclFlbHZ1cDVKTEstQjRsRlh1c3JESXNhUmJ2SkgxdE0?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-food-korea-5",
-          "tag": "翻爆",
-          "source": "翻爆",
-          "pubLabel": "12/10 16:00",
-          "_ts": 1796889600000,
-          "title": "西門町名店爆歇業！王品韓料餐廳全收攤 集團證實揭原因",
-          "summary": "西門町名店爆歇業！王品韓料餐廳全收攤 集團證實揭原因 翻爆",
-          "point": "【美食亮點】西門町名店爆歇業！王品韓料餐廳全收攤 集團證實揭原因 翻爆",
-          "cause": "本則為 翻爆 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB4cURmWU9MRDJLUEhubzJxV1ZlT1FoT0lSQ1kxckRUWEprdU5iRUtxS2RyM3o0SHRGMERnRXcyMVRxRjBvUVIzY0NVYV9xdGNVS00zTEp1WS1UbTZMSFNBaUdSbUZLMmU5QU53?oc=5",
-          "links": [
-            {
-              "label": "翻爆",
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB4cURmWU9MRDJLUEhubzJxV1ZlT1FoT0lSQ1kxckRUWEprdU5iRUtxS2RyM3o0SHRGMERnRXcyMVRxRjBvUVIzY0NVYV9xdGNVS00zTEp1WS1UbTZMSFNBaUdSbUZLMmU5QU53?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "korea",
-          "regionLabel": "🇰🇷 韓國"
-        },
-        {
-          "id": "ft-food-global-5",
-          "tag": "U Lifestyle",
-          "source": "U Lifestyle",
-          "pubLabel": "12/17 17:40",
-          "_ts": 1797500453000,
-          "title": "創意泰菜| U Community 社群平台",
-          "summary": "創意泰菜| U Community 社群平台 U Lifestyle",
-          "point": "【美食亮點】創意泰菜| U Community 社群平台 U Lifestyle",
-          "cause": "本則為 U Lifestyle 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOaTZzRlR5azl4TUdJRGR0cHhsTUJ0VmdWRkpCaUVwMnBVLXdqbEVSX0VIVFNsd2w4Rm5JRmN6N1drY3lpV0hyY0F3SnFMbVREMTR2Y0pEWE50ZlNKcHk3cmlzWDljRkZRb2VYMFVnMUpPSUoza0JuWWF2dWRaNFB3NTVIWHhjSWxzRGh6OTF0UjhWcE1pdUdqT0JzVkR1ZzZNZ3lCLXlEaEJfV1pwcTREUEZ3SE4zeXBBZ0lhaWNCNXV5OVBjQWJuekVzNGlKRENra3ZvNmhGdmZmaGVJRHJ6Q3ZsNTZjT3NCUjNtVDJOeXZFOWh5cHBQUmxUd1dFM2U1Z1Vab01WVDNZQQ?oc=5",
-          "links": [
-            {
-              "label": "U Lifestyle",
-              "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOaTZzRlR5azl4TUdJRGR0cHhsTUJ0VmdWRkpCaUVwMnBVLXdqbEVSX0VIVFNsd2w4Rm5JRmN6N1drY3lpV0hyY0F3SnFMbVREMTR2Y0pEWE50ZlNKcHk3cmlzWDljRkZRb2VYMFVnMUpPSUoza0JuWWF2dWRaNFB3NTVIWHhjSWxzRGh6OTF0UjhWcE1pdUdqT0JzVkR1ZzZNZ3lCLXlEaEJfV1pwcTREUEZ3SE4zeXBBZ0lhaWNCNXV5OVBjQWJuekVzNGlKRENra3ZvNmhGdmZmaGVJRHJ6Q3ZsNTZjT3NCUjNtVDJOeXZFOWh5cHBQUmxUd1dFM2U1Z1Vab01WVDNZQQ?oc=5"
-            }
-          ],
-          "category": "food",
-          "categoryLabel": "🍽️ 美食",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-travel-taiwan-1",
-          "tag": "自由時報",
-          "source": "自由時報",
-          "pubLabel": "12/22 07:00",
-          "_ts": 1797894000000,
-          "title": "上山下海 E宿新北打卡趣-溫泉篇",
-          "summary": "上山下海 E宿新北打卡趣-溫泉篇 自由時報",
-          "point": "【旅遊重點】上山下海 E宿新北打卡趣-溫泉篇 自由時報",
-          "cause": "本則為 自由時報 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9vaTJnNUFWWlNyZ3ZNWmxocjNFWWhCWUFoeF9WNGgwa2ZrWEVnRkk1eDNNUUM1UTFpNU9mM1RPYTdZMGs5MVM5Ui16WW1pSWtB?oc=5",
-          "links": [
-            {
-              "label": "自由時報",
-              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9vaTJnNUFWWlNyZ3ZNWmxocjNFWWhCWUFoeF9WNGgwa2ZrWEVnRkk1eDNNUUM1UTFpNU9mM1RPYTdZMGs5MVM5Ui16WW1pSWtB?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-travel-japan-1",
-          "tag": "vocus.cc",
-          "source": "vocus.cc",
-          "pubLabel": "12/23 16:43",
-          "_ts": 1798015436000,
-          "title": "漫步東京-當那些畫面終於變成現實",
-          "summary": "漫步東京-當那些畫面終於變成現實 vocus.cc",
-          "point": "【旅遊重點】漫步東京-當那些畫面終於變成現實 vocus.cc",
-          "cause": "本則為 vocus.cc 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5nQ3lHUlB5NV9MZDljQWw4SGpIQmlPT1QwdVJueG1lWjIzYnFISzhtMTg5TjdocWNnMkJCMHdfRm5hdm9WbUN5ZlVKS2dYRzZXWXl3NUZNRi1ocWczdmfSAWNBVV95cUxQc0pOUlBJX0lOODAwQU9Zd21MSUp5NG1DT2preEpGZlpGeTdCMWFXUUxNVnd0RzhVdWJBQTNoVFY5Z0JYdXo2cXdvZ3pmamhSYzNnNDVzek1oMnNmbjBEV1RmQjA?oc=5",
-          "links": [
-            {
-              "label": "vocus.cc",
-              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5nQ3lHUlB5NV9MZDljQWw4SGpIQmlPT1QwdVJueG1lWjIzYnFISzhtMTg5TjdocWNnMkJCMHdfRm5hdm9WbUN5ZlVKS2dYRzZXWXl3NUZNRi1ocWczdmfSAWNBVV95cUxQc0pOUlBJX0lOODAwQU9Zd21MSUp5NG1DT2preEpGZlpGeTdCMWFXUUxNVnd0RzhVdWJBQTNoVFY5Z0JYdXo2cXdvZ3pmamhSYzNnNDVzek1oMnNmbjBEV1RmQjA?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-travel-global-1",
-          "tag": "卡優",
-          "source": "卡優",
-          "pubLabel": "12/23 04:00",
-          "_ts": 1797969619000,
-          "title": "泰國旅遊支付攻略篇 刷卡為主帶台幣付現",
-          "summary": "泰國旅遊支付攻略篇 刷卡為主帶台幣付現 卡優新聞網",
-          "point": "【旅遊重點】泰國旅遊支付攻略篇 刷卡為主帶台幣付現 卡優新聞網",
-          "cause": "本則為 卡優 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sTWhCeVJOcVVmZFcyUlZWbU81NDVxVVdWLTJaVGtEeG5FWUdkWm83OGtkT0d0QWlaNlBKVFlUSDcxalRNdXRRS2NQRVVJUnpQMG1MOXJyaDRjdw?oc=5",
-          "links": [
-            {
-              "label": "卡優",
-              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sTWhCeVJOcVVmZFcyUlZWbU81NDVxVVdWLTJaVGtEeG5FWUdkWm83OGtkT0d0QWlaNlBKVFlUSDcxalRNdXRRS2NQRVVJUnpQMG1MOXJyaDRjdw?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-travel-taiwan-2",
-          "tag": "風傳媒",
-          "source": "風傳媒",
-          "pubLabel": "12/20 08:41",
-          "_ts": 1797727260000,
-          "title": "逢甲夜市、一中街輸了！台中最強景點吸2917萬人，遊客讚：物美價廉、 好吃好逛值得再訪",
-          "summary": "逢甲夜市、一中街輸了！台中最強景點吸2917萬人，遊客讚：物美價廉、 好吃好逛值得再訪 風傳媒",
-          "point": "【旅遊重點】逢甲夜市、一中街輸了！台中最強景點吸2917萬人，遊客讚：物美價廉、 好吃好逛值得再訪 風傳媒",
-          "cause": "本則為 風傳媒 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBWT1FFajJYZ0hDbXlPMk1TSTBkbXQ2MXhkNmRYSGVFR0JCUDYzSVlaLTV6QlN3RXhnY0xQY0FNeV9UVF8yYW80SzY1VWc3RjJT?oc=5",
-          "links": [
-            {
-              "label": "風傳媒",
-              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBWT1FFajJYZ0hDbXlPMk1TSTBkbXQ2MXhkNmRYSGVFR0JCUDYzSVlaLTV6QlN3RXhnY0xQY0FNeV9UVF8yYW80SzY1VWc3RjJT?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-travel-japan-2",
-          "tag": "TRAVELER Luxe旅人誌",
-          "source": "TRAVELER Luxe旅人誌",
-          "pubLabel": "12/21 12:00",
-          "_ts": 1797825600000,
-          "title": "北海道道南秋遊｜在神社釣烏賊籤，跟著火山嚮導走駒岳，再回函館看夜景",
-          "summary": "北海道道南秋遊｜在神社釣烏賊籤，跟著火山嚮導走駒岳，再回函館看夜景 TRAVELER Luxe旅人誌",
-          "point": "【旅遊重點】北海道道南秋遊｜在神社釣烏賊籤，跟著火山嚮導走駒岳，再回函館看夜景 TRAVELER Luxe旅人誌",
-          "cause": "本則為 TRAVELER Luxe旅人誌 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9CV2dKSnJaMmsyb2ppTUZJRW1HcVVfYTU4ZWhBWlpUWVlHbFRqNV91LV9DR0ppcDRZcV9paWpkb0dhYi12NlRBS21fcUFzSTFRTDlBOEd3QUNKSFJNZHF5Rw?oc=5",
-          "links": [
-            {
-              "label": "TRAVELER Luxe旅人誌",
-              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9CV2dKSnJaMmsyb2ppTUZJRW1HcVVfYTU4ZWhBWlpUWVlHbFRqNV91LV9DR0ppcDRZcV9paWpkb0dhYi12NlRBS21fcUFzSTFRTDlBOEd3QUNKSFJNZHF5Rw?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-travel-global-2",
-          "tag": "TradingView",
-          "source": "TradingView",
-          "pubLabel": "12/22 08:10",
-          "_ts": 1797898203000,
-          "title": "出國換匯免排！來這家線上24小時結匯還免手續費 業續爆增2成換越南盾飆增83%",
-          "summary": "出國換匯免排！來這家線上24小時結匯還免手續費 業續爆增2成換越南盾飆增83% TradingView",
-          "point": "【旅遊重點】出國換匯免排！來這家線上24小時結匯還免手續費 業續爆增2成換越南盾飆增83% TradingView",
-          "cause": "本則為 TradingView 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1LbWluUGlIME9YM2lIUFpZNURXekFDcks3NXh0bVBSa0dVTWFiYWJIVEE1LWJiMWhyRzVzNEpzTDg4VGhnNno3TTNxOWh6aUY4ejJ6RDJjQUgzQzdGZms1ampHZV8?oc=5",
-          "links": [
-            {
-              "label": "TradingView",
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1LbWluUGlIME9YM2lIUFpZNURXekFDcks3NXh0bVBSa0dVTWFiYWJIVEE1LWJiMWhyRzVzNEpzTDg4VGhnNno3TTNxOWh6aUY4ejJ6RDJjQUgzQzdGZms1ampHZV8?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-travel-taiwan-3",
-          "tag": "風傳媒",
-          "source": "風傳媒",
-          "pubLabel": "12/19 16:57",
-          "_ts": 1797670620000,
-          "title": "台灣知名溫泉免費泡！等了7年重新開放 12/19起試營運、 開放時間地點一次看",
-          "summary": "台灣知名溫泉免費泡！等了7年重新開放 12/19起試營運、 開放時間地點一次看 風傳媒",
-          "point": "【旅遊重點】台灣知名溫泉免費泡！等了7年重新開放 12/19起試營運、 開放時間地點一次看 風傳媒",
-          "cause": "本則為 風傳媒 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAyWU9aUFMxbVJXRElDbi1rQWdIWjBDdnpqbHA1ZlpZWmxiZ3A4bEtiUnFvQXprTVVkZTVzaXlIdV93UkhYdFRpSzhJYjBZUjZL?oc=5",
-          "links": [
-            {
-              "label": "風傳媒",
-              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAyWU9aUFMxbVJXRElDbi1rQWdIWjBDdnpqbHA1ZlpZWmxiZ3A4bEtiUnFvQXprTVVkZTVzaXlIdV93UkhYdFRpSzhJYjBZUjZL?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-travel-japan-3",
-          "tag": "TVBS新聞",
-          "source": "TVBS新聞",
-          "pubLabel": "12/19 15:39",
-          "_ts": 1797665940000,
-          "title": "台夫妻住沖繩飯店驚魂！凌晨3點睜眼驚見「陌生男蹲床尾 」偷東西",
-          "summary": "台夫妻住沖繩飯店驚魂！凌晨3點睜眼驚見「陌生男蹲床尾 」偷東西 TVBS新聞",
-          "point": "【旅遊重點】台夫妻住沖繩飯店驚魂！凌晨3點睜眼驚見「陌生男蹲床尾 」偷東西 TVBS新聞",
-          "cause": "本則為 TVBS新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5qemVvcFZCZ1RlS3ZlS3ZUMlg1dnFySmVFTzhQR09iRm96NWRsVTh6SlJ0bFNmcDROR0Z6UnB4R3JaeWhheHJnWDV3ZWxJQQ?oc=5",
-          "links": [
-            {
-              "label": "TVBS新聞",
-              "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5qemVvcFZCZ1RlS3ZlS3ZUMlg1dnFySmVFTzhQR09iRm96NWRsVTh6SlJ0bFNmcDROR0Z6UnB4R3JaeWhheHJnWDV3ZWxJQQ?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-travel-global-3",
-          "tag": "Vietnam.travel",
-          "source": "Vietnam.travel",
-          "pubLabel": "12/19 22:20",
-          "_ts": 1797690015000,
-          "title": "熱門新聞：波蘭、捷克和瑞士公民免簽證",
-          "summary": "熱門新聞：波蘭、捷克和瑞士公民免簽證 Vietnam.travel",
-          "point": "【旅遊重點】熱門新聞：波蘭、捷克和瑞士公民免簽證 Vietnam.travel",
-          "cause": "本則為 Vietnam.travel 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNcTlqb2pjRjZ0S3BPbTh1dWsxRy1PdHRtRTNBalZRWkhIRDVjQk5zVnhac1BhLTh1dDNETmNNS0pRV21LSHVtNUZoQmtzaFFFVUZDQndxNzFfT05iUGpaVXJaOGd1RGZVM0I5ZjhiQmV0WUhVOTk0NlNpSDl2ZWxqSFQwTmxnWl9uaXUyTVpobUdaWUVZWUVzZFNlMA?oc=5",
-          "links": [
-            {
-              "label": "Vietnam.travel",
-              "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNcTlqb2pjRjZ0S3BPbTh1dWsxRy1PdHRtRTNBalZRWkhIRDVjQk5zVnhac1BhLTh1dDNETmNNS0pRV21LSHVtNUZoQmtzaFFFVUZDQndxNzFfT05iUGpaVXJaOGd1RGZVM0I5ZjhiQmV0WUhVOTk0NlNpSDl2ZWxqSFQwTmxnWl9uaXUyTVpobUdaWUVZWUVzZFNlMA?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-travel-taiwan-4",
-          "tag": "遠見雜誌",
-          "source": "遠見雜誌",
-          "pubLabel": "12/15 11:59",
-          "_ts": 1797307140000,
-          "title": "國旅補助「剝奪感大」！每推住宿補助房價就漲，觀光署：未來直接補給旅客",
-          "summary": "國旅補助「剝奪感大」！每推住宿補助房價就漲，觀光署：未來直接補給旅客 遠見雜誌",
-          "point": "【旅遊重點】國旅補助「剝奪感大」！每推住宿補助房價就漲，觀光署：未來直接補給旅客 遠見雜誌",
-          "cause": "本則為 遠見雜誌 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9SLVNUY09mdi02QlZMTEU4M0J3bEtrd3BBV0xEZTVPQXRvY0pDQjFpRklKdXpvSk94NkZ5Tmt1VEVxQzVnUEZxX3NZeVFCZw?oc=5",
-          "links": [
-            {
-              "label": "遠見雜誌",
-              "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9SLVNUY09mdi02QlZMTEU4M0J3bEtrd3BBV0xEZTVPQXRvY0pDQjFpRklKdXpvSk94NkZ5Tmt1VEVxQzVnUEZxX3NZeVFCZw?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-travel-japan-4",
-          "tag": "中央社 CNA",
-          "source": "中央社 CNA",
-          "pubLabel": "12/19 14:12",
-          "_ts": 1797660760000,
-          "title": "日盟國際受日本觀光廳之邀參加觀光需求分散事業計畫 推動永續觀光",
-          "summary": "日盟國際受日本觀光廳之邀參加觀光需求分散事業計畫 推動永續觀光 中央社 CNA",
-          "point": "【旅遊重點】日盟國際受日本觀光廳之邀參加觀光需求分散事業計畫 推動永續觀光 中央社 CNA",
-          "cause": "本則為 中央社 CNA 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1lNjlFYTZ4WWpDbHBYcHNtZXNiRXhRdnY0cDhWNWxiaEJHQThnOG5Ja0c3UFp3eS1VVXFqN2pyZFM0OW82THhFTmFpX0txVm1vTzhJbXZ4NzBZQQ?oc=5",
-          "links": [
-            {
-              "label": "中央社 CNA",
-              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1lNjlFYTZ4WWpDbHBYcHNtZXNiRXhRdnY0cDhWNWxiaEJHQThnOG5Ja0c3UFp3eS1VVXFqN2pyZFM0OW82THhFTmFpX0txVm1vTzhJbXZ4NzBZQQ?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-travel-global-4",
-          "tag": "Vietnam.travel",
-          "source": "Vietnam.travel",
-          "pubLabel": "12/19 07:30",
-          "_ts": 1797636642000,
-          "title": "尋找您的越南",
-          "summary": "尋找您的越南 Vietnam.travel",
-          "point": "【旅遊重點】尋找您的越南 Vietnam.travel",
-          "cause": "本則為 Vietnam.travel 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1IYjF6S2VxRGM5bXp4V3JXVjJhTTJxa0cydnFjYk1RM2pkQmRIQjhlT0J0UHBxOTdaVFVWMWNoamZ6d19ETTFKWW9Hb0lNX1dyanZpVjJEaEZaTzViM2hXWlBYTEs4bUgy?oc=5",
-          "links": [
-            {
-              "label": "Vietnam.travel",
-              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1IYjF6S2VxRGM5bXp4V3JXVjJhTTJxa0cydnFjYk1RM2pkQmRIQjhlT0J0UHBxOTdaVFVWMWNoamZ6d19ETTFKWW9Hb0lNX1dyanZpVjJEaEZaTzViM2hXWlBYTEs4bUgy?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        },
-        {
-          "id": "ft-travel-taiwan-5",
-          "tag": "UDN",
-          "source": "UDN",
-          "pubLabel": "12/13 16:00",
-          "_ts": 1797148800000,
-          "title": "鳩之澤溫泉新亮點泡寶藍美人湯、體驗地獄蒸海陸料理| 雜誌",
-          "summary": "鳩之澤溫泉新亮點泡寶藍美人湯、體驗地獄蒸海陸料理| 雜誌 UDN",
-          "point": "【旅遊重點】鳩之澤溫泉新亮點泡寶藍美人湯、體驗地獄蒸海陸料理| 雜誌 UDN",
-          "cause": "本則為 UDN 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9KNFh0MDdUZl9zUU1ObmZ5c1ZQMjBwbGFCcmY2dHI2c25hcmN2ZnR0YWViUUtmdm5zU0lwenFuMkQ4TVREQWxCeWl6eFNla25w?oc=5",
-          "links": [
-            {
-              "label": "UDN",
-              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9KNFh0MDdUZl9zUU1ObmZ5c1ZQMjBwbGFCcmY2dHI2c25hcmN2ZnR0YWViUUtmdm5zU0lwenFuMkQ4TVREQWxCeWl6eFNla25w?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "taiwan",
-          "regionLabel": "🇹🇼 台灣"
-        },
-        {
-          "id": "ft-travel-japan-5",
-          "tag": "三立新聞",
-          "source": "三立新聞",
-          "pubLabel": "12/19 09:58",
-          "_ts": 1797645495000,
-          "title": "日本流感單週破8.3萬例！東京、大阪、京都疫情續升 「這地」居冠",
-          "summary": "日本流感單週破8.3萬例！東京、大阪、京都疫情續升 「這地」居冠 三立新聞",
-          "point": "【旅遊重點】日本流感單週破8.3萬例！東京、大阪、京都疫情續升 「這地」居冠 三立新聞",
-          "cause": "本則為 三立新聞 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBBS1EtT1NpaTlDVFJPY0ZOckRQQzR1SlhGVi1NYmpOVFE1djRJb0pJY21FejRyWGpMTUktbFNRcHRLQW9PM3dNRGNIdlg?oc=5",
-          "links": [
-            {
-              "label": "三立新聞",
-              "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBBS1EtT1NpaTlDVFJPY0ZOckRQQzR1SlhGVi1NYmpOVFE1djRJb0pJY21FejRyWGpMTUktbFNRcHRLQW9PM3dNRGNIdlg?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "japan",
-          "regionLabel": "🇯🇵 日本"
-        },
-        {
-          "id": "ft-travel-global-5",
-          "tag": "風傳媒",
-          "source": "風傳媒",
-          "pubLabel": "12/10 16:00",
-          "_ts": 1796889600000,
-          "title": "出國不去日韓泰！台灣人改飛1高CP值國家「行程便宜充實、小吃美景多」： 自由行好玩方便",
-          "summary": "出國不去日韓泰！台灣人改飛1高CP值國家「行程便宜充實、小吃美景多」： 自由行好玩方便 風傳媒",
-          "point": "【旅遊重點】出國不去日韓泰！台灣人改飛1高CP值國家「行程便宜充實、小吃美景多」： 自由行好玩方便 風傳媒",
-          "cause": "本則為 風傳媒 即時報導，可點下方「閱讀原文」查看完整背景。",
-          "impact": "可點頂部「問 Gemini」按鈕隨時針對這則新聞提問。",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBvYjdCd0M3SVk2MTlWcVFVVDcxMWNnSC1uYkRHZFJkVF9iMmZaQWh4ZkNIelpzS1lwUXdJZENCXzVEWkVvUk51dE1pOGNQNDhq?oc=5",
-          "links": [
-            {
-              "label": "風傳媒",
-              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBvYjdCd0M3SVk2MTlWcVFVVDcxMWNnSC1uYkRHZFJkVF9iMmZaQWh4ZkNIelpzS1lwUXdJZENCXzVEWkVvUk51dE1pOGNQNDhq?oc=5"
-            }
-          ],
-          "category": "travel",
-          "categoryLabel": "✈️ 旅遊",
-          "region": "global",
-          "regionLabel": "🌍 歐美東南亞"
-        }
-      ],
-      "radar": [
-        {
-          "label": "台灣焦點",
-          "emoji": "💾",
-          "badgeBg": "bg-sky-50 text-sky-700 border-sky-200",
-          "text": "美國電網供應鏈可望洗牌，台灣重電四雄迎新商機"
-        },
-        {
-          "label": "國際局勢",
-          "emoji": "🕊️",
-          "badgeBg": "bg-rose-50 text-rose-700 border-rose-200",
-          "text": "研究線蟲發現長壽關鍵！清大團隊解密 PITP-1 蛋白老化保護機制"
-        },
-        {
-          "label": "美食旅遊",
-          "emoji": "✈️",
-          "badgeBg": "bg-emerald-50 text-emerald-700 border-emerald-200",
-          "text": "本期收錄 35 則台日韓與歐美東南亞美食旅遊情報。"
         }
       ]
     }
